@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 import { Nav } from '../components/home/Nav'
 import { Hero } from '../components/home/Hero'
@@ -10,11 +10,14 @@ import { News } from '../components/home/News'
 import { Contact } from '../components/home/Contact'
 import { Footer } from '../components/home/Footer'
 import { RecruitPopup } from '../components/home/RecruitPopup'
+import { useLiquidGlass } from '../lib/liquidGlass'
 import '../styles/home.css'
 
 /** 맨 위로 버튼: 한 화면 넘게 내려온 상태에서 위로 스크롤할 때만 나타남 (내용을 덜 가리게) */
 function ToTop() {
   const [show, setShow] = useState(false)
+  const ref = useRef<HTMLButtonElement>(null)
+  useLiquidGlass(ref, { scale: -50, border: 0.18, blur: 3 })
   useEffect(() => {
     let raf = 0
     let last = window.scrollY
@@ -37,7 +40,8 @@ function ToTop() {
   }, [])
   return (
     <button
-      className={`h-totop${show ? ' show' : ''}`}
+      ref={ref}
+      className={`h-totop h-liquid${show ? ' show' : ''}`}
       onClick={() => window.scrollTo({ top: 0 })}
       aria-label="맨 위로"
       tabIndex={show ? 0 : -1}
