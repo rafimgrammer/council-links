@@ -31,10 +31,10 @@ html { scroll-behavior: smooth; }
   color: var(--h-ink);
   /* 첫 화면이 하얗게 비어 보이지 않도록 위쪽에 보라·분홍 빛 번짐을 깔고, 아래로 갈수록 진해지는 바탕 */
   background:
-    radial-gradient(var(--h-glow-a) at 6% 120px, rgba(183, 140, 240, 0.42), transparent 70%),
+    radial-gradient(var(--h-glow-a) at 6% 120px, rgba(183, 140, 240, 0.48), transparent 70%),
     radial-gradient(var(--h-glow-b) at 96% 380px, rgba(242, 176, 220, 0.4), transparent 70%),
-    radial-gradient(var(--h-glow-c) at 50% 0, rgba(206, 186, 246, 0.55), transparent 72%),
-    linear-gradient(180deg, #efe7fa 0, #f2ecfa 900px, #e7def5 48%, #d9cbf0 76%, #c9b5e7 100%);
+    radial-gradient(var(--h-glow-c) at 50% 0, rgba(206, 186, 246, 0.6), transparent 72%),
+    linear-gradient(180deg, #e8dcf8 0, #ebe1f8 900px, #e0d3f3 48%, #d3c2ee 76%, #c4ace5 100%);
   --h-glow-a: 720px 560px;
   --h-glow-b: 640px 520px;
   --h-glow-c: 1100px 420px;
