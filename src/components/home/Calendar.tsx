@@ -165,8 +165,8 @@ export function Calendar() {
               </svg>
             </button>
             <div className="h-cal-month" aria-live="polite">
-              <span>{y}년</span>
-              <strong>{m + 1}월</strong>
+              <span key={`y${y}`} className={dir ? `roll-${dir}` : undefined}>{y}년</span>
+              <strong key={`m${y}-${m}`} className={dir ? `roll-${dir}` : undefined}>{m + 1}월</strong>
               {!isThisMonth && (
                 <button className="h-cal-today" onClick={goToday}>오늘</button>
               )}
@@ -192,8 +192,10 @@ export function Calendar() {
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
           >
-            {cells.map((cell) => {
+            {cells.map((cell, i) => {
               const cls = `h-day${cell.valid ? '' : ' out'}${cell.today ? ' today' : ''}${cell.events.length ? ' has' : ''}${sel === cell.key ? ' sel' : ''}`
+              // 달 넘김 물결 효과의 순서 (줄 + 칸)
+              const wave = { '--r': Math.floor(i / 7), '--c': i % 7 } as CSSProperties
               const inner = (
                 <>
                   <span className="h-day-num" style={{ color: cell.color }}>{cell.num}</span>
@@ -210,6 +212,7 @@ export function Calendar() {
                   key={cell.key}
                   type="button"
                   className={cls}
+                  style={wave}
                   title={cell.events.map((e) => e.t).join('\n') || undefined}
                   aria-pressed={sel === cell.key}
                   aria-label={`${m + 1}월 ${cell.num}일${cell.events.length ? `, 일정 ${cell.events.length}개` : ''}`}
@@ -218,7 +221,7 @@ export function Calendar() {
                   {inner}
                 </button>
               ) : (
-                <div key={cell.key} className={cls} aria-hidden="true" />
+                <div key={cell.key} className={cls} style={wave} aria-hidden="true" />
               )
             })}
           </div>
@@ -230,7 +233,7 @@ export function Calendar() {
         {/* 이번 달 일정 목록 */}
         <div className="h-cal-list h-glass">
           <div className="h-cal-list-top">
-            <strong>{sel ? selLabel : `${m + 1}월의 일정`}</strong>
+            <strong key={sel ?? `${y}-${m}`}>{sel ? selLabel : `${m + 1}월의 일정`}</strong>
             {sel && (
               <button className="h-cal-today" onClick={() => setSel(null)}>
                 {m + 1}월 전체
@@ -238,9 +241,9 @@ export function Calendar() {
             )}
           </div>
           {shown.length > 0 ? (
-            <div className="h-cal-items" key={sel ?? 'all'}>
-              {shown.map((ev) => (
-                <div key={ev.id} className="h-cal-item">
+            <div className="h-cal-items" key={`${y}-${m}-${sel ?? 'all'}`}>
+              {shown.map((ev, i) => (
+                <div key={ev.id} className="h-cal-item" style={{ '--i': Math.min(i, 8) } as CSSProperties}>
                   <div className="h-cal-date">
                     <span>{ev.dow}</span>
                     <b className={ev.range ? 'rng' : undefined}>{ev.dayLabel}</b>
@@ -253,7 +256,7 @@ export function Calendar() {
               ))}
             </div>
           ) : (
-            <p className="h-cal-empty">
+            <p className="h-cal-empty" key={`${y}-${m}-${sel ?? 'all'}-${status}`}>
               {status === 'loading' ? '학사일정을 불러오는 중…' : sel ? '이날은 일정이 없어요.' : '이번 달엔 일정이 없어요.'}
             </p>
           )}

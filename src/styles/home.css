@@ -448,7 +448,7 @@ html { scroll-behavior: smooth; }
 .h-cal-list { flex: 1 1 280px; min-width: 0; border-radius: 14px; padding: 26px 22px; display: flex; flex-direction: column; gap: 16px; }
 .h-cal-list-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 30px; }
 .h-cal-list-top strong { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-.h-cal-items { display: flex; flex-direction: column; gap: 8px; animation: h-fade-up 0.35s var(--h-ease); }
+.h-cal-items { display: flex; flex-direction: column; gap: 8px; }
 /* 날짜 칸 = 버튼 (누르면 그날 일정만) */
 button.h-day {
   border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer;
@@ -461,10 +461,32 @@ button.h-day:active { transform: scale(0.94); }
 .h-day.sel .h-ev-more { color: rgba(255, 255, 255, 0.85); }
 /* 달 넘길 때 넘긴 방향으로 살짝 미끄러지며 바뀜 */
 .h-days { touch-action: pan-y; }
-.h-days.slide-next { animation: h-slide-next 0.38s var(--h-ease); }
-.h-days.slide-prev { animation: h-slide-prev 0.38s var(--h-ease); }
-@keyframes h-slide-next { from { opacity: 0; translate: 32px 0; } }
-@keyframes h-slide-prev { from { opacity: 0; translate: -32px 0; } }
+/* 달 넘김 = 넘긴 쪽에서부터 칸들이 대각선 물결로 차례차례 내려앉음 (--r 줄, --c 칸) */
+.h-days.slide-next > *, .h-days.slide-prev > * { animation: h-cell-in 0.5s var(--h-ease) var(--wd) backwards; }
+.h-days.slide-next > * { --wd: calc((var(--r) + var(--c)) * 18ms); --wx: 14px; }
+.h-days.slide-prev > * { --wd: calc((var(--r) + 6 - var(--c)) * 18ms); --wx: -14px; }
+@keyframes h-cell-in { from { opacity: 0; translate: var(--wx) 10px; scale: 0.9; } }
+/* 칸 안 일정 띠는 칸이 내려앉은 뒤 왼쪽부터 스르륵 그려짐 */
+.h-days.slide-next .h-ev, .h-days.slide-prev .h-ev { animation: h-chip-in 0.45s var(--h-ease) calc(var(--wd) + 0.16s) backwards; }
+@keyframes h-chip-in { from { clip-path: inset(0 100% 0 0 round 5px); } to { clip-path: inset(0 0 0 0 round 5px); } }
+/* 연·월 숫자는 위아래로 굴러가듯 바뀜 (다음 달 = 아래에서 위로) */
+.h-cal-month .roll-next, .h-cal-month .roll-prev { display: inline-block; animation: h-roll 0.5s var(--h-spring) backwards; }
+.h-cal-month .roll-next { --ry: 0.6em; }
+.h-cal-month .roll-prev { --ry: -0.6em; }
+@keyframes h-roll { from { opacity: 0; translate: 0 var(--ry); filter: blur(4px); } }
+/* 날짜를 누르면 통통 튀며 선택 + 물결이 한 번 퍼짐 */
+button.h-day { position: relative; }
+.h-day.sel .h-day-num { display: inline-block; animation: h-sel-pop 0.5s var(--h-spring); }
+@keyframes h-sel-pop { from { scale: 0.6; } }
+.h-day.sel::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 0 rgba(120, 73, 183, 0.45); animation: h-sel-ring 0.7s ease-out forwards;
+}
+@keyframes h-sel-ring { to { box-shadow: 0 0 0 12px rgba(120, 73, 183, 0); } }
+/* 오른쪽 목록: 제목이 바뀌고 일정 카드가 흐림에서 또렷하게 하나씩 떠오름 */
+.h-cal-list-top strong, .h-cal-empty { animation: h-fade-up 0.4s var(--h-ease); }
+.h-cal-item { animation: h-item-in 0.55s var(--h-ease) calc(var(--i, 0) * 45ms + 60ms) backwards; }
+@keyframes h-item-in { from { opacity: 0; translate: 0 14px; scale: 0.97; filter: blur(6px); } }
 .home .h-cal-hint { font-size: 12.5px; color: var(--h-muted); text-align: center; }
 .h-touch-only { display: none; }
 @media (hover: none) {
@@ -847,6 +869,7 @@ button.h-day:active { transform: scale(0.94); }
 @media (pointer: coarse) { .h-orbit .ring { box-shadow: none; } }
 .h-lite .h-fx { display: none; } /* 로고 주변 반짝이 생략 */
 .h-lite .h-sec .h-head { animation-name: h-reveal; } /* 스크롤 등장에서 흐림 생략 */
+.h-lite .h-cal-item, .h-lite .h-cal-month > * { filter: none !important; } /* 일정 등장 흐림 생략 */
 .h-lite .h-pz-dim { -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 /* 동작 줄이기 설정: 모든 등장 효과 없이 바로 보여 주기 */
