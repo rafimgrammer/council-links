@@ -26,7 +26,7 @@ const fmtTime = (iso: string) =>
   new Date(iso).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' })
 
 const Arrow = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a4cb8" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7849b7" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
     <path d="M7 17 17 7M8 7h9v9" />
   </svg>
 )

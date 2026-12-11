@@ -13,7 +13,7 @@ export type EventKind = 'council' | 'school' | 'exam' | 'holiday'
 
 /** bg·fg: 글자 칸 색, dot: 범례와 휴대폰 달력 막대 색 (작게 보여도 구분되도록 진하게) */
 export const EVENT_KINDS: Record<EventKind, { label: string; bg: string; fg: string; dot: string }> = {
-  council: { label: '학생회 행사', bg: '#7a4cb8', fg: '#ffffff', dot: '#7a4cb8' },
+  council: { label: '학생회 행사', bg: '#7849b7', fg: '#ffffff', dot: '#7849b7' },
   school: { label: '학사 일정', bg: '#e4d8f6', fg: '#4a2f80', dot: '#b9a0e6' },
   exam: { label: '시험', bg: '#f7d6e9', fg: '#7a2a5c', dot: '#e27bb5' },
   holiday: { label: '공휴일', bg: '#fde3e3', fg: '#b0306a', dot: '#f06a6a' },
