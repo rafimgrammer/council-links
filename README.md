@@ -20,7 +20,9 @@ GitHub `main`에 push하면 Netlify가 자동으로 다시 배포합니다.
 | 바꿀 내용 | 파일 |
 |---|---|
 | 링크트리 제목 · 지원 폼 링크 | `src/data/links.ts` |
-| 달력 학생회 행사 | `src/data/home.ts` (`COUNCIL_EVENTS`) — 학사일정·시험·공휴일은 자동 수집 |
+| 달력 학생회 행사 | `src/data/home.ts` (`COUNCIL_EVENTS`, 비어 있으면 "추후 입력 예정") — 학사일정·시험·공휴일은 자동 수집 |
+| 공약 | `src/components/home/Pledge.tsx` (`PLEDGES`, 비어 있으면 "추후 입력 예정") |
+| 오픈채팅·인스타 주소 | `src/components/home/Contact.tsx` (`'#'` 이면 "추후 공개" 버튼) |
 | 맨 위 "사이트 준비 중" 띠 | `src/pages/HomePage.tsx`의 `h-wip` (완성되면 삭제) |
 | 홍보 사이트 각 섹션 문구 | `src/components/home/*.tsx` (Hero, About, Pledge, Team, News, Contact, Footer) |
 | 오픈채팅 · 인스타 주소 | `src/components/home/Contact.tsx` 맨 위 상수 |

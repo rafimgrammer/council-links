@@ -78,8 +78,8 @@ export default function HomePage() {
       <p className="h-wip" role="note">
         <i aria-hidden="true" />
         <b>사이트 준비 중</b>
-        <span className="h-wip-long">아직 만들고 있어서 일부 내용은 예시이며 계속 바뀔 수 있어요.</span>
-        <span className="h-wip-short">일부 내용은 예시예요</span>
+        <span className="h-wip-long">아직 만들고 있어서 일부 내용은 추후 입력 예정이에요.</span>
+        <span className="h-wip-short">일부 내용은 추후 입력 예정</span>
       </p>
       <Nav />
       <main>

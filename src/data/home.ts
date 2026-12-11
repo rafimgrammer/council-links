@@ -6,7 +6,7 @@
  *  여기에는 학생회 행사만 직접 적으면 됩니다.
  *
  *  d: 'YYYY-MM-DD' 시작일, end: 끝나는 날(여러 날이면), t: 표시할 이름
- *  ※ 아래 학생회 행사 날짜는 예시입니다. 실제 일정으로 바꿔 주세요.
+ *  예: { d: '2027-03-05', t: '개강총회', k: 'council' }, 여러 날이면 end: '2027-03-06' 추가
  */
 
 export type EventKind = 'council' | 'school' | 'exam' | 'holiday'
@@ -26,12 +26,5 @@ export interface CalendarEvent {
   k: EventKind
 }
 
-/** 학생회 행사 (예시) */
-export const COUNCIL_EVENTS: CalendarEvent[] = [
-  { d: '2027-03-05', t: '개강총회', k: 'council' },
-  { d: '2027-03-19', t: '학생회비 납부 마감', k: 'council' },
-  { d: '2027-04-09', end: '2027-04-10', t: '학과 MT', k: 'council' },
-  { d: '2027-05-14', t: '체육대회', k: 'council' },
-  { d: '2027-05-20', t: '시험 간식 나눔', k: 'council' },
-  { d: '2027-06-18', t: '종강총회', k: 'council' },
-]
+/** 학생회 행사 — 확정되면 여기에 추가 (비어 있으면 달력엔 학사일정만 보여요) */
+export const COUNCIL_EVENTS: CalendarEvent[] = []

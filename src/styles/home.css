@@ -354,6 +354,15 @@ html { scroll-behavior: smooth; }
 /* ───────── 공약: 눌러서 펼치는 목록 ───────── */
 .h-pledge-no { font-family: Cinzel, serif; font-weight: 700; font-size: 15px; color: var(--h-accent); }
 .h-plist { border-radius: 24px; padding: 6px; }
+/* 아직 내용이 없을 때: "추후 입력 예정" 한 줄 */
+.h-tbd {
+  display: flex; align-items: center; gap: 10px; border-radius: 20px; padding: 22px 24px;
+  font-size: 16px; font-weight: 600; color: var(--h-muted);
+}
+.h-tbd i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #e0a23a; box-shadow: 0 0 0 3px rgba(224, 162, 58, 0.2); }
+/* 주소가 아직 없는 버튼: 누를 수 없게 흐리게 */
+.home .h-soon { cursor: default; color: var(--h-muted); opacity: 0.75; }
+.h-soon em { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(122, 76, 184, 0.1); color: var(--h-accent-deep); }
 .h-pitem { position: relative; border-radius: 18px; transition: background-color 0.3s ease; }
 .h-pitem + .h-pitem::before {
   content: ""; position: absolute; top: 0; left: 20px; right: 20px; height: 1px; background: var(--h-line); transition: opacity 0.3s ease;

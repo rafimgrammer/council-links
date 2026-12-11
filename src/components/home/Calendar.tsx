@@ -256,7 +256,7 @@ export function Calendar() {
           <p className="h-cal-note">
             {status === 'error' ? '학사일정을 불러오지 못했어요. ' : '학사일정은 '}
             <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">한림대 학사일정</a>
-            {status === 'error' ? '에서 확인해 주세요.' : ' 기준이에요. 학생회 행사 날짜는 아직 예시예요.'}
+            {status === 'error' ? '에서 확인해 주세요.' : ' 기준이에요. 학생회 행사는 추후 입력 예정이에요.'}
           </p>
         </div>
       </div>

@@ -2,27 +2,30 @@ import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { LogoMark } from '../LogoMark'
 
+/** 각 부분의 의미 — 정해지면 아래 text 에 적으면 됩니다 */
+const TBD = '의미는 추후 입력 예정이에요.'
+
 /** 로고의 세 부분 — layers 는 LogoMark 의 레이어 이름 (강조할 부분) */
 const PARTS = [
   {
     key: 'one',
     tab: '01',
-    title: '첫 학생회',
-    text: '컴퓨터공학과 첫 학번이 꾸리는 첫 학생회라서 01을 넣었어요. 정해진 게 없어서 하나씩 직접 정하고 있어요.',
+    title: '01',
+    text: TBD,
     layers: ['mark'],
   },
   {
     key: 'ring',
     tab: '고리',
     title: '무한대 고리',
-    text: '01을 감싸고 도는 뫼비우스 띠 모양의 고리는 지금 학번과 다음 학번이 끝없이 이어진다는 뜻이에요.',
+    text: TBD,
     layers: ['loop'],
   },
   {
     key: 'star',
     tab: '별',
     title: '별 세 개',
-    text: '학과 사람들 한 명 한 명을 뜻해요. 누구든 자기 자리가 있는 학과였으면 해요.',
+    text: TBD,
     layers: ['top', 'sideL', 'sideR'],
   },
 ]
