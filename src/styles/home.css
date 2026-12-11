@@ -18,7 +18,15 @@ html { scroll-behavior: smooth; }
   min-height: 100vh;
   font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   color: var(--h-ink);
-  background: linear-gradient(180deg, #fbfafe 0%, #f1ecf9 22%, #e7def5 48%, #d9cbf0 76%, #c9b5e7 100%);
+  /* 첫 화면이 하얗게 비어 보이지 않도록 위쪽에 보라·분홍 빛 번짐을 깔고, 아래로 갈수록 진해지는 바탕 */
+  background:
+    radial-gradient(var(--h-glow-a) at 6% 120px, rgba(183, 140, 240, 0.42), transparent 70%),
+    radial-gradient(var(--h-glow-b) at 96% 380px, rgba(242, 176, 220, 0.4), transparent 70%),
+    radial-gradient(var(--h-glow-c) at 50% 0, rgba(206, 186, 246, 0.55), transparent 72%),
+    linear-gradient(180deg, #efe7fa 0, #f2ecfa 900px, #e7def5 48%, #d9cbf0 76%, #c9b5e7 100%);
+  --h-glow-a: 720px 560px;
+  --h-glow-b: 640px 520px;
+  --h-glow-c: 1100px 420px;
   word-break: keep-all;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -82,6 +90,27 @@ html { scroll-behavior: smooth; }
 .h-h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.25; }
 .h-lead { max-width: 560px; font-size: 16.5px; line-height: 1.75; color: var(--h-sub); }
 .h-head .h-lead { max-width: 440px; font-size: 16px; }
+
+/* ───────── 개발 중 안내 띠 (맨 위, 스크롤하면 사라짐) ───────── */
+.h-wip {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 8px;
+  padding: max(9px, calc(env(safe-area-inset-top) + 4px)) 16px 7px; text-align: center;
+  font-size: 12.5px; line-height: 1.5; color: #4a2f80;
+  background: repeating-linear-gradient(-45deg, rgba(122, 76, 184, 0.1) 0 10px, rgba(122, 76, 184, 0.04) 10px 20px);
+  border-bottom: 1px solid rgba(122, 76, 184, 0.14);
+}
+.h-wip i {
+  flex: none; width: 7px; height: 7px; border-radius: 50%; background: #e0a23a;
+  box-shadow: 0 0 0 3px rgba(224, 162, 58, 0.2);
+}
+.h-wip b { font-weight: 800; }
+.h-wip span { color: var(--h-sub); }
+.h-wip-short { display: none; }
+@media (max-width: 600px) {
+  .h-wip { font-size: 12px; padding-left: 12px; padding-right: 12px; }
+  .h-wip-long { display: none; }
+  .h-wip-short { display: inline; }
+}
 
 /* ───────── 메뉴 (위에 고정) ───────── */
 .h-nav-wrap { position: sticky; top: 0; z-index: 40; max-width: 1180px; margin: 0 auto; padding: 14px 24px 0; }
@@ -200,6 +229,13 @@ html { scroll-behavior: smooth; }
 /* 링크트리와 같은 레이어 로고 애니메이션 (logo.css) */
 .h-logo { position: relative; width: min(100%, 440px); aspect-ratio: 1; container-type: inline-size; --d: 1.15; }
 .h-logo.done .ly { -webkit-mask: none; mask: none; }
+/* 흰 양각 로고가 배경에 묻히지 않게 뒤에 은은한 보라 후광 */
+.h-logo::before {
+  content: ''; position: absolute; inset: -16%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(160, 110, 228, 0.34), rgba(160, 110, 228, 0.14) 55%, transparent);
+  animation: h-halo 1.6s ease-out both;
+}
+@keyframes h-halo { from { opacity: 0; scale: 0.7; } }
 .h-logo-float { position: absolute; inset: 0; animation: h-float 6s ease-in-out 3s infinite alternate; }
 @keyframes h-float { to { transform: translateY(-2.2cqw); } }
 .h-fx { position: absolute; inset: -12%; pointer-events: none; animation: h-fx-out 0.8s ease 2.9s forwards; }
@@ -236,9 +272,22 @@ html { scroll-behavior: smooth; }
 .h-cal-month { display: flex; align-items: baseline; gap: 10px; }
 .h-cal-month span { font-size: 15px; font-weight: 700; color: var(--h-muted); }
 .h-cal-month strong { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.h-cal-today {
+  align-self: center; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+  font-size: 12.5px; font-weight: 700; color: var(--h-accent); background: rgba(122, 76, 184, 0.1); border: 0;
+}
+.h-cal-today:hover { background: rgba(122, 76, 184, 0.18); }
 .h-dow, .h-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .h-dow { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--h-muted); }
-.h-day { min-height: 86px; min-width: 0; padding: 8px 6px; border-radius: 12px; display: flex; flex-direction: column; gap: 4px; }
+.h-day {
+  min-height: 86px; min-width: 0; padding: 8px 6px; border-radius: 12px; display: flex; flex-direction: column; gap: 4px;
+  background: rgba(255, 255, 255, 0.5);
+}
+.h-day.has { background: rgba(255, 255, 255, 0.92); }
+.h-day.out { background: transparent; }
+.h-day.today { box-shadow: inset 0 0 0 2px var(--h-accent); }
+.h-day.today .h-day-num { font-weight: 900; }
+.h-ev-more { font-size: 11px; font-weight: 700; color: var(--h-muted); padding-left: 3px; line-height: 1.2; }
 .h-day-num { font-size: 13.5px; font-weight: 700; padding-left: 2px; font-variant-numeric: tabular-nums; }
 .h-ev {
   font-size: 11.5px; font-weight: 700; line-height: 1.3; padding: 3px 6px; border-radius: 5px;
@@ -247,10 +296,19 @@ html { scroll-behavior: smooth; }
 .h-cal-list { flex: 1 1 280px; min-width: 0; border-radius: 24px; padding: 26px 22px; display: flex; flex-direction: column; gap: 16px; }
 .h-cal-list > strong { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
 .h-cal-items { display: flex; flex-direction: column; gap: 8px; }
+/* 넓은 화면: 일정이 많은 달은 목록만 스크롤 (달력 높이에 맞춤) */
+@media (min-width: 901px) {
+  .h-cal-items {
+    max-height: 560px; overflow-y: auto; overscroll-behavior: contain; margin-right: -6px; padding-right: 6px;
+    scrollbar-width: thin; scrollbar-color: rgba(122, 76, 184, 0.3) transparent;
+  }
+}
 .h-cal-item { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.72); }
-.h-cal-date { flex: none; width: 48px; text-align: center; display: flex; flex-direction: column; }
+.h-cal-date { flex: none; min-width: 48px; text-align: center; display: flex; flex-direction: column; }
 .h-cal-date span { font-size: 11.5px; font-weight: 700; color: var(--h-muted); }
-.h-cal-date b { font-size: 22px; font-weight: 800; color: var(--h-accent); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.h-cal-date b { font-size: 22px; font-weight: 800; color: var(--h-accent); line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.h-cal-date b.rng { font-size: 17px; line-height: 1.3; }
+.h-cal-note a { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .h-cal-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .h-cal-info strong { font-size: 15px; }
 .h-cal-info span { align-self: flex-start; font-size: 11.5px; font-weight: 700; padding: 2px 7px; border-radius: 5px; }
@@ -289,6 +347,18 @@ html { scroll-behavior: smooth; }
 .h-news-item svg { flex: none; transition: transform 0.3s var(--h-ease); }
 .h-news-item:hover svg { transform: translate(2px, -2px); }
 .home .h-news-all { align-self: center; margin-top: 4px; padding: 14px 20px; font-weight: 700; font-size: 15px; }
+.h-news-item .h-tag.pin { color: #b0306a; background: rgba(240, 120, 170, 0.14); }
+.h-live.off i { background: #b7aec8; box-shadow: 0 0 0 4px rgba(183, 174, 200, 0.22); }
+.h-news-empty { padding: 26px 18px 10px; text-align: center; font-size: 15px; line-height: 1.6; color: var(--h-sub); }
+/* 불러오는 동안 자리 표시 (반짝이는 회색 막대) */
+.h-news-skel .h-tag, .h-news-skel strong i, .h-news-skel time {
+  color: transparent; border-radius: 6px;
+  background: linear-gradient(90deg, rgba(122, 76, 184, 0.08) 30%, rgba(122, 76, 184, 0.16) 50%, rgba(122, 76, 184, 0.08) 70%) 0 0 / 300% 100%;
+  animation: h-shimmer 1.4s ease-in-out infinite;
+}
+.h-news-skel strong i { display: block; height: 1em; margin: 0.25em 0; }
+.h-news-skel time { width: 76px; }
+@keyframes h-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
 
 /* ───────── 문의 ───────── */
 .h-contact {
@@ -352,6 +422,7 @@ html { scroll-behavior: smooth; }
   .h-brand span:last-child { font-size: 14px; }
   .h-brand .h-mk { width: 30px; height: 30px; }
 
+  .home { --h-glow-a: 150vw 120vw; --h-glow-b: 140vw 120vw; --h-glow-c: 170vw 110vw; }
   .h-hero { padding: 14px 20px 48px; gap: 16px; }
   .h-logo { width: min(62vw, 250px); }
   .home .h-org { font-size: clamp(21px, 6vw, 24px); }
@@ -384,7 +455,10 @@ html { scroll-behavior: smooth; }
   .h-dow, .h-days { gap: 4px; }
   .h-day { min-height: 52px; padding: 6px 3px; border-radius: 9px; gap: 3px; align-items: center; }
   .h-day-num { font-size: 13px; padding: 0; }
-  .h-ev { width: 100%; height: 5px; padding: 0; border-radius: 3px; font-size: 0; }
+  .h-ev { width: 100%; height: 5px; padding: 0; border-radius: 3px; font-size: 0; background: var(--dot) !important; }
+  .h-ev-more { font-size: 9.5px; padding: 0; line-height: 1; }
+  .h-day.today { box-shadow: inset 0 0 0 1.5px var(--h-accent); }
+  .h-cal-month { gap: 8px; }
   .h-cal-list { padding: 22px 16px; border-radius: 20px; }
 
   .h-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -395,6 +469,8 @@ html { scroll-behavior: smooth; }
   .home .h-news-item { flex-wrap: wrap; padding: 14px 14px; gap: 6px 10px; }
   .h-news-item + .h-news-item::before { left: 14px; right: 14px; }
   .h-news-item strong { flex-basis: 100%; order: 3; font-size: 15px; }
+  /* 긴 공지 제목은 두 줄까지만 */
+  .h-news-item:not(.h-news-skel) strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   .h-news-item time { margin-left: auto; font-size: 13px; }
   .h-live { font-size: 12.5px; }
 

@@ -1,13 +1,55 @@
-/** 학교 소식 — 지금은 자리만 잡아 둔 상태 (크롤링 연결 예정, README 참고) */
-const NEWS = [
-  { tag: '학사', title: '[학교 공지 제목이 여기에 자동으로 들어옵니다]', date: '[2026.00.00]', href: '#news' },
-  { tag: '장학', title: '[학교 공지 제목이 여기에 자동으로 들어옵니다]', date: '[2026.00.00]', href: '#news' },
-  { tag: '학과', title: '[학교 공지 제목이 여기에 자동으로 들어옵니다]', date: '[2026.00.00]', href: '#news' },
-  { tag: '행사', title: '[학교 공지 제목이 여기에 자동으로 들어옵니다]', date: '[2026.00.00]', href: '#news' },
-  { tag: '취업', title: '[학교 공지 제목이 여기에 자동으로 들어옵니다]', date: '[2026.00.00]', href: '#news' },
-]
+import { useEffect, useState } from 'react'
+
+/**
+ * 학교 소식 — 한림대 소프트웨어학부 공지사항을 자동으로 가져옵니다.
+ * 데이터: netlify/functions/news.mts (서버에서 크롤링 → 30분 캐시)
+ */
+const BOARD_URL = 'https://sw.hallym.ac.kr/sw/3152/subview.do'
+const API_URL = '/.netlify/functions/news'
+const COUNT = 5 // 보여 줄 공지 수
+
+interface NewsItem {
+  title: string
+  date: string
+  href: string
+  pinned: boolean
+  isNew: boolean
+}
+
+type State =
+  | { status: 'loading' }
+  | { status: 'error' }
+  | { status: 'ok'; items: NewsItem[]; updatedAt: string }
+
+const fmtDate = (d: string) => d.replace(/-/g, '.')
+const fmtTime = (iso: string) =>
+  new Date(iso).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' })
+
+const Arrow = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a4cb8" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+    <path d="M7 17 17 7M8 7h9v9" />
+  </svg>
+)
 
 export function News() {
+  const [state, setState] = useState<State>({ status: 'loading' })
+
+  useEffect(() => {
+    const ctrl = new AbortController()
+    fetch(API_URL, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((data: { items: NewsItem[]; updatedAt: string }) => {
+        // 고정 공지·일반 공지 섞어서 최신 날짜순 (같은 날짜면 학교 사이트 순서 유지)
+        const items = [...data.items].sort((a, b) => b.date.localeCompare(a.date)).slice(0, COUNT)
+        setState(items.length ? { status: 'ok', items, updatedAt: data.updatedAt } : { status: 'error' })
+      })
+      .catch((e) => {
+        if (!ctrl.signal.aborted) setState({ status: 'error' })
+        console.warn('[news]', e)
+      })
+    return () => ctrl.abort()
+  }, [])
+
   return (
     <section id="news" className="h-sec">
       <div className="h-head">
@@ -15,23 +57,44 @@ export function News() {
           <p className="h-eyebrow"><span>101</span>소식</p>
           <h2 className="h-h2">학교 소식</h2>
         </div>
-        <div className="h-live">
+        <div className={`h-live${state.status === 'error' ? ' off' : ''}`}>
           <i aria-hidden="true" />
-          한림대학교 공지사항에서 자동 수집 · 마지막 업데이트 [00:00]
+          {state.status === 'ok'
+            ? `소프트웨어학부 공지사항에서 자동 수집 · ${fmtTime(state.updatedAt)} 업데이트`
+            : state.status === 'loading'
+              ? '소프트웨어학부 공지사항 불러오는 중…'
+              : '지금은 공지를 불러올 수 없어요'}
         </div>
       </div>
-      <div className="h-news h-glass">
-        {NEWS.map((n, i) => (
-          <a key={i} href={n.href} className="h-news-item">
-            <span className={`h-tag${i === 0 ? ' on' : ''}`}>{n.tag}</span>
-            <strong>{n.title}</strong>
-            <time>{n.date}</time>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a4cb8" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-              <path d="M7 17 17 7M8 7h9v9" />
-            </svg>
-          </a>
-        ))}
-        <a href="#news" className="h-news-all">학교 홈페이지에서 전체 보기 →</a>
+
+      <div className="h-news h-glass" aria-busy={state.status === 'loading'}>
+        {state.status === 'loading' &&
+          Array.from({ length: COUNT }, (_, i) => (
+            <div key={i} className="h-news-item h-news-skel" aria-hidden="true">
+              <span className="h-tag">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+              <strong><i style={{ width: `${88 - i * 9}%` }} /></strong>
+              <time>&nbsp;</time>
+            </div>
+          ))}
+
+        {state.status === 'error' && (
+          <p className="h-news-empty">학교 사이트에서 공지를 가져오지 못했어요. 아래 링크에서 바로 확인해 주세요.</p>
+        )}
+
+        {state.status === 'ok' &&
+          state.items.map((n) => (
+            <a key={n.href} href={n.href} target="_blank" rel="noopener noreferrer" className="h-news-item">
+              {/* 학교 게시판엔 분류가 없어서 확실한 정보만: 새글 · 필독(상단 고정) · 공지 */}
+              <span className={`h-tag${n.isNew ? ' on' : n.pinned ? ' pin' : ''}`}>{n.isNew ? '새글' : n.pinned ? '필독' : '공지'}</span>
+              <strong>{n.title}</strong>
+              <time dateTime={n.date}>{fmtDate(n.date)}</time>
+              <Arrow />
+            </a>
+          ))}
+
+        <a href={BOARD_URL} target="_blank" rel="noopener noreferrer" className="h-news-all">
+          학교 홈페이지에서 전체 보기 →
+        </a>
       </div>
     </section>
   )

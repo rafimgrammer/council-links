@@ -1,76 +1,110 @@
-import { useMemo, useState } from 'react'
-import { CALENDAR_START, EVENTS, EVENT_KINDS } from '../../data/home'
+import { useEffect, useMemo, useState } from 'react'
+import type { CSSProperties } from 'react'
+import { COUNCIL_EVENTS, EVENT_KINDS } from '../../data/home'
+import type { CalendarEvent, EventKind } from '../../data/home'
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토']
 const pad = (n: number) => String(n).padStart(2, '0')
+const SOURCE_URL = 'https://www.hallym.ac.kr/hallym/1062/subview.do'
+const API_URL = '/.netlify/functions/schedule'
 
-const legend: [string, string][] = [
-  ['학생회 행사', '#7a4cb8'],
-  ['학사 일정', '#c9b6ec'],
-  ['시험', '#f3c5e0'],
-]
+/** 칸 안에 보여 줄 순서 (학생회 행사 → 공휴일 → 시험 → 학사) */
+const ORDER: Record<EventKind, number> = { council: 0, holiday: 1, exam: 2, school: 3 }
+const MAX_IN_CELL = 2
+
+const legend = (Object.keys(EVENT_KINDS) as EventKind[]).map((k) => [EVENT_KINDS[k].label, EVENT_KINDS[k].dot] as const)
+
+const todayKey = () => {
+  const n = new Date()
+  return `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`
+}
+
+type Status = 'loading' | 'ok' | 'error'
 
 export function Calendar() {
-  const [ym, setYm] = useState({ y: CALENDAR_START.year, m: CALENDAR_START.month - 1 })
+  // 처음엔 오늘이 있는 달
+  const [ym, setYm] = useState(() => ({ y: new Date().getFullYear(), m: new Date().getMonth() }))
+  const [school, setSchool] = useState<CalendarEvent[]>([])
+  const [status, setStatus] = useState<Status>('loading')
   const { y, m } = ym
+
+  // 학사일정 불러오기 (실패해도 학생회 행사는 그대로 보임)
+  useEffect(() => {
+    const ctrl = new AbortController()
+    fetch(API_URL, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((data: { events: CalendarEvent[] }) => {
+        setSchool(data.events)
+        setStatus('ok')
+      })
+      .catch((e) => {
+        if (ctrl.signal.aborted) return
+        setStatus('error')
+        console.warn('[schedule]', e)
+      })
+    return () => ctrl.abort()
+  }, [])
+
+  const all = useMemo(() => [...COUNCIL_EVENTS, ...school].sort((a, b) => a.d.localeCompare(b.d) || ORDER[a.k] - ORDER[b.k]), [school])
 
   const { cells, monthEvents } = useMemo(() => {
     const first = new Date(y, m, 1).getDay()
     const days = new Date(y, m + 1, 0).getDate()
+    const monthStart = `${y}-${pad(m + 1)}-01`
+    const monthEnd = `${y}-${pad(m + 1)}-${pad(days)}`
+    // 이번 달에 걸치는 일정만 (여러 날 일정 포함)
+    const inMonth = all.filter((e) => e.d <= monthEnd && (e.end ?? e.d) >= monthStart)
+    const today = todayKey()
+
     const total = Math.ceil((first + days) / 7) * 7
     const cells = Array.from({ length: total }, (_, i) => {
       const n = i - first + 1
-      const inMonth = n >= 1 && n <= days
+      const valid = n >= 1 && n <= days
       const key = `${y}-${pad(m + 1)}-${pad(n)}`
-      const events = inMonth ? EVENTS.filter((e) => e.d === key).map((e) => ({ title: e.t, ...EVENT_KINDS[e.k] })) : []
+      const events = valid
+        ? inMonth.filter((e) => e.d <= key && (e.end ?? e.d) >= key).sort((a, b) => ORDER[a.k] - ORDER[b.k])
+        : []
       const dow = i % 7
+      const holiday = events.some((e) => e.k === 'holiday')
       return {
-        num: inMonth ? n : '',
+        key,
+        num: valid ? n : '',
+        valid,
+        today: key === today,
         events,
-        bg: inMonth ? (events.length ? 'rgba(255,255,255,.92)' : 'rgba(255,255,255,.5)') : 'transparent',
-        color: dow === 0 ? '#b0306a' : dow === 6 ? '#4a5fb8' : '#2a2040',
+        color: dow === 0 || holiday ? '#b0306a' : dow === 6 ? '#4a5fb8' : '#2a2040',
       }
     })
 
-    type Item = {
-      title: string
-      start: number
-      end: number
-      dayLabel: string
-      dow: string
-      kindLabel: string
-      bg: string
-      fg: string
-    }
-    const monthEvents: Item[] = []
-    const prefix = `${y}-${pad(m + 1)}-`
-    EVENTS.filter((e) => e.d.startsWith(prefix)).forEach((e) => {
-      const last = monthEvents[monthEvents.length - 1]
-      const day = Number(e.d.slice(8))
-      if (last && last.title === e.t && last.end === day - 1) {
-        last.end = day
-        last.dayLabel = `${last.start}–${day}`
-        return
-      }
+    // 목록: 이번 달 안의 날짜 범위로 표시 (지난달에 시작했으면 "~5", 다음 달까지 이어지면 "22~")
+    const monthEvents = inMonth.map((e) => {
+      const end = e.end ?? e.d
+      const sIn = e.d >= monthStart
+      const eIn = end <= monthEnd
+      const sd = Number(e.d.slice(8))
+      const ed = Number(end.slice(8))
+      const dayLabel = e.d === end ? String(sd) : sIn && eIn ? `${sd}–${ed}` : sIn ? `${sd}~` : eIn ? `~${ed}` : '계속'
       const kind = EVENT_KINDS[e.k]
-      monthEvents.push({
+      return {
+        id: `${e.d}|${end}|${e.t}`,
         title: e.t,
-        start: day,
-        end: day,
-        dayLabel: String(day),
-        dow: `${DOW[new Date(y, m, day).getDay()]}요일`,
+        dayLabel,
+        range: dayLabel !== String(sd),
+        dow: sIn ? `${DOW[new Date(y, m, sd).getDay()]}요일` : `${Number(e.d.slice(5, 7))}월부터`,
         kindLabel: kind.label,
         bg: kind.bg,
         fg: kind.fg,
-      })
+      }
     })
     return { cells, monthEvents }
-  }, [y, m])
+  }, [y, m, all])
 
   const go = (delta: number) => {
     const d = new Date(y, m + delta, 1)
     setYm({ y: d.getFullYear(), m: d.getMonth() })
   }
+  const goToday = () => setYm({ y: new Date().getFullYear(), m: new Date().getMonth() })
+  const isThisMonth = y === new Date().getFullYear() && m === new Date().getMonth()
 
   return (
     <section id="events" className="h-sec">
@@ -98,9 +132,12 @@ export function Calendar() {
                 <path d="m15 6-6 6 6 6" />
               </svg>
             </button>
-            <div className="h-cal-month">
+            <div className="h-cal-month" aria-live="polite">
               <span>{y}년</span>
               <strong>{m + 1}월</strong>
+              {!isThisMonth && (
+                <button className="h-cal-today" onClick={goToday}>오늘</button>
+              )}
             </div>
             <button className="h-cal-nav" onClick={() => go(1)} aria-label="다음 달">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
@@ -118,14 +155,19 @@ export function Calendar() {
           </div>
 
           <div className="h-days">
-            {cells.map((cell, i) => (
-              <div key={i} className="h-day" style={{ background: cell.bg }}>
+            {cells.map((cell) => (
+              <div
+                key={cell.key}
+                className={`h-day${cell.valid ? '' : ' out'}${cell.today ? ' today' : ''}${cell.events.length ? ' has' : ''}`}
+                title={cell.events.map((e) => e.t).join('\n') || undefined}
+              >
                 <span className="h-day-num" style={{ color: cell.color }}>{cell.num}</span>
-                {cell.events.map((ev, j) => (
-                  <span key={j} className="h-ev" title={ev.title} style={{ background: ev.bg, color: ev.fg }}>
-                    {ev.title}
+                {cell.events.slice(0, MAX_IN_CELL).map((ev) => (
+                  <span key={ev.d + ev.t} className="h-ev" style={{ background: EVENT_KINDS[ev.k].bg, color: EVENT_KINDS[ev.k].fg, '--dot': EVENT_KINDS[ev.k].dot } as CSSProperties}>
+                    {ev.t}
                   </span>
                 ))}
+                {cell.events.length > MAX_IN_CELL && <span className="h-ev-more">+{cell.events.length - MAX_IN_CELL}</span>}
               </div>
             ))}
           </div>
@@ -137,10 +179,10 @@ export function Calendar() {
           {monthEvents.length > 0 ? (
             <div className="h-cal-items">
               {monthEvents.map((ev) => (
-                <div key={ev.title + ev.start} className="h-cal-item">
+                <div key={ev.id} className="h-cal-item">
                   <div className="h-cal-date">
                     <span>{ev.dow}</span>
-                    <b>{ev.dayLabel}</b>
+                    <b className={ev.range ? 'rng' : undefined}>{ev.dayLabel}</b>
                   </div>
                   <div className="h-cal-info">
                     <strong>{ev.title}</strong>
@@ -150,9 +192,13 @@ export function Calendar() {
               ))}
             </div>
           ) : (
-            <p className="h-cal-empty">이번 달에는 등록된 일정이 없습니다.</p>
+            <p className="h-cal-empty">{status === 'loading' ? '학사일정을 불러오는 중…' : '이번 달에는 등록된 일정이 없습니다.'}</p>
           )}
-          <p className="h-cal-note">※ 지금 날짜는 예시입니다. 실제 학사 일정으로 바꿔 주세요.</p>
+          <p className="h-cal-note">
+            {status === 'error' ? '※ 지금은 학사일정을 불러오지 못했어요. ' : '※ 학사 일정은 '}
+            <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">한림대 학사일정</a>
+            {status === 'error' ? '에서 확인해 주세요.' : '에서 자동으로 가져옵니다. 학생회 행사 날짜는 아직 예시입니다.'}
+          </p>
         </div>
       </div>
     </section>
