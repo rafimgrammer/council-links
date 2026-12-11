@@ -159,14 +159,15 @@ html { scroll-behavior: smooth; }
 /* ───── 첫 화면 인트로 (궤도 → 로고 → 슬로건 → 영원 → 버튼) ─────
    시간 값은 src/components/home/intro.ts 의 INTRO 한 곳에서 정하고, .home 에 CSS 변수로 들어옵니다.
    --ld 로고 시작 · --t-copy 슬로건 · --t-name 영원 · --t-ui 버튼 등 나머지 · --t-step 버튼 사이 간격
-   .home[data-intro="play"] 인트로 중 / "done" 끝남(건너뛰기·재방문·동작 줄이기 포함) */
+   .home[data-intro="wait"] 글꼴 대기(애니메이션 멈춤) · "play" 인트로 중 · "done" 끝남(건너뛰기·동작 줄이기 포함) */
+.home[data-intro="wait"] *, .home[data-intro="wait"] *::before, .home[data-intro="wait"] *::after { animation-play-state: paused !important; }
 .home { --h-mist: cubic-bezier(0.16, 1, 0.3, 1); --h-ease2: cubic-bezier(0.2, 0.75, 0.2, 1); --h-expo: cubic-bezier(0.87, 0, 0.13, 1); }
 @keyframes h-lineUp { from { translate: 0 110%; } }
 @keyframes h-spread { from { opacity: 0; letter-spacing: 1.6em; filter: blur(5px); } }
 @keyframes h-fadeUp { from { opacity: 0; translate: 0 12px; } }
 @keyframes h-fadeIn { from { opacity: 0; } }
 /* 인트로 중엔 버튼을 누를 수 없게 (등장 전 잘못 눌림 방지) */
-.home[data-intro="play"] :is(.h-actions a, .h-recruit) { pointer-events: none; }
+.home:not([data-intro="done"]) :is(.h-actions a, .h-recruit) { pointer-events: none; }
 
 /* 슬로건: 아래에서 한 줄씩 올라옴 */
 /* 영문 글꼴: Cinzel — 로마 비문풍 대문자 세리프 */
@@ -192,7 +193,7 @@ html { scroll-behavior: smooth; }
 .h-hero .h-actions > * { animation: h-fadeUp 0.9s var(--h-ease2) var(--t-ui) backwards; }
 .h-hero .h-actions > :nth-child(2) { animation-delay: calc(var(--t-ui) + var(--t-step)); }
 /* 첫 화면 아래 섹션(휴대폰에선 화면 아래쪽에 걸쳐 보임)도 인트로가 끝난 뒤에 */
-.home[data-intro="play"] main > .h-hero ~ * { opacity: 0; }
+.home:not([data-intro="done"]) main > .h-hero ~ * { opacity: 0; }
 .home[data-intro="done"] main > .h-hero ~ * { animation: h-fadeIn 0.8s ease both; }
 /* 개발 중 안내 띠도 버튼 뒤에 */
 .home .h-wip { animation: h-fadeIn 0.8s ease calc(var(--t-ui) + var(--t-step) * 3) backwards; }
@@ -827,6 +828,22 @@ button.h-day:active { transform: scale(0.94); }
   .home .h-dept li.vac a:active em { background: rgba(120, 73, 183, 0.22); }
   .home .h-seg button:active, .home .h-phead:active .h-ptitle { opacity: 0.6; }
 }
+
+/* ───────── 성능 (저사양 PC·휴대폰) ───────── */
+/* 궤도 고리·빛은 GPU 가 따로 돌리게 (메인 스레드가 바빠도 끊기지 않게) */
+.h-orbit .ring, .h-orbit .core { will-change: transform, opacity; }
+/* 인트로 중엔 아직 안 보이는 첫 화면 유리 버튼의 배경 흐림 계산을 쉬게 (고리가 뒤로 지나갈 때마다 다시 계산됨) */
+.home:not([data-intro="done"]) .h-hero .h-liquid { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* 화면 밖 섹션은 가까이 올 때까지 배치·그리기를 건너뜀 (첫 로딩·스크롤 렉 감소). 크기는 한 번 그려지면 기억 */
+.h-sec { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* 저사양 기기(.h-lite — liquidGlass.ts 의 LITE): 무거운 효과를 가벼운 대체 효과로 */
+.h-lite .h-liquid { -webkit-backdrop-filter: none; backdrop-filter: none; } /* 유리 흐림 → 반투명 면 */
+.h-lite .h-liquid:not(.h-lg-tint) { background: rgba(255, 255, 255, 0.55); }
+.h-lite .h-orbit .ring { box-shadow: none; } /* 고리 번짐 빛 생략 */
+.h-lite .h-fx { display: none; } /* 로고 주변 반짝이 생략 */
+.h-lite .h-sec .h-head { animation-name: h-reveal; } /* 스크롤 등장에서 흐림 생략 */
+.h-lite .h-pz-dim { -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 /* 동작 줄이기 설정: 모든 등장 효과 없이 바로 보여 주기 */
 @media (prefers-reduced-motion: reduce) {

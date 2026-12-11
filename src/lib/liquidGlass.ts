@@ -18,13 +18,22 @@ type Opts = {
   chroma?: [number, number, number]
   /** 굴절 뒤에 덧씌울 CSS 필터 (흐림·채도 등) */
   after?: string
+  /** false 면 아직 만들지 않음 (안 보이는 동안 미뤄서 첫 화면 렉 방지) */
+  enabled?: boolean
 }
 
 const NS = 'http://www.w3.org/2000/svg'
 let seq = 0
 
+/** 저사양 기기(메모리 4GB 이하·코어 4개 이하·데이터 절약 모드): 무거운 효과를 끄고 가벼운 대체 효과로 */
+export const LITE = (() => {
+  if (typeof navigator === 'undefined') return false
+  const n = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
+  return (n.deviceMemory ?? 8) <= 4 || (n.hardwareConcurrency ?? 8) <= 4 || !!n.connection?.saveData
+})()
+
 const supported = () =>
-  typeof navigator !== 'undefined' && 'userAgentData' in navigator && CSS.supports('backdrop-filter', 'url(#a)')
+  !LITE && typeof navigator !== 'undefined' && 'userAgentData' in navigator && CSS.supports('backdrop-filter', 'url(#a)')
 
 function defs(): SVGSVGElement {
   let s = document.getElementById('lg-defs') as SVGSVGElement | null
@@ -39,7 +48,7 @@ function defs(): SVGSVGElement {
 }
 
 /** 굴절 지도: 빨강 = 가로 방향, 파랑 = 세로 방향, 가운데 회색 = 휘지 않음 */
-function mapURI(w: number, h: number, r: number, o: Required<Opts>) {
+function mapURI(w: number, h: number, r: number, o: Required<Omit<Opts, 'enabled'>>) {
   const b = Math.min(w, h) * o.border
   const svg =
     `<svg xmlns="${NS}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
@@ -60,10 +69,10 @@ function el<K extends string>(tag: K, attrs: Record<string, string | number>) {
 }
 
 export function useLiquidGlass<T extends HTMLElement>(ref: RefObject<T | null>, opts: Opts = {}) {
-  const { scale = -120, border = 0.08, blur = 10, chroma = [0, 8, 16], after = 'saturate(1.5)' } = opts
+  const { scale = -120, border = 0.08, blur = 10, chroma = [0, 8, 16], after = 'saturate(1.5)', enabled = true } = opts
   useEffect(() => {
     const node = ref.current
-    if (!node || !supported()) return
+    if (!enabled || !node || !supported()) return
     const o = { scale, border, blur, chroma, after }
     const id = `lg-${++seq}`
     const filter = el('filter', {
@@ -102,5 +111,5 @@ export function useLiquidGlass<T extends HTMLElement>(ref: RefObject<T | null>, 
       node.classList.remove('lg-on')
       node.style.backdropFilter = ''
     }
-  }, [ref, scale, border, blur, after, chroma[0], chroma[1], chroma[2]])
+  }, [enabled, ref, scale, border, blur, after, chroma[0], chroma[1], chroma[2]])
 }

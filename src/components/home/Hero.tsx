@@ -32,13 +32,14 @@ const onGlassMove = (e: PointerEvent<HTMLDivElement>) => {
   btn.style.setProperty('--my', `${e.clientY - r.top}px`)
 }
 
-export function Hero() {
+/** ready: 인트로가 끝났는지 — 유리 굴절 효과는 그 뒤에 만들어 인트로 렉을 줄임 */
+export function Hero({ ready = true }: { ready?: boolean }) {
   const primaryRef = useRef<HTMLAnchorElement>(null)
   const ghostRef = useRef<HTMLAnchorElement>(null)
-  useLiquidGlass(primaryRef, { scale: -60, border: 0.16, blur: 4 })
-  useLiquidGlass(ghostRef, { scale: -60, border: 0.16, blur: 4 })
+  useLiquidGlass(primaryRef, { scale: -60, border: 0.16, blur: 4, enabled: ready })
+  useLiquidGlass(ghostRef, { scale: -60, border: 0.16, blur: 4, enabled: ready })
   const badgeRef = useRef<HTMLAnchorElement>(null)
-  useLiquidGlass(badgeRef, { scale: -45, border: 0.2, blur: 3 })
+  useLiquidGlass(badgeRef, { scale: -45, border: 0.2, blur: 3, enabled: ready })
 
   // 첫 화면이 안 보이면 계속 도는 애니메이션을 멈춤 (CSS: .h-hero[data-off])
   const heroRef = useRef<HTMLElement>(null)

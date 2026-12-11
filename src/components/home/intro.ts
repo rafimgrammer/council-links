@@ -42,17 +42,36 @@ function finishIntro(root: HTMLElement) {
 
 /**
  * 첫 화면 인트로 진행 상태. root(.home)에 data-intro 로 넣어 씁니다.
+ * - 'wait': 글꼴이 준비될 때까지(최대 WAIT_MAX ms) 애니메이션을 멈춰 둠 — 첫 로딩의 무거운 계산과 고리 연출이 겹쳐 끊기지 않게
  * - 'play': 인트로 중 (스크롤 잠금, 버튼 막힘) → INTRO.ui 초 뒤 'done'
  * - 인트로 중 화면을 탭·클릭하거나 키를 누르면 바로 최종 상태로 (건너뛰기)
  * - 들어올 때마다(새로고침 포함) 재생. 동작 줄이기 설정, #pledge 같은 섹션 주소로 들어온 경우엔 처음부터 최종 상태
  */
+/** 인트로 시작 전 글꼴을 기다리는 최대 시간(ms) */
+const WAIT_MAX = 700
+
+export type IntroPhase = 'wait' | 'play' | 'done'
+
 export function useIntro(rootRef: RefObject<HTMLElement | null>) {
   const [skipAtStart] = useState(
     () =>
       !!window.location.hash ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
-  const [done, setDone] = useState(skipAtStart)
+  const [phase, setPhase] = useState<IntroPhase>(skipAtStart ? 'done' : 'wait')
+  const done = phase === 'done'
+  const setDone = (v: true) => v && setPhase('done')
+
+  // 새로고침할 때 브라우저가 이전 스크롤 위치를 되살리지 않게 (아래로 내린 채 새로고침하면
+  // 인트로의 스크롤 잠금 + 첫 화면 밖 애니메이션 멈춤이 겹쳐 사이트가 멈춘 것처럼 보였음)
+  useLayoutEffect(() => {
+    if (!('scrollRestoration' in history)) return
+    const prev = history.scrollRestoration
+    history.scrollRestoration = 'manual'
+    return () => {
+      history.scrollRestoration = prev
+    }
+  }, [])
 
   // 생략하는 경우: 첫 화면을 그리기 전에 모든 등장 효과를 끝난 상태로
   useLayoutEffect(() => {
@@ -64,6 +83,7 @@ export function useIntro(rootRef: RefObject<HTMLElement | null>) {
     if (!root || done) return
 
     const html = document.documentElement
+    window.scrollTo(0, 0) // 인트로는 항상 맨 위에서
     const prevOverflow = html.style.overflow
     html.style.overflow = 'hidden'
 
@@ -73,18 +93,30 @@ export function useIntro(rootRef: RefObject<HTMLElement | null>) {
       flushSync(() => setDone(true))
       finishIntro(root)
     }
-    const timer = window.setTimeout(() => end(false), INTRO.ui * 1000)
+    // 글꼴 준비(또는 최대 WAIT_MAX) 뒤 재생 시작, 그때부터 INTRO.ui 초 뒤 끝
+    let timer = 0
+    let started = false
+    const start = () => {
+      if (started) return
+      started = true
+      setPhase((p) => (p === 'wait' ? 'play' : p))
+      timer = window.setTimeout(() => end(false), INTRO.ui * 1000)
+    }
+    const waitTimer = window.setTimeout(start, WAIT_MAX)
+    document.fonts?.ready.then(() => requestAnimationFrame(start))
     const onSkip = () => end(true)
     root.addEventListener('pointerdown', onSkip)
     window.addEventListener('keydown', onSkip)
 
     return () => {
+      started = true
       clearTimeout(timer)
+      clearTimeout(waitTimer)
       root.removeEventListener('pointerdown', onSkip)
       window.removeEventListener('keydown', onSkip)
       html.style.overflow = prevOverflow
     }
   }, [done, rootRef])
 
-  return done
+  return phase
 }
