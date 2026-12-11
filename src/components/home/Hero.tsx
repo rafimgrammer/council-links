@@ -14,7 +14,7 @@ const SPARKLES: [number, number, number, number][] = [
 const ORG_WORDS: { w: string; accent?: boolean }[] = [
   { w: '한림대학교' },
   { w: '컴퓨터공학과' },
-  { w: '1기', accent: true },
+  { w: '제1대', accent: true },
   { w: '학생회', accent: true },
 ]
 
@@ -50,6 +50,7 @@ export function Hero() {
             <span aria-hidden="true">영</span>
             <span aria-hidden="true">원</span>
           </b>
+          <i aria-hidden="true" />
         </div>
         {/* 무슨 사이트인지 바로 보이도록 한국어 이름 */}
         <h1 className="h-org">
@@ -78,7 +79,7 @@ export function Hero() {
       </div>
 
       <div className="h-hero-art">
-        <div className={`h-logo${done ? ' done' : ''}`} role="img" aria-label="한림대학교 컴퓨터공학과 1기 학생회 로고">
+        <div className={`h-logo${done ? ' done' : ''}`} role="img" aria-label="한림대학교 컴퓨터공학과 제1대 학생회 로고">
           <div className="h-fx" aria-hidden="true">
             {SPARKLES.map(([x, y, d, s], k) => (
               <span key={k} className="sparkle" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${d}s`, scale: s } as CSSProperties} />

@@ -9,6 +9,7 @@ import { Team } from '../components/home/Team'
 import { News } from '../components/home/News'
 import { Contact } from '../components/home/Contact'
 import { Footer } from '../components/home/Footer'
+import { RecruitPopup } from '../components/home/RecruitPopup'
 import '../styles/home.css'
 
 /** 맨 위로 버튼: 한 화면 넘게 내려온 상태에서 위로 스크롤할 때만 나타남 (내용을 덜 가리게) */
@@ -48,7 +49,7 @@ function ToTop() {
 
 export default function HomePage() {
   useEffect(() => {
-    document.title = '한림대 컴퓨터공학과 1기 학생회'
+    document.title = '한림대 컴퓨터공학과 제1대 학생회'
     // 주소에 #pledge 같은 위치가 있으면 그 섹션으로, 없으면 맨 위로 (부드러운 스크롤 없이 바로)
     const id = decodeURIComponent(window.location.hash.slice(1))
     const target = id ? document.getElementById(id) : null
@@ -88,6 +89,8 @@ export default function HomePage() {
       </main>
       <Footer />
       <ToTop />
+      {/* 첫 방문 지원하기 팝업 — 모집이 끝나면 이 줄을 지우면 됩니다 */}
+      <RecruitPopup />
     </div>
   )
 }

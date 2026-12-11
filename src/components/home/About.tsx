@@ -14,9 +14,9 @@ const PARTS = [
   {
     key: 'ring',
     tab: '고리',
-    title: '고리',
-    text: '01을 둘러싼 고리는 지금 학번과 다음 학번이 이어진다는 뜻이에요.',
-    layers: ['outer', 'inner'],
+    title: '무한대 고리',
+    text: '01을 감싸고 도는 뫼비우스 띠 모양의 고리는 지금 학번과 다음 학번이 끝없이 이어진다는 뜻이에요.',
+    layers: ['loop'],
   },
   {
     key: 'star',

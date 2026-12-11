@@ -74,7 +74,7 @@ export function Nav() {
       <nav className="h-nav h-glass" aria-label="주 메뉴">
         <a href="#top" className="h-brand" onClick={close}>
           <span className="h-mk" aria-hidden="true" />
-          <span>컴퓨터공학과 1기 학생회</span>
+          <span>컴퓨터공학과 제1대 학생회</span>
         </a>
         <div id="h-menu" className={`h-menu${open ? ' open' : ''}`}>
           {ITEMS.map((it) => (

@@ -2,7 +2,8 @@ import type { CSSProperties } from 'react'
 import outer from '../assets/logo/outer.png'
 import text from '../assets/logo/text.png'
 import inner from '../assets/logo/inner.png'
-import mark from '../assets/logo/mark.png'
+import mark from '../assets/logo/mark.png' // 01 글자
+import loop from '../assets/logo/loop.png' // 01 을 감싸는 무한대(뫼비우스 띠) 고리
 import top from '../assets/logo/top.png'
 import sideL from '../assets/logo/sideL.png'
 import sideR from '../assets/logo/sideR.png'
@@ -13,6 +14,7 @@ const LAYERS = [
   { key: 'outer', src: outer },
   { key: 'inner', src: inner },
   { key: 'text', src: text },
+  { key: 'loop', src: loop },
   { key: 'mark', src: mark },
   { key: 'top', src: top },
   { key: 'sideL', src: sideL },

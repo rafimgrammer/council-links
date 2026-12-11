@@ -89,7 +89,7 @@ export default function LinkPage() {
 
   // 탭 제목 (홍보 사이트에서 돌아왔을 때도 맞게)
   useEffect(() => {
-    document.title = '한림대 컴퓨터공학과 1기 학생회'
+    document.title = '한림대 컴퓨터공학과 제1대 학생회'
   }, [])
 
   // 자리 잡은 뒤: 마우스/폰 기울기를 따라 로고가 살짝 3D로 회전 (리렌더 없이 transform만)

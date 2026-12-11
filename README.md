@@ -1,4 +1,4 @@
-# 한림대 컴퓨터공학과 1기 학생회 사이트
+# 한림대 컴퓨터공학과 제1대 학생회 사이트
 
 React + Vite + TypeScript + React Router · Netlify 배포 (https://youngwon01.netlify.app)
 
