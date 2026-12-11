@@ -17,25 +17,17 @@ export default function HomePage() {
   }, [])
 
   return (
-    <div
-      className="home"
-      style={{
-        minHeight: '100vh',
-        fontFamily: "'Noto Sans KR', system-ui, sans-serif",
-        color: '#2a2040',
-        background: 'linear-gradient(180deg, #fbfafe 0%, #f1ecf9 22%, #e7def5 48%, #d9cbf0 76%, #c9b5e7 100%)',
-        wordBreak: 'keep-all',
-        overflow: 'hidden',
-      }}
-    >
+    <div className="home">
       <Nav />
-      <Hero />
-      <About />
-      <Pledge />
-      <Calendar />
-      <Team />
-      <News />
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Pledge />
+        <Calendar />
+        <Team />
+        <News />
+        <Contact />
+      </main>
       <Footer />
     </div>
   )

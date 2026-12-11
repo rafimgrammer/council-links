@@ -23,7 +23,8 @@ GitHub `main`에 push하면 Netlify가 자동으로 다시 배포합니다.
 | 달력 일정 | `src/data/home.ts` (`EVENTS`, 처음 보여 줄 달 `CALENDAR_START`) |
 | 홍보 사이트 각 섹션 문구 | `src/components/home/*.tsx` (Hero, About, Pledge, Team, News, Contact, Footer) |
 | 오픈채팅 · 인스타 주소 | `src/components/home/Contact.tsx` 맨 위 상수 |
-| 임원진 사진 | `src/components/home/Team.tsx` (맨 위 주석 참고) |
+| 임원진 이름 · 사진 | `src/components/home/Team.tsx` 맨 위 `MEMBERS` |
+| 공약 | `src/components/home/Pledge.tsx` 맨 위 `PLEDGES` |
 | 카톡 미리보기 이미지 · 문구 | `public/og.png`, `index.html`의 `og:` 태그 |
 
 ## 구조
@@ -36,8 +37,9 @@ src/
   components/home/         홍보 사이트 섹션 + Calendar(달 이동)
   data/links.ts            지원 페이지 문구 · 링크
   data/home.ts             달력 일정
-  styles/link.css          지원 페이지 스타일 + 로고 애니메이션
-  styles/home.css          홍보 사이트 스타일 (.home 범위)
+  styles/logo.css          로고 등장 애니메이션 (두 페이지 공용)
+  styles/link.css          링크트리 스타일 (인트로 이동 · 카드)
+  styles/home.css          홍보 사이트 스타일 (h- 클래스, 900px · 600px 기준 모바일 대응)
   assets/logo/             로고 마스크 PNG (전체 1장 + 레이어 7장)
 public/_redirects          Netlify에서 /link 새로고침 시 404 방지
 public/og.png              링크 미리보기 이미지

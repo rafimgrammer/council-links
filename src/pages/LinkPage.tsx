@@ -15,7 +15,12 @@ const prefersReduced = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** 자리 잡은 뒤 로고 크기(px): 화면에 맞춰 */
-const slotSize = () => Math.round(Math.min(window.innerWidth * 0.62, window.innerHeight * 0.34, 250))
+const slotSize = () =>
+  Math.round(
+    window.innerWidth < 600
+      ? Math.min(window.innerWidth * 0.5, window.innerHeight * 0.27, 220) // 모바일: 로고를 조금 줄여 링크가 위쪽에 보이게
+      : Math.min(window.innerWidth * 0.62, window.innerHeight * 0.34, 250),
+  )
 
 /** 인트로 동안 로고 주변에서 반짝이는 작은 별 위치 (x%, y%, 지연초, 크기) */
 const SPARKLES: [number, number, number, number][] = [
