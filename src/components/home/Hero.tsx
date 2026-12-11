@@ -22,26 +22,20 @@ export function Hero() {
   return (
     <section id="top" className="h-hero">
       <div className="h-hero-text">
-        {/* 모집 배지 — 모집이 끝나면 이 Link 를 지우면 됩니다 */}
-        <Link to="/link" className="h-recruit h-rise" style={rise(0)}>
-          <i aria-hidden="true" />
-          제1대 학생회 모집 중
-          <b>지원하기 →</b>
-        </Link>
-        {/* 무슨 사이트인지 바로 보이도록 한국어 이름을 제일 크게 */}
-        <h1 className="h-org h-rise" style={rise(1)}>
-          한림대학교 컴퓨터공학과 <span>1기 학생회</span>
-        </h1>
-        <p className="h-title h-rise" style={rise(2)}>
+        <p className="h-title h-rise" style={rise(0)}>
           From binary,
           <br />
           <span>Beyond binary</span>
         </p>
-        <div className="h-name h-rise" style={rise(3)}>
+        <div className="h-name h-rise" style={rise(1)}>
           <i aria-hidden="true" />
           <b>영원</b>
         </div>
-        <div className="h-actions h-rise" style={rise(4)}>
+        {/* 무슨 사이트인지 바로 보이도록 한국어 이름 */}
+        <h1 className="h-org h-rise" style={rise(2)}>
+          한림대학교 컴퓨터공학과 <span>1기 학생회</span>
+        </h1>
+        <div className="h-actions h-rise" style={rise(3)}>
           <a href="#pledge" className="h-btn h-btn-primary h-lift">
             공약 살펴보기
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -50,6 +44,12 @@ export function Hero() {
           </a>
           <a href="#contact" className="h-btn h-btn-ghost h-glass h-lift">학생회 문의</a>
         </div>
+        {/* 모집 배지 — 모집이 끝나면 이 Link 를 지우면 됩니다 */}
+        <Link to="/link" className="h-recruit h-rise" style={rise(4)}>
+          <i aria-hidden="true" />
+          제1대 학생회 모집 중
+          <b>지원하기 →</b>
+        </Link>
       </div>
 
       <div className="h-hero-art">

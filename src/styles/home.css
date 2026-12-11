@@ -87,7 +87,7 @@ html { scroll-behavior: smooth; }
 .h-hero-text { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
 /* 모집 배지 */
 .home .h-recruit {
-  align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+  align-self: flex-start; margin-top: 2px; display: inline-flex; align-items: center; gap: 8px;
   padding: 9px 16px 9px 13px; border-radius: 999px; font-size: 14px; font-weight: 700;
   color: #4a2f80; background: rgba(255, 255, 255, 0.8);
   border: 1px solid rgba(122, 76, 184, 0.28);
@@ -97,14 +97,19 @@ html { scroll-behavior: smooth; }
 }
 .home .h-recruit:hover { color: #4a2f80; background: #fff; transform: translateY(-2px); }
 .h-recruit b { color: var(--h-accent); }
-.h-recruit i { position: relative; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #e0457b; }
+/* 점: 사이트 보라색과 어울리는 밝은 바이올렛 + 은은한 빛 */
+.h-recruit i {
+  position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e3b8ff, #a35ce6 70%);
+  box-shadow: 0 0 0 3px rgba(163, 92, 230, 0.16), 0 0 8px rgba(163, 92, 230, 0.7);
+}
 .h-recruit i::after {
-  content: ''; position: absolute; inset: 0; border-radius: 50%; background: #e0457b;
+  content: ''; position: absolute; inset: 0; border-radius: 50%; background: #a35ce6;
   animation: h-ping 1.8s ease-out infinite;
 }
 @keyframes h-ping { from { transform: scale(1); opacity: 0.6; } to { transform: scale(2.8); opacity: 0; } }
 /* 사이트 이름 (한국어) */
-.home .h-org { font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
+.home .h-org { margin-top: 2px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
 .h-org span { color: var(--h-accent); }
 .h-title { font-family: Cinzel, serif; font-size: clamp(38px, 4.6vw, 62px); line-height: 1.12; font-weight: 700; letter-spacing: 0.01em; }
 .h-title span { color: var(--h-accent); }
@@ -253,12 +258,12 @@ html { scroll-behavior: smooth; }
 
   /* 첫 화면에 "무슨 사이트인지"가 바로 보이도록 로고는 작게, 글자는 위로 */
   .h-hero { padding: 14px 20px 48px; gap: 16px; }
-  .h-logo { width: min(40vw, 170px); }
+  .h-logo { width: min(62vw, 250px); } /* 모집 배지를 아래로 옮긴 만큼 로고를 크게 */
   .home .h-org { font-size: clamp(21px, 6vw, 24px); }
   .home .h-recruit { font-size: 13.5px; padding: 8px 14px 8px 12px; }
   .h-title { font-size: clamp(26px, 7.6vw, 34px); }
   .h-name b { font-size: 19px; }
-  .h-name { margin-top: -6px; }
+  .h-name { margin-top: -4px; }
   .h-hero-text { gap: 14px; }
   .h-actions { width: 100%; }
   .h-actions .h-btn { flex: 1 1 0; padding: 14px 16px; font-size: 15px; }
