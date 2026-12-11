@@ -37,7 +37,11 @@ export function Calendar() {
     fetch(API_URL, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then((data: { events: CalendarEvent[] }) => {
-        setSchool(data.events)
+        // 모양이 맞는 일정만 사용 (서버 응답이 이상해도 화면이 깨지지 않게)
+        const ok = (Array.isArray(data.events) ? data.events : []).filter(
+          (e) => typeof e?.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.d) && typeof e.t === 'string' && (e.end === undefined || typeof e.end === 'string'),
+        )
+        setSchool(ok)
         setStatus('ok')
       })
       .catch((e) => {

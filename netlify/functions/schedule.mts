@@ -94,7 +94,17 @@ const json = (data: unknown, status: number, cache: string) =>
     },
   })
 
-export default async function handler(): Promise<Response> {
+/** 이상한 요청 거르기 (news.mts 와 같은 내용 — 함수 파일끼리는 import 하지 않음) */
+function rejectOdd(req?: Request): Response | null {
+  if (!req) return null // 로컬 개발 서버
+  if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'GET, HEAD' } })
+  if (new URL(req.url).search) return new Response('Bad Request', { status: 400, headers: { 'Netlify-CDN-Cache-Control': 'public, s-maxage=86400' } })
+  return null
+}
+
+export default async function handler(req?: Request): Promise<Response> {
+  const bad = rejectOdd(req)
+  if (bad) return bad
   // 지금 학년도 (1·2월은 전년도 학년도)
   const now = new Date(Date.now() + 9 * 3600_000) // 한국 시간
   const acad = now.getUTCMonth() >= 2 ? now.getUTCFullYear() : now.getUTCFullYear() - 1

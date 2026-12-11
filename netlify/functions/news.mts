@@ -66,7 +66,21 @@ const json = (data: unknown, status: number, cache: string) =>
     },
   })
 
-export default async function handler(): Promise<Response> {
+
+/**
+ * 이상한 요청 거르기: GET/HEAD 가 아니거나 주소 뒤에 ?쿼리가 붙은 요청은 학교 서버에 가지 않고 바로 거절.
+ * (?x=1, ?x=2 … 처럼 매번 다른 주소로 부르면 CDN 캐시를 건너뛰어 학교 서버에 요청이 쏟아질 수 있어서)
+ */
+function rejectOdd(req?: Request): Response | null {
+  if (!req) return null // 로컬 개발 서버
+  if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'GET, HEAD' } })
+  if (new URL(req.url).search) return new Response('Bad Request', { status: 400, headers: { 'Netlify-CDN-Cache-Control': 'public, s-maxage=86400' } })
+  return null
+}
+
+export default async function handler(req?: Request): Promise<Response> {
+  const bad = rejectOdd(req)
+  if (bad) return bad
   try {
     const res = await fetch(BOARD_URL, {
       headers: { 'User-Agent': 'Mozilla/5.0 (compatible; council-links-news/1.0)', Accept: 'text/html' },

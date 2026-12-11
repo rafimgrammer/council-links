@@ -40,7 +40,11 @@ export function News() {
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then((data: { items: NewsItem[]; updatedAt: string }) => {
         // 고정 공지·일반 공지 섞어서 최신 날짜순 (같은 날짜면 학교 사이트 순서 유지)
-        const items = [...data.items].sort((a, b) => b.date.localeCompare(a.date)).slice(0, COUNT)
+        // 혹시 서버 응답이 이상해도 학교 공지 주소(https://sw.hallym.ac.kr/…)가 아닌 링크는 버림
+        const safe = (Array.isArray(data.items) ? data.items : []).filter(
+          (n) => typeof n?.title === 'string' && typeof n.date === 'string' && typeof n.href === 'string' && n.href.startsWith('https://sw.hallym.ac.kr/'),
+        )
+        const items = safe.sort((a, b) => b.date.localeCompare(a.date)).slice(0, COUNT)
         setState(items.length ? { status: 'ok', items, updatedAt: data.updatedAt } : { status: 'error' })
       })
       .catch((e) => {
