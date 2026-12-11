@@ -11,7 +11,7 @@ export function Pledge() {
     <section id="pledge" className="h-sec">
       <div className="h-head">
         <div className="h-head-text">
-          <p className="h-eyebrow">PLEDGE</p>
+          <p className="h-eyebrow"><span>010</span>공약</p>
           <h2 className="h-h2">우리가 약속하는 것</h2>
         </div>
         <p className="h-lead">약속은 지켰을 때 의미가 있습니다. 진행 상황을 이 페이지에서 계속 공개하겠습니다.</p>

@@ -76,7 +76,7 @@ export function Calendar() {
     <section id="events" className="h-sec">
       <div className="h-head">
         <div className="h-head-text">
-          <p className="h-eyebrow">CALENDAR</p>
+          <p className="h-eyebrow"><span>011</span>일정</p>
           <h2 className="h-h2">학과 일정 한눈에 보기</h2>
         </div>
         <div className="h-legend">

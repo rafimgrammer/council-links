@@ -1,9 +1,11 @@
 export function About() {
   return (
     <section id="about" className="h-sec">
-      <div className="h-head h-head-center">
-        <p className="h-eyebrow">ABOUT</p>
-        <h2 className="h-h2">로고에 담은 세 가지 마음</h2>
+      <div className="h-head">
+        <div className="h-head-text">
+          <p className="h-eyebrow"><span>001</span>소개</p>
+          <h2 className="h-h2">로고에 담은 세 가지 마음</h2>
+        </div>
         <p className="h-lead">숫자 01과 그 둘레를 감싼 고리, 그리고 세 개의 별. 우리가 어떤 학생회가 되고 싶은지를 담았습니다.</p>
       </div>
       <div className="h-grid-3">

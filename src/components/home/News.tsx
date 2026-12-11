@@ -12,7 +12,7 @@ export function News() {
     <section id="news" className="h-sec">
       <div className="h-head">
         <div className="h-head-text">
-          <p className="h-eyebrow">NEWS</p>
+          <p className="h-eyebrow"><span>101</span>소식</p>
           <h2 className="h-h2">학교 소식</h2>
         </div>
         <div className="h-live">
@@ -22,7 +22,7 @@ export function News() {
       </div>
       <div className="h-news h-glass">
         {NEWS.map((n, i) => (
-          <a key={i} href={n.href} className="h-news-item h-lift">
+          <a key={i} href={n.href} className="h-news-item">
             <span className={`h-tag${i === 0 ? ' on' : ''}`}>{n.tag}</span>
             <strong>{n.title}</strong>
             <time>{n.date}</time>

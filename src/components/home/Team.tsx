@@ -16,9 +16,11 @@ const MEMBERS: { role: string; name: string; photo?: string }[] = [
 export function Team() {
   return (
     <section id="team" className="h-sec">
-      <div className="h-head h-head-center">
-        <p className="h-eyebrow">TEAM</p>
-        <h2 className="h-h2">함께하는 사람들</h2>
+      <div className="h-head">
+        <div className="h-head-text">
+          <p className="h-eyebrow"><span>100</span>임원진</p>
+          <h2 className="h-h2">함께하는 사람들</h2>
+        </div>
       </div>
       <div className="h-team">
         {MEMBERS.map((m) => (

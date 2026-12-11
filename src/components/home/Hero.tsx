@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { LogoMark } from '../LogoMark'
+import { Scramble } from './Scramble'
 
 /** 로고 주변 반짝이 위치 (x%, y%, 지연초, 크기) — 링크트리 인트로와 같은 느낌 */
 const SPARKLES: [number, number, number, number][] = [
@@ -9,8 +10,22 @@ const SPARKLES: [number, number, number, number][] = [
   [50, 2, 1.4, 0.9], [26, 96, 0.9, 0.8], [76, 94, 1.6, 1],
 ]
 
-const rise = (i: number) => ({ '--i': i } as CSSProperties)
+/** 학교 이름: 단어별로 등장, accent 는 보라색 */
+const ORG_WORDS: { w: string; accent?: boolean }[] = [
+  { w: '한림대학교' },
+  { w: '컴퓨터공학과' },
+  { w: '1기', accent: true },
+  { w: '학생회', accent: true },
+]
 
+/*
+  첫 화면 등장 순서 (초)
+  0.0  로고: 별빛 → 선 그리기 → 01
+  0.35 슬로건: 0/1 로 깜빡이다 글자로 풀림
+  1.05 영원: 선이 그어지고 글자가 돌며 등장
+  1.30 학교 이름: 단어별로 블러에서 선명하게
+  1.65 버튼 → 1.95 모집 배지 (점 점등 + 테두리 빛)
+*/
 export function Hero() {
   // 선 그리기가 끝나면 마스크를 걷어 그림자 가장자리가 잘리지 않게 (이후엔 다시 그릴 것도 없음)
   const [done, setDone] = useState(false)
@@ -22,20 +37,30 @@ export function Hero() {
   return (
     <section id="top" className="h-hero">
       <div className="h-hero-text">
-        <p className="h-title h-rise" style={rise(0)}>
-          From binary,
-          <br />
-          <span>Beyond binary</span>
+        <p className="h-title">
+          <span className="h-sr">From binary, Beyond binary</span>
+          <Scramble
+            delay={350}
+            lines={[{ text: 'From binary,' }, { text: 'Beyond binary', className: 'h-title-accent' }]}
+          />
         </p>
-        <div className="h-name h-rise" style={rise(1)}>
+        <div className="h-name">
           <i aria-hidden="true" />
-          <b>영원</b>
+          <b aria-label="영원">
+            <span aria-hidden="true">영</span>
+            <span aria-hidden="true">원</span>
+          </b>
         </div>
         {/* 무슨 사이트인지 바로 보이도록 한국어 이름 */}
-        <h1 className="h-org h-rise" style={rise(2)}>
-          한림대학교 컴퓨터공학과 <span>1기 학생회</span>
+        <h1 className="h-org">
+          {ORG_WORDS.map(({ w, accent }, i) => (
+            <span key={w}>
+              <span className={`h-w${accent ? ' acc' : ''}`} style={{ '--w': i } as CSSProperties}>{w}</span>
+              {i < ORG_WORDS.length - 1 ? ' ' : ''}
+            </span>
+          ))}
         </h1>
-        <div className="h-actions h-rise" style={rise(3)}>
+        <div className="h-actions">
           <a href="#pledge" className="h-btn h-btn-primary h-lift">
             공약 살펴보기
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -45,7 +70,7 @@ export function Hero() {
           <a href="#contact" className="h-btn h-btn-ghost h-glass h-lift">학생회 문의</a>
         </div>
         {/* 모집 배지 — 모집이 끝나면 이 Link 를 지우면 됩니다 */}
-        <Link to="/link" className="h-recruit h-rise" style={rise(4)}>
+        <Link to="/link" className="h-recruit">
           <i aria-hidden="true" />
           제1대 학생회 모집 중
           <b>지원하기 →</b>

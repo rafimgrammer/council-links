@@ -13,7 +13,11 @@ import '../styles/home.css'
 export default function HomePage() {
   useEffect(() => {
     document.title = '한림대 컴퓨터공학과 1기 학생회'
-    window.scrollTo({ top: 0 })
+    // 주소에 #pledge 같은 위치가 있으면 그 섹션으로, 없으면 맨 위로 (부드러운 스크롤 없이 바로)
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    const target = id ? document.getElementById(id) : null
+    if (target) target.scrollIntoView({ behavior: 'instant' })
+    else window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
 
   return (

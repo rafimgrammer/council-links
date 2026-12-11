@@ -39,11 +39,18 @@ export default function LinkPage() {
   const phaseRef = useRef(phase)
   phaseRef.current = phase
   const [geo, setGeo] = useState({ big: 300, tx: 0, ty: 0 })
+  const widthRef = useRef(0)
+  const toastTimer = useRef(0)
+  useEffect(() => () => clearTimeout(toastTimer.current), [])
 
   // 인트로 때 로고를 화면 정중앙에 크게 두기 위한 위치 계산
   useLayoutEffect(() => {
     const measure = () => {
-      const s = slotSize()
+      // 모바일에서 스크롤하면 주소창이 접히며 높이만 바뀌는데, 그때마다 로고 크기가 튀지 않도록
+      // 가로 폭이 바뀌었을 때(회전 등)만 로고 크기를 다시 계산
+      const widthChanged = window.innerWidth !== widthRef.current
+      widthRef.current = window.innerWidth
+      const s = widthChanged ? slotSize() : slot
       if (s !== slot) return setSlot(s) // 크기가 바뀌면 다시 레이아웃 후 측정
       const el = slotRef.current
       if (!el) return
@@ -149,7 +156,8 @@ export default function LinkPage() {
       }
       await navigator.clipboard.writeText(url)
       setToast('링크를 복사했어요')
-      window.setTimeout(() => setToast(null), 1800)
+      clearTimeout(toastTimer.current)
+      toastTimer.current = window.setTimeout(() => setToast(null), 1800)
     } catch {
       /* 공유 창을 닫은 경우 등은 무시 */
     }
