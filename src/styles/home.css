@@ -27,7 +27,7 @@ html { scroll-behavior: smooth; }
     0 1px 5px 0 rgba(60, 30, 110, 0.1),
     0 8px 24px -6px rgba(60, 30, 110, 0.16);
   min-height: 100vh;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-family: 'SUIT Variable', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   color: var(--h-ink);
   /* 첫 화면이 하얗게 비어 보이지 않도록 위쪽에 보라·분홍 빛 번짐을 깔고, 아래로 갈수록 진해지는 바탕 */
   background:
@@ -88,7 +88,7 @@ html { scroll-behavior: smooth; }
 .h-sec {
   max-width: 1180px; margin: 0 auto; padding: 56px 24px 88px;
   display: flex; flex-direction: column; gap: 32px;
-  scroll-margin-top: 84px; /* 고정 메뉴에 제목이 가려지지 않게 */
+  scroll-margin-top: 16px;
 }
 .h-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; }
 .h-head-text { display: flex; flex-direction: column; gap: 14px; }
@@ -123,24 +123,6 @@ html { scroll-behavior: smooth; }
   .h-wip-short { display: inline; }
 }
 
-/* ───────── 메뉴 (위에 고정) ───────── */
-.h-nav-wrap { position: sticky; top: 0; z-index: 40; max-width: 1180px; margin: 0 auto; padding: 14px 24px 0; }
-.h-nav {
-  position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 8px 8px 8px 14px; border-radius: 999px;
-}
-/* 메뉴바 뒤의 유리 층 (메뉴바 자체에 주면 안쪽 버튼·펼친 메뉴가 유리 효과를 못 받음) */
-.h-nav-glass { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
-.home .h-nav-glass.h-liquid { background: rgba(255, 255, 255, 0.42); } /* 글자가 잘 읽히도록 버튼보다 조금 더 하얗게 */
-.home .h-brand { display: flex; align-items: center; gap: 10px; color: var(--h-ink); min-width: 0; }
-.h-brand .h-mk { width: 32px; height: 32px; }
-.h-brand span:last-child { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; white-space: nowrap; }
-.h-menu { display: flex; align-items: center; gap: 2px; font-size: 14.5px; font-weight: 600; }
-.home .h-menu a { padding: 10px 13px; border-radius: 999px; color: #463c5e; transition: color 0.2s ease, background-color 0.2s ease; }
-.home .h-menu a:hover { color: var(--h-accent); background: rgba(122, 76, 184, 0.07); }
-/* 지금 보고 있는 섹션 */
-.home .h-menu a.on { color: var(--h-accent-deep); background: rgba(122, 76, 184, 0.11); }
-
 /* 맨 위 스크롤 진행 막대 (지원 브라우저만, 스크립트 없이) */
 .h-progress { display: none; }
 @supports (animation-timeline: scroll()) {
@@ -164,15 +146,6 @@ html { scroll-behavior: smooth; }
 .h-totop.show { opacity: 1; translate: none; scale: 1; pointer-events: auto; visibility: visible; transition-delay: 0s; }
 .home .h-totop.h-liquid { background: rgba(255, 255, 255, 0.3); }
 .h-totop:active { scale: 1.14; transition-duration: 0.18s; } /* 누르면 물방울처럼 부풀었다가 출렁이며 돌아옴 */
-.home .h-menu .h-menu-cta { margin-left: 6px; padding: 11px 18px; background: var(--h-ink); color: #fff; }
-.home .h-menu .h-menu-cta:hover { background: var(--h-accent); color: #fff; }
-.h-burger {
-  display: none; place-items: center; width: 44px; height: 44px; border-radius: 50%;
-  border: 0; background: rgba(122, 76, 184, 0.09); color: var(--h-accent-deep); cursor: pointer;
-  transition: transform 0.6s cubic-bezier(0.3, 1.8, 0.5, 1), background-color 0.3s ease;
-}
-.home .h-burger.h-liquid { background: rgba(196, 164, 245, 0.26); }
-.home .h-burger:active { transform: scale(1.14); transition-duration: 0.18s; transition-timing-function: var(--h-ease); }
 
 /* ───────── 첫 화면 ───────── */
 /* 첫 화면이 안 보일 땐 계속 도는 애니메이션(로고 둥실, 점 깜빡임)을 멈춰 렉 방지 — 보이면 그대로 이어짐 */
@@ -183,41 +156,42 @@ html { scroll-behavior: smooth; }
 }
 .h-hero-text { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
 
-/* 슬로건: 0/1 로 깜빡이다가 글자로 풀림 (Scramble.tsx) */
-.h-title { font-family: Cinzel, serif; font-size: clamp(38px, 4.6vw, 62px); line-height: 1.12; font-weight: 700; letter-spacing: 0.01em; }
-.h-scr-line { display: block; }
-.h-title .h-title-accent { color: var(--h-accent); }
-.h-scr .c { position: relative; }
-.h-scr .c i { display: none; font-style: normal; }
-.h-scr .c.wait { color: transparent; }
-.h-scr .c.scr { color: transparent; }
-.h-scr .c.scr i { display: block; position: absolute; inset: 0; text-align: center; color: var(--h-accent); opacity: 0.5; }
-.h-scr .c.done { animation: h-settle 0.55s ease-out; }
-@keyframes h-settle { from { opacity: 0.35; text-shadow: 0 0 14px rgba(163, 92, 230, 0.9); } }
+/* 슬로건 */
+/* 영문 글꼴: Bodoni Moda — 굵기 대비가 큰 디도네 세리프, 강조 줄은 기울임 */
+.h-title { font-family: 'Bodoni Moda', Didot, Georgia, serif; font-optical-sizing: auto; font-size: clamp(42px, 5.2vw, 72px); line-height: 1.05; font-weight: 500; letter-spacing: -0.015em; }
+.h-title .h-title-accent { color: var(--h-accent); font-style: italic; letter-spacing: -0.015em; }
+/* ───── 아련한 등장: 안개 속에서 천천히 떠오르듯 (흐림 → 선명, 아주 느리게, 튕김 없이) ─────
+   로고 애니메이션(0~3초)과 겹치며 은은하게 따라 나옴 */
+.home { --h-mist: cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes h-mist {
+  0% { opacity: 0; filter: blur(14px); translate: 0 0.18em; letter-spacing: 0.06em; }
+  45% { opacity: 0.55; }
+  100% { opacity: 1; filter: blur(0); translate: 0 0; }
+}
+@keyframes h-mist-soft { from { opacity: 0; filter: blur(10px); translate: 0 10px; } }
+.h-tl { display: block; }
+.h-mist { display: inline-block; animation: h-mist 1.7s var(--h-mist) both; animation-delay: calc(0.35s + var(--m) * 0.2s); }
 
 /* 영원: 선이 그어지고 글자가 돌며 등장 */
 .h-name { display: flex; align-items: center; gap: 14px; margin-top: -4px; }
-.h-name i { width: 36px; height: 1.5px; background: var(--h-accent); opacity: 0.5; transform-origin: left center; animation: h-line 0.7s var(--h-ease) 1.05s both; }
-@keyframes h-line { from { transform: scaleX(0); } }
+.h-name i { width: 36px; height: 1.5px; background: var(--h-accent); opacity: 0.5; transform-origin: left center; animation: h-line 1.3s var(--h-mist) 1.05s both; }
+@keyframes h-line { from { transform: scaleX(0); opacity: 0; } }
 .h-name b { font-size: 26px; font-weight: 800; letter-spacing: 0.5em; margin-right: -0.5em; color: var(--h-accent); }
-.h-name i:last-child { transform-origin: right center; animation-delay: 1.15s; }
-.h-name b span { display: inline-block; animation: h-flip 0.85s var(--h-ease) both; }
-.h-name b span:nth-child(1) { animation-delay: 1.2s; }
-.h-name b span:nth-child(2) { animation-delay: 1.32s; }
-@keyframes h-flip { from { opacity: 0; transform: perspective(400px) rotateX(-80deg) translateY(0.3em); filter: blur(3px); } }
+.h-name i:last-child { transform-origin: right center; animation-delay: 1.05s; }
+.h-name b span { display: inline-block; animation: h-mist-soft 1.6s var(--h-mist) both; }
+.h-name b span:nth-child(1) { animation-delay: 1.12s; }
+.h-name b span:nth-child(2) { animation-delay: 1.3s; }
 
 /* 학교 이름: 단어별로 블러에서 선명하게 */
 .home .h-org { margin-top: 2px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
-.h-w { display: inline-block; animation: h-word 0.9s var(--h-ease) both; animation-delay: calc(1.3s + var(--w) * 90ms); }
-@keyframes h-word { from { opacity: 0; transform: translateY(55%); filter: blur(8px); } }
+.h-w { display: inline-block; animation: h-mist 1.6s var(--h-mist) both; animation-delay: calc(1.4s + var(--w) * 0.11s); }
 .h-w.acc { color: var(--h-accent); }
 
-/* 버튼: 살짝 튕기며 등장 */
+/* 버튼: 흐릿하게 천천히 떠오르며 등장 */
 .h-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
-.h-hero .h-actions > * { animation: h-pop 0.9s var(--h-spring) backwards; }
-.h-hero .h-actions > :nth-child(1) { animation-delay: 1.65s; }
-.h-hero .h-actions > :nth-child(2) { animation-delay: 1.75s; }
-@keyframes h-pop { from { opacity: 0; translate: 0 18px; scale: 0.94; } }
+.h-hero .h-actions > * { animation: h-mist-soft 1.3s var(--h-mist) backwards; }
+.h-hero .h-actions > :nth-child(1) { animation-delay: 1.82s; }
+.h-hero .h-actions > :nth-child(2) { animation-delay: 1.95s; }
 
 /* ───── 애플 리퀴드 글래스 (헤더·첫 화면 버튼 공용) ─────
    투명한 유리 + 가장자리 빛 반사(안쪽 그림자 여러 겹). 뒤 화면 굴절은 src/lib/liquidGlass.ts 가 크로미움에서 덧씌움.
@@ -262,7 +236,7 @@ html { scroll-behavior: smooth; }
   padding: 9px 16px 9px 13px; border-radius: 999px; font-size: 14px; font-weight: 700;
   color: #4a2f80; /* 유리 모양은 .h-liquid */
   transition: transform 0.6s cubic-bezier(0.3, 1.8, 0.5, 1), background-color 0.3s ease;
-  animation: h-pop 0.9s var(--h-spring) 1.95s backwards;
+  animation: h-mist-soft 1.3s var(--h-mist) 2.1s backwards;
   -webkit-tap-highlight-color: transparent;
 }
 .home .h-recruit.h-liquid { background: rgba(255, 255, 255, 0.34); }
@@ -274,12 +248,12 @@ html { scroll-behavior: smooth; }
   position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #e3b8ff, #a35ce6 70%);
   box-shadow: 0 0 0 3px rgba(163, 92, 230, 0.16), 0 0 8px rgba(163, 92, 230, 0.7);
-  animation: h-ignite 0.7s var(--h-spring) 2.25s backwards;
+  animation: h-ignite 1.2s ease-out 2.45s backwards;
 }
-@keyframes h-ignite { from { scale: 0; opacity: 0; } }
+@keyframes h-ignite { from { opacity: 0; box-shadow: 0 0 0 0 rgba(163, 92, 230, 0), 0 0 0 rgba(163, 92, 230, 0); } }
 .h-recruit i::after {
   content: ''; position: absolute; inset: 0; border-radius: 50%; background: #a35ce6;
-  animation: h-ping 1.8s ease-out 2.6s infinite backwards;
+  animation: h-ping 2.4s ease-out 2.95s infinite backwards;
 }
 @keyframes h-ping { from { transform: scale(1); opacity: 0.6; } to { transform: scale(2.8); opacity: 0; } }
 
@@ -352,7 +326,7 @@ html { scroll-behavior: smooth; }
 @keyframes h-bar { from { transform: scaleX(0); } }
 
 /* ───────── 공약: 눌러서 펼치는 목록 ───────── */
-.h-pledge-no { font-family: Cinzel, serif; font-weight: 700; font-size: 15px; color: var(--h-accent); }
+.h-pledge-no { font-family: 'Bodoni Moda', Didot, Georgia, serif; font-style: italic; font-weight: 400; font-size: 19px; color: var(--h-accent); }
 .h-plist { border-radius: 24px; padding: 6px; }
 /* 아직 내용이 없을 때: "추후 입력 예정" 한 줄 */
 .h-tbd {
@@ -574,36 +548,17 @@ button.h-day:active { transform: scale(0.94); }
   .h-sec .h-head, .h-anat, .h-plist, .h-cal-row > *, .h-orgc-top, .h-orgc-depts, .h-news, .h-contact {
     animation: h-reveal linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 55%;
+    animation-range: entry 0% entry 65%;
   }
-  @keyframes h-reveal { from { opacity: 0; translate: 0 32px; } }
-}
-
-/* 큰 화면에선 메뉴가 메뉴바 안의 한 줄이라 유리 효과 없음 */
-@media (min-width: 901px) {
-  .h-menu { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  /* 스크롤하면 흐릿하게 떠오름 — 큰 덩어리는 흐림 대신 투명도만 (스크롤 렉 방지) */
+  .h-sec .h-head { animation-name: h-reveal-mist; }
+  @keyframes h-reveal { from { opacity: 0; translate: 0 26px; } 60% { opacity: 0.8; } }
+  @keyframes h-reveal-mist { from { opacity: 0; translate: 0 18px; filter: blur(8px); } 60% { opacity: 0.8; } }
 }
 
 /* ═════════════ 태블릿 ═════════════ */
 @media (max-width: 900px) {
-  .h-burger { display: grid; }
-  .h-menu {
-    position: absolute; left: 0; right: 0; top: calc(100% + 8px);
-    flex-direction: column; align-items: stretch; gap: 2px; padding: 8px;
-    border-radius: 24px;
-    /* 펼친 메뉴: 글씨가 잘 읽히도록 하얀 기가 많은 리퀴드 글래스 (굴절은 liquidGlass.ts) */
-    background: rgba(255, 255, 255, 0.62);
-    -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8);
-    box-shadow: var(--lg-shadow), 0 18px 40px -16px rgba(84, 52, 146, 0.35);
-    font-size: 16px;
-    opacity: 0; visibility: hidden; transform: translateY(-6px) scale(0.98); transform-origin: top center;
-    transition: opacity 0.22s ease, transform 0.22s var(--h-ease), visibility 0s linear 0.22s;
-  }
-  .h-menu.open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-  .home .h-menu a { padding: 14px 16px; border-radius: 14px; }
-  .home .h-menu .h-menu-cta { margin: 6px 0 0; text-align: center; }
-
-  .h-hero { flex-direction: column; padding: 24px 24px 72px; gap: 22px; text-align: center; }
+  .h-hero { flex-direction: column; padding: 40px 24px 72px; gap: 22px; text-align: center; }
   .h-hero-art { order: -1; flex: none; width: 100%; }
   .h-logo { width: min(36vw, 260px); }
   .h-hero-text { flex: none; align-items: center; }
@@ -628,23 +583,20 @@ button.h-day:active { transform: scale(0.94); }
 
 /* ═════════════ 휴대폰 ═════════════ */
 @media (max-width: 600px) {
-  .h-nav-wrap { padding: 10px 14px 0; }
-  .h-brand span:last-child { font-size: 14px; }
-  .h-brand .h-mk { width: 30px; height: 30px; }
 
   .home { --h-glow-a: 150vw 120vw; --h-glow-b: 140vw 120vw; --h-glow-c: 170vw 110vw; }
-  .h-hero { padding: 14px 20px 48px; gap: 16px; }
+  .h-hero { padding: 30px 20px 48px; gap: 16px; }
   .h-logo { width: min(62vw, 250px); }
   .home .h-org { font-size: clamp(21px, 6vw, 24px); }
   .home .h-recruit { font-size: 13.5px; padding: 8px 14px 8px 12px; }
-  .h-title { font-size: clamp(26px, 7.6vw, 34px); }
+  .h-title { font-size: clamp(38px, 11.5vw, 50px); }
   .h-name b { font-size: 19px; }
   .h-name { margin-top: -4px; }
   .h-hero-text { gap: 14px; }
   .h-actions { width: 100%; }
   .h-actions .h-btn { flex: 1 1 0; padding: 14px 16px; font-size: 15px; }
 
-  .h-sec { padding: 40px 18px 56px; gap: 22px; scroll-margin-top: 72px; }
+  .h-sec { padding: 40px 18px 56px; gap: 22px; scroll-margin-top: 12px; }
   .h-head-text { gap: 12px; }
   .h-lead, .h-head .h-lead { font-size: 15px; }
 
@@ -735,9 +687,9 @@ button.h-day:active { transform: scale(0.94); }
   position: relative; flex: none; width: 380px; aspect-ratio: 1; border-radius: 18px; overflow: hidden; scroll-snap-align: center;
   display: flex; flex-direction: column; padding: 30px 30px 26px;
   box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.55);
-  animation: h-pz-in 0.6s var(--h-ease) both; animation-delay: calc(0.08s * var(--i) + 0.1s);
+  animation: h-pz-in 0.9s var(--h-mist) both; animation-delay: calc(0.08s * var(--i) + 0.15s);
 }
-@keyframes h-pz-in { from { opacity: 0; translate: 0 26px; } }
+@keyframes h-pz-in { from { opacity: 0; translate: 0 18px; filter: blur(10px); } }
 .h-pz-body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .home .h-pz-card h3 { font-size: 30px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.22; }
 .h-pz-card h3 em { font-style: normal; }

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { LogoMark } from '../LogoMark'
-import { Scramble } from './Scramble'
 import { useLiquidGlass } from '../../lib/liquidGlass'
 
 /** 로고 주변 반짝이 위치 (x%, y%, 지연초, 크기) — 링크트리 인트로와 같은 느낌 */
@@ -65,10 +64,15 @@ export function Hero() {
       <div className="h-hero-text">
         <p className="h-title">
           <span className="h-sr">From binary, Beyond binary</span>
-          <Scramble
-            delay={350}
-            lines={[{ text: 'From binary,' }, { text: 'Beyond binary', className: 'h-title-accent' }]}
-          />
+          {/* 단어마다 안개 속에서 천천히 떠오르듯 (흐림 → 선명, 퍼진 자간 → 모임) */}
+          <span className="h-tl" aria-hidden="true">
+            <span className="h-mist" style={{ '--m': 0 } as CSSProperties}>From</span>{' '}
+            <span className="h-mist" style={{ '--m': 1 } as CSSProperties}>binary,</span>
+          </span>
+          <span className="h-tl h-title-accent" aria-hidden="true">
+            <span className="h-mist" style={{ '--m': 2 } as CSSProperties}>Beyond</span>{' '}
+            <span className="h-mist" style={{ '--m': 3 } as CSSProperties}>binary</span>
+          </span>
         </p>
         <div className="h-name">
           <i aria-hidden="true" />

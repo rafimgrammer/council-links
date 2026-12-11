@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import './styles/fonts.css'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import LinkPage from './pages/LinkPage'
 import HomePage from './pages/HomePage'

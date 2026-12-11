@@ -1,0 +1,9 @@
+/* 본문 글꼴: SUIT (https://sun.fo/suit) — 기하학적이고 깔끔한 산세리프, SIL OFL 1.1 (public/fonts/SUIT-LICENSE.txt)
+   사이트에 직접 넣어 외부 CDN 없이 받음. index.html 에서 미리 받기(preload) 함. */
+@font-face {
+  font-family: 'SUIT Variable';
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap; /* 글꼴 받는 동안에도 글자가 바로 보이게 */
+  src: url('/fonts/SUIT-Variable.woff2') format('woff2-variations'), url('/fonts/SUIT-Variable.woff2') format('woff2');
+}

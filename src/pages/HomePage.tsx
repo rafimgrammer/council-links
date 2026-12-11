@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
-import { Nav } from '../components/home/Nav'
 import { Hero } from '../components/home/Hero'
 import { About } from '../components/home/About'
 import { Pledge } from '../components/home/Pledge'
@@ -81,7 +80,6 @@ export default function HomePage() {
         <span className="h-wip-long">아직 만들고 있어서 일부 내용은 추후 입력 예정이에요.</span>
         <span className="h-wip-short">일부 내용은 추후 입력 예정</span>
       </p>
-      <Nav />
       <main>
         <Hero />
         <About />
