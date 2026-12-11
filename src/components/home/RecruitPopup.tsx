@@ -8,13 +8,13 @@ import { LINK } from '../../data/links'
  * 첫 방문 팝업존 (학교 홈페이지처럼 카드 여러 장이 나란히 뜨는 방식)
  * - 모집이 끝나면 HomePage.tsx 에서 <RecruitPopup /> 한 줄만 지우면 됩니다.
  * - 지금은 모집 공고 한 장만. 카드를 늘리려면 아래 CARDS 배열에 추가하면 됩니다 (2장 이상이면 넘김 화살표·점이 자동으로 생김).
- * - 첫 화면 애니메이션이 끝난 뒤(약 2.6초) 나타남
+ * - 첫 화면 인트로가 끝나고(ready) 잠시 뒤 나타남
  * - 닫으면 이번 방문 동안은 다시 안 뜸, "오늘 하루 열지 않기"는 자정까지
  * - #pledge 처럼 특정 섹션 주소로 들어온 경우엔 띄우지 않음
  */
 const HIDE_KEY = 'recruit-popup-hide-until'
 const SEEN_KEY = 'recruit-popup-seen'
-const DELAY_MS = 2600
+const DELAY_MS = 1200
 
 type Card = { key: string; label: string; href: string; external?: boolean; cta: string; body: ReactNode }
 
@@ -70,7 +70,7 @@ const storage = {
   },
 }
 
-export function RecruitPopup() {
+export function RecruitPopup({ ready = true }: { ready?: boolean }) {
   const [open, setOpen] = useState(false)
   const [closing, setClosing] = useState(false)
   const [page, setPage] = useState(0) // 휴대폰: 지금 보이는 카드
@@ -79,12 +79,12 @@ export function RecruitPopup() {
   const firstRef = useRef<HTMLAnchorElement>(null)
 
   useEffect(() => {
-    if (window.location.hash) return
+    if (!ready || window.location.hash) return
     if (Number(storage.get(localStorage, HIDE_KEY) || 0) > Date.now()) return
     if (storage.get(sessionStorage, SEEN_KEY)) return
     const t = setTimeout(() => setOpen(true), DELAY_MS)
     return () => clearTimeout(t)
-  }, [])
+  }, [ready])
 
   const close = (hideToday = false) => {
     if (closing) return

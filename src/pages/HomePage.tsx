@@ -10,6 +10,7 @@ import { Contact } from '../components/home/Contact'
 import { Footer } from '../components/home/Footer'
 import { RecruitPopup } from '../components/home/RecruitPopup'
 import { useLiquidGlass } from '../lib/liquidGlass'
+import { INTRO_VARS, useIntro } from '../components/home/intro'
 import '../styles/home.css'
 
 /** 맨 위로 버튼: 한 화면 넘게 내려온 상태에서 위로 스크롤할 때만 나타남 (내용을 덜 가리게) */
@@ -51,6 +52,10 @@ function ToTop() {
 }
 
 export default function HomePage() {
+  // 첫 화면 인트로 (궤도 → 로고 → 슬로건 → 영원 → 버튼). 시간표는 components/home/intro.ts
+  const rootRef = useRef<HTMLDivElement>(null)
+  const introDone = useIntro(rootRef)
+
   useEffect(() => {
     document.title = '한림대 컴퓨터공학과 제1대 학생회'
     // 주소에 #pledge 같은 위치가 있으면 그 섹션으로, 없으면 맨 위로 (부드러운 스크롤 없이 바로)
@@ -70,7 +75,7 @@ export default function HomePage() {
   }, [])
 
   return (
-    <div className="home">
+    <div className="home" ref={rootRef} data-intro={introDone ? 'done' : 'play'} style={INTRO_VARS}>
       {/* 맨 위 얇은 막대: 페이지를 얼마나 내려왔는지 */}
       <div className="h-progress" aria-hidden="true" />
       {/* 개발 중 안내 — 사이트가 완성되면 아래 <p className="h-wip"> 를 통째로 지우면 됩니다 */}
@@ -92,7 +97,7 @@ export default function HomePage() {
       <Footer />
       <ToTop />
       {/* 첫 방문 지원하기 팝업 — 모집이 끝나면 이 줄을 지우면 됩니다 */}
-      <RecruitPopup />
+      <RecruitPopup ready={introDone} />
     </div>
   )
 }

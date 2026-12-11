@@ -156,49 +156,46 @@ html { scroll-behavior: smooth; }
 }
 .h-hero-text { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
 
-/* 슬로건 */
+/* ───── 첫 화면 인트로 (궤도 → 로고 → 슬로건 → 영원 → 버튼) ─────
+   시간 값은 src/components/home/intro.ts 의 INTRO 한 곳에서 정하고, .home 에 CSS 변수로 들어옵니다.
+   --ld 로고 시작 · --t-copy 슬로건 · --t-name 영원 · --t-ui 버튼 등 나머지 · --t-step 버튼 사이 간격
+   .home[data-intro="play"] 인트로 중 / "done" 끝남(건너뛰기·재방문·동작 줄이기 포함) */
+.home { --h-mist: cubic-bezier(0.16, 1, 0.3, 1); --h-ease2: cubic-bezier(0.2, 0.75, 0.2, 1); --h-expo: cubic-bezier(0.87, 0, 0.13, 1); }
+@keyframes h-lineUp { from { translate: 0 110%; } }
+@keyframes h-spread { from { opacity: 0; letter-spacing: 1.6em; filter: blur(5px); } }
+@keyframes h-fadeUp { from { opacity: 0; translate: 0 12px; } }
+@keyframes h-fadeIn { from { opacity: 0; } }
+/* 인트로 중엔 버튼을 누를 수 없게 (등장 전 잘못 눌림 방지) */
+.home[data-intro="play"] :is(.h-actions a, .h-recruit) { pointer-events: none; }
+
+/* 슬로건: 아래에서 한 줄씩 올라옴 */
 /* 영문 글꼴: Cinzel — 로마 비문풍 대문자 세리프 */
 .h-title { font-family: Cinzel, serif; font-size: clamp(38px, 4.6vw, 62px); line-height: 1.12; font-weight: 700; letter-spacing: 0.01em; }
 .h-title .h-title-accent { color: var(--h-accent); }
-/* ───── 아련한 등장: 안개 속에서 천천히 떠오르듯 (흐림 → 선명, 아주 느리게, 튕김 없이) ─────
-   로고 애니메이션(0~3초)과 겹치며 은은하게 따라 나옴 */
-.home { --h-mist: cubic-bezier(0.16, 1, 0.3, 1); }
-@keyframes h-mist {
-  0% { opacity: 0; filter: blur(14px); translate: 0 0.18em; letter-spacing: 0.06em; }
-  45% { opacity: 0.55; }
-  100% { opacity: 1; filter: blur(0); translate: 0 0; }
-}
-@keyframes h-mist-soft { from { opacity: 0; filter: blur(10px); translate: 0 10px; } }
-.h-tl { display: block; }
-.h-mist { display: inline-block; animation: h-mist 1.4s var(--h-mist) both; animation-delay: calc(0.35s + var(--m) * 0.2s); }
-/* 흐릿할 땐 0/1 로 깜빡이다가 알아볼 즈음 진짜 글자로 (MistTitle — 슬로건·영원·학교 이름) — 진짜 글자는 투명하게 자리만 잡음 */
-:is(.h-mist, .h-w, .h-name b > span) .c { position: relative; display: inline-block; }
-:is(.h-mist, .h-w, .h-name b > span) .c i { display: none; font-style: inherit; }
-:is(.h-mist, .h-w, .h-name b > span) .c.scr { color: transparent; }
-:is(.h-mist, .h-w, .h-name b > span) .c.scr i { display: block; position: absolute; inset: 0; text-align: center; color: var(--h-accent); opacity: 0.75; }
-:is(.h-mist, .h-w, .h-name b > span) .c.done { animation: h-decoded 0.5s ease-out; }
-@keyframes h-decoded { from { opacity: 0.35; } }
+.h-title .h-tl { display: block; overflow: hidden; padding: 0.06em 0; }
+.h-title .h-tl > b { display: inline-block; font-weight: inherit; animation: h-lineUp 1s var(--h-expo) calc(var(--t-copy) + 0.15s) both; }
+.h-title .h-tl + .h-tl > b { animation-delay: calc(var(--t-copy) + 0.3s); }
 
-/* 영원: 선이 그어지고 글자가 돌며 등장 */
+/* 영원: 자간이 좁혀지며 나타남 + 양옆 선 */
 .h-name { display: flex; align-items: center; gap: 14px; margin-top: -4px; }
-.h-name > i { width: 36px; height: 1.5px; background: var(--h-accent); opacity: 0.5; transform-origin: left center; animation: h-line 1.3s var(--h-mist) 1.05s both; }
+.h-name > i { width: 36px; height: 1.5px; background: var(--h-accent); opacity: 0.5; transform-origin: left center; animation: h-line 1.3s var(--h-mist) var(--t-name) both; }
 @keyframes h-line { from { transform: scaleX(0); opacity: 0; } }
-.h-name b { font-size: 26px; font-weight: 800; letter-spacing: 0.5em; margin-right: -0.5em; color: var(--h-accent); }
-.h-name > i:last-child { transform-origin: right center; animation-delay: 1.05s; }
-.h-name b > span { display: inline-block; animation: h-mist-soft 1.6s var(--h-mist) both; }
-.h-name b > span:nth-child(1) { animation-delay: 1.12s; }
-.h-name b > span:nth-child(2) { animation-delay: 1.3s; }
+.h-name > i:last-child { transform-origin: right center; }
+.h-name b { font-size: 26px; font-weight: 800; letter-spacing: 0.5em; margin-right: -0.5em; color: var(--h-accent); animation: h-spread 1.4s var(--h-ease2) var(--t-name) both; }
 
-/* 학교 이름: 단어별로 블러에서 선명하게 (자간은 그대로 — 자간이 바뀌면 줄 길이가 변해 글자가 옆으로 밀림) */
-.home .h-org { margin-top: 2px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
-.h-w { display: inline-block; animation: h-mist-soft 1.3s var(--h-mist) both; animation-delay: calc(1.4s + var(--w) * 0.11s); }
-.h-w.acc { color: var(--h-accent); }
+/* 학교 이름: 버튼과 같은 시점에 */
+.home .h-org { margin-top: 2px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; animation: h-fadeUp 0.9s var(--h-ease2) var(--t-ui) backwards; }
+.h-org .acc { color: var(--h-accent); }
 
-/* 버튼: 흐릿하게 천천히 떠오르며 등장 */
+/* 버튼: 공약 보기 → 문의하기 → 지원하기(모집 배지) 순서로 --t-step 간격 */
 .h-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
-.h-hero .h-actions > * { animation: h-mist-soft 1.3s var(--h-mist) backwards; }
-.h-hero .h-actions > :nth-child(1) { animation-delay: 1.82s; }
-.h-hero .h-actions > :nth-child(2) { animation-delay: 1.95s; }
+.h-hero .h-actions > * { animation: h-fadeUp 0.9s var(--h-ease2) var(--t-ui) backwards; }
+.h-hero .h-actions > :nth-child(2) { animation-delay: calc(var(--t-ui) + var(--t-step)); }
+/* 첫 화면 아래 섹션(휴대폰에선 화면 아래쪽에 걸쳐 보임)도 인트로가 끝난 뒤에 */
+.home[data-intro="play"] main > .h-hero ~ * { opacity: 0; }
+.home[data-intro="done"] main > .h-hero ~ * { animation: h-fadeIn 0.8s ease both; }
+/* 개발 중 안내 띠도 버튼 뒤에 */
+.home .h-wip { animation: h-fadeIn 0.8s ease calc(var(--t-ui) + var(--t-step) * 3) backwards; }
 
 /* ───── 애플 리퀴드 글래스 (헤더·첫 화면 버튼 공용) ─────
    투명한 유리 + 가장자리 빛 반사(안쪽 그림자 여러 겹). 뒤 화면 굴절은 src/lib/liquidGlass.ts 가 크로미움에서 덧씌움.
@@ -239,11 +236,11 @@ html { scroll-behavior: smooth; }
 /* 모집 배지: 등장 → 점 점등 */
 .home .h-recruit {
   position: relative; isolation: isolate;
-  align-self: flex-start; margin-top: 2px; display: inline-flex; align-items: center; gap: 8px;
+  align-self: flex-start; margin-top: 2px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; /* 터치하기 좋게 */
   padding: 9px 16px 9px 13px; border-radius: 999px; font-size: 14px; font-weight: 700;
   color: #4a2f80; /* 유리 모양은 .h-liquid */
   transition: transform 0.6s cubic-bezier(0.3, 1.8, 0.5, 1), background-color 0.3s ease;
-  animation: h-mist-soft 1.3s var(--h-mist) 2.1s backwards;
+  animation: h-fadeUp 0.9s var(--h-ease2) calc(var(--t-ui) + var(--t-step) * 2) backwards;
   -webkit-tap-highlight-color: transparent;
 }
 .home .h-recruit.h-liquid { background: rgba(255, 255, 255, 0.34); }
@@ -255,30 +252,69 @@ html { scroll-behavior: smooth; }
   position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #e3b8ff, #a35ce6 70%);
   box-shadow: 0 0 0 3px rgba(163, 92, 230, 0.16), 0 0 8px rgba(163, 92, 230, 0.7);
-  animation: h-ignite 1.2s ease-out 2.45s backwards;
+  animation: h-ignite 1.2s ease-out calc(var(--t-ui) + var(--t-step) * 2 + 0.35s) backwards;
 }
 @keyframes h-ignite { from { opacity: 0; box-shadow: 0 0 0 0 rgba(163, 92, 230, 0), 0 0 0 rgba(163, 92, 230, 0); } }
 .h-recruit i::after {
   content: ''; position: absolute; inset: 0; border-radius: 50%; background: #a35ce6;
-  animation: h-ping 2.4s ease-out 2.95s infinite backwards;
+  animation: h-ping 2.4s ease-out calc(var(--t-ui) + var(--t-step) * 2 + 0.85s) infinite backwards;
 }
 @keyframes h-ping { from { transform: scale(1); opacity: 0.6; } to { transform: scale(2.8); opacity: 0; } }
 
 .h-hero-art { flex: 1 1 380px; display: flex; justify-content: center; }
 /* 링크트리와 같은 레이어 로고 애니메이션 (logo.css) */
 .h-logo { position: relative; width: min(100%, 440px); aspect-ratio: 1; container-type: inline-size; --d: 1.15; }
-.h-logo.done .ly { -webkit-mask: none; mask: none; }
+.home[data-intro="done"] .h-logo .ly { -webkit-mask: none; mask: none; } /* 선 그리기가 끝나면 마스크를 걷어 그림자 가장자리가 잘리지 않게 */
 /* 흰 양각 로고가 배경에 묻히지 않게 뒤에 은은한 보라 후광 */
 .h-logo::before {
   content: ''; position: absolute; inset: -16%; border-radius: 50%; pointer-events: none;
   background: radial-gradient(closest-side, rgba(160, 110, 228, 0.34), rgba(160, 110, 228, 0.14) 55%, transparent);
-  animation: h-halo 1.6s ease-out both;
+  animation: h-halo 1.6s ease-out var(--ld) both;
 }
 @keyframes h-halo { from { opacity: 0; scale: 0.7; } }
-.h-logo-float { position: absolute; inset: 0; animation: h-float 6s ease-in-out 3s infinite alternate; }
+.h-logo-float { position: absolute; inset: 0; animation: h-float 6s ease-in-out calc(var(--ld) + 3s) infinite alternate; }
 @keyframes h-float { to { transform: translateY(-2.2cqw); } }
-.h-fx { position: absolute; inset: -12%; pointer-events: none; animation: h-fx-out 0.8s ease 2.9s forwards; }
+.h-fx { position: absolute; inset: -12%; pointer-events: none; animation: h-fx-out 0.8s ease calc(var(--ld) + 2.9s) forwards; }
 @keyframes h-fx-out { to { opacity: 0; visibility: hidden; } }
+
+/* 로고 등장(별 → 선 그리기 → 01)은 logo.css 그대로, 시작만 궤도 연출이 끝나 가는 --ld 로 늦춤 (/link 는 영향 없음) */
+.h-logo .ly-top { animation-delay: var(--ld); }
+.h-logo .ly-sideL { animation-delay: calc(var(--ld) + 0.18s); }
+.h-logo .ly-sideR { animation-delay: calc(var(--ld) + 0.34s); }
+.h-logo .ly-outer { animation-delay: calc(var(--ld) + 0.5s); }
+.h-logo .ly-inner { animation-delay: calc(var(--ld) + 0.75s); }
+.h-logo .ly-text { animation-delay: calc(var(--ld) + 0.95s); }
+.h-logo :is(.ly-mark, .ly-loop) { animation-delay: calc(var(--ld) + 1.75s); }
+
+/* 궤도: 3D로 기울어진 고리들이 빠르게 돌다 정면으로 펴지며 로고의 원과 겹쳐짐 (docs/intro-concepts.html 10번 v-orbit)
+   크기는 로고 기준(cqw, 100cqw = 로고 한 변)이라 화면 크기에 비례해 커짐 */
+.h-orbit { position: absolute; inset: 0; pointer-events: none; }
+.h-orbit .sys { position: absolute; left: 50%; top: 50%; width: 90%; height: 90%; translate: -50% -50%; perspective: 261cqw; }
+.h-orbit .ring {
+  position: absolute; inset: 0; border-radius: 50%; opacity: 0;
+  border: 0.76cqw solid rgba(120, 73, 183, 0.55);
+  box-shadow: 0 0 4.35cqw rgba(160, 110, 255, 0.35), inset 0 0 4.35cqw rgba(160, 110, 255, 0.25);
+  transform-style: preserve-3d;
+}
+.h-orbit .ring::after {
+  content: ''; position: absolute; left: 50%; top: -2.17cqw; width: 4.35cqw; height: 4.35cqw; margin-left: -2.17cqw; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 4.35cqw 1.3cqw rgba(170, 120, 255, 0.9);
+}
+.h-orbit .r2 { inset: 12%; }
+.h-orbit .r3 { inset: -14%; }
+.h-orbit .r1 { animation: orb1 1.9s cubic-bezier(0.3, 0, 0.2, 1) both; }
+.h-orbit .r2 { animation: orb2 1.9s cubic-bezier(0.3, 0, 0.2, 1) 0.05s both; }
+.h-orbit .r3 { animation: orb3 1.9s cubic-bezier(0.3, 0, 0.2, 1) 0.1s both; }
+@keyframes orb1 { 0% { opacity: 0; transform: scale(2.6) rotateX(78deg) rotateZ(0deg); } 20% { opacity: 1; } 75% { opacity: 1; transform: scale(1.02) rotateX(0deg) rotateZ(540deg); } 100% { opacity: 0; transform: scale(1.02) rotateX(0deg) rotateZ(600deg); } }
+@keyframes orb2 { 0% { opacity: 0; transform: scale(3) rotateY(76deg) rotateZ(0deg); } 20% { opacity: 1; } 75% { opacity: 1; transform: scale(1) rotateY(0deg) rotateZ(-540deg); } 100% { opacity: 0; transform: scale(1) rotateY(0deg) rotateZ(-600deg); } }
+@keyframes orb3 { 0% { opacity: 0; transform: scale(2.2) rotateX(60deg) rotateY(40deg); } 20% { opacity: 1; } 75% { opacity: 0.9; transform: scale(1) rotateX(0deg) rotateY(0deg) rotateZ(360deg); } 100% { opacity: 0; transform: scale(1.15) rotateZ(400deg); } }
+.h-orbit .core {
+  position: absolute; left: 50%; top: 50%; width: 4.35cqw; height: 4.35cqw; translate: -50% -50%; border-radius: 50%; opacity: 0;
+  background: #fff; box-shadow: 0 0 8.7cqw 4.35cqw rgba(170, 120, 255, 0.8);
+  animation: core 1.6s ease both;
+}
+@keyframes core { 0% { opacity: 0; scale: 0; } 40% { opacity: 1; scale: 1; } 85% { opacity: 1; scale: 1.6; } 100% { opacity: 0; scale: 14; } }
+.home[data-intro="done"] .h-orbit { display: none; }
 
 /* ───────── 소개: 로고의 각 부분을 눌러 보기 ───────── */
 .h-anat { border-radius: 16px; padding: clamp(24px, 4vw, 48px); display: flex; align-items: center; gap: clamp(24px, 5vw, 64px); }
@@ -796,5 +832,5 @@ button.h-day:active { transform: scale(0.94); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .home *, .home *::before, .home *::after { animation: none !important; transition-duration: 0.01ms !important; }
-  .h-fx { display: none; }
+  .h-fx, .h-orbit { display: none; }
 }
