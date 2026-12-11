@@ -24,7 +24,7 @@ GitHub `main`에 push하면 Netlify가 자동으로 다시 배포합니다.
 | 맨 위 "사이트 준비 중" 띠 | `src/pages/HomePage.tsx`의 `h-wip` (완성되면 삭제) |
 | 홍보 사이트 각 섹션 문구 | `src/components/home/*.tsx` (Hero, About, Pledge, Team, News, Contact, Footer) |
 | 오픈채팅 · 인스타 주소 | `src/components/home/Contact.tsx` 맨 위 상수 |
-| 임원진 이름 · 사진 | `src/components/home/Team.tsx` 맨 위 `MEMBERS` |
+| 임원진 조직도 | `src/components/home/Team.tsx` 맨 위 `LEADERS`(회장단), `DEPTS`(국별 인원, 이름을 `''`로 두면 공석) |
 | 공약 | `src/components/home/Pledge.tsx` 맨 위 `PLEDGES` |
 | 카톡 미리보기 이미지 · 문구 | `public/og.png`, `index.html`의 `og:` 태그 |
 

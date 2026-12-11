@@ -24,7 +24,7 @@ const ORG_WORDS: { w: string; accent?: boolean }[] = [
   0.35 슬로건: 0/1 로 깜빡이다 글자로 풀림
   1.05 영원: 선이 그어지고 글자가 돌며 등장
   1.30 학교 이름: 단어별로 블러에서 선명하게
-  1.65 버튼 → 1.95 모집 배지 (점 점등 + 테두리 빛)
+  1.65 버튼 → 1.95 모집 배지 (점 점등)
 */
 export function Hero() {
   // 선 그리기가 끝나면 마스크를 걷어 그림자 가장자리가 잘리지 않게 (이후엔 다시 그릴 것도 없음)
@@ -62,12 +62,12 @@ export function Hero() {
         </h1>
         <div className="h-actions">
           <a href="#pledge" className="h-btn h-btn-primary h-lift">
-            공약 살펴보기
+            공약 보기
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </a>
-          <a href="#contact" className="h-btn h-btn-ghost h-glass h-lift">학생회 문의</a>
+          <a href="#contact" className="h-btn h-btn-ghost h-glass h-lift">문의하기</a>
         </div>
         {/* 모집 배지 — 모집이 끝나면 이 Link 를 지우면 됩니다 */}
         <Link to="/link" className="h-recruit">

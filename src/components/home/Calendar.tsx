@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import type { CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { CSSProperties, TouchEvent } from 'react'
 import { COUNCIL_EVENTS, EVENT_KINDS } from '../../data/home'
 import type { CalendarEvent, EventKind } from '../../data/home'
 
@@ -26,6 +26,9 @@ export function Calendar() {
   const [ym, setYm] = useState(() => ({ y: new Date().getFullYear(), m: new Date().getMonth() }))
   const [school, setSchool] = useState<CalendarEvent[]>([])
   const [status, setStatus] = useState<Status>('loading')
+  const [dir, setDir] = useState<'next' | 'prev' | ''>('') // 달을 넘긴 방향 (슬라이드 효과)
+  const [sel, setSel] = useState<string | null>(null) // 누른 날짜 (그날 일정만 보기)
+  const touch = useRef<{ x: number; y: number } | null>(null)
   const { y, m } = ym
 
   // 학사일정 불러오기 (실패해도 학생회 행사는 그대로 보임)
@@ -67,7 +70,7 @@ export function Calendar() {
       const dow = i % 7
       const holiday = events.some((e) => e.k === 'holiday')
       return {
-        key,
+        key: valid ? key : `pad-${i}`,
         num: valid ? n : '',
         valid,
         today: key === today,
@@ -87,6 +90,8 @@ export function Calendar() {
       const kind = EVENT_KINDS[e.k]
       return {
         id: `${e.d}|${end}|${e.t}`,
+        start: e.d,
+        end,
         title: e.t,
         dayLabel,
         range: dayLabel !== String(sd),
@@ -100,18 +105,41 @@ export function Calendar() {
   }, [y, m, all])
 
   const go = (delta: number) => {
+    if (!delta) return
     const d = new Date(y, m + delta, 1)
+    setDir(delta > 0 ? 'next' : 'prev')
+    setSel(null)
     setYm({ y: d.getFullYear(), m: d.getMonth() })
   }
-  const goToday = () => setYm({ y: new Date().getFullYear(), m: new Date().getMonth() })
-  const isThisMonth = y === new Date().getFullYear() && m === new Date().getMonth()
+  const now = new Date()
+  const isThisMonth = y === now.getFullYear() && m === now.getMonth()
+  const goToday = () => go((now.getFullYear() - y) * 12 + now.getMonth() - m)
+
+  // 휴대폰: 달력을 옆으로 밀면 이전/다음 달
+  const onTouchStart = (e: TouchEvent) => {
+    const t = e.touches[0]
+    touch.current = { x: t.clientX, y: t.clientY }
+  }
+  const onTouchEnd = (e: TouchEvent) => {
+    const start = touch.current
+    touch.current = null
+    if (!start) return
+    const t = e.changedTouches[0]
+    const dx = t.clientX - start.x
+    const dy = t.clientY - start.y
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1)
+  }
+
+  const shown = sel ? monthEvents.filter((ev) => ev.start <= sel && ev.end >= sel) : monthEvents
+  const selDay = sel ? Number(sel.slice(8)) : 0
+  const selLabel = sel ? `${m + 1}월 ${selDay}일 (${DOW[new Date(y, m, selDay).getDay()]})` : ''
 
   return (
     <section id="events" className="h-sec">
       <div className="h-head">
         <div className="h-head-text">
           <p className="h-eyebrow"><span>011</span>일정</p>
-          <h2 className="h-h2">학과 일정 한눈에 보기</h2>
+          <h2 className="h-h2">학사일정 · 학생회 행사</h2>
         </div>
         <div className="h-legend">
           {legend.map(([label, color]) => (
@@ -154,31 +182,60 @@ export function Calendar() {
             ))}
           </div>
 
-          <div className="h-days">
-            {cells.map((cell) => (
-              <div
-                key={cell.key}
-                className={`h-day${cell.valid ? '' : ' out'}${cell.today ? ' today' : ''}${cell.events.length ? ' has' : ''}`}
-                title={cell.events.map((e) => e.t).join('\n') || undefined}
-              >
-                <span className="h-day-num" style={{ color: cell.color }}>{cell.num}</span>
-                {cell.events.slice(0, MAX_IN_CELL).map((ev) => (
-                  <span key={ev.d + ev.t} className="h-ev" style={{ background: EVENT_KINDS[ev.k].bg, color: EVENT_KINDS[ev.k].fg, '--dot': EVENT_KINDS[ev.k].dot } as CSSProperties}>
-                    {ev.t}
-                  </span>
-                ))}
-                {cell.events.length > MAX_IN_CELL && <span className="h-ev-more">+{cell.events.length - MAX_IN_CELL}</span>}
-              </div>
-            ))}
+          <div
+            className={`h-days${dir ? ` slide-${dir}` : ''}`}
+            key={`${y}-${m}`}
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
+          >
+            {cells.map((cell) => {
+              const cls = `h-day${cell.valid ? '' : ' out'}${cell.today ? ' today' : ''}${cell.events.length ? ' has' : ''}${sel === cell.key ? ' sel' : ''}`
+              const inner = (
+                <>
+                  <span className="h-day-num" style={{ color: cell.color }}>{cell.num}</span>
+                  {cell.events.slice(0, MAX_IN_CELL).map((ev) => (
+                    <span key={ev.d + ev.t} className="h-ev" style={{ background: EVENT_KINDS[ev.k].bg, color: EVENT_KINDS[ev.k].fg, '--dot': EVENT_KINDS[ev.k].dot } as CSSProperties}>
+                      {ev.t}
+                    </span>
+                  ))}
+                  {cell.events.length > MAX_IN_CELL && <span className="h-ev-more">+{cell.events.length - MAX_IN_CELL}</span>}
+                </>
+              )
+              return cell.valid ? (
+                <button
+                  key={cell.key}
+                  type="button"
+                  className={cls}
+                  title={cell.events.map((e) => e.t).join('\n') || undefined}
+                  aria-pressed={sel === cell.key}
+                  aria-label={`${m + 1}월 ${cell.num}일${cell.events.length ? `, 일정 ${cell.events.length}개` : ''}`}
+                  onClick={() => setSel(sel === cell.key ? null : cell.key)}
+                >
+                  {inner}
+                </button>
+              ) : (
+                <div key={cell.key} className={cls} aria-hidden="true" />
+              )
+            })}
           </div>
+          <p className="h-cal-hint">
+            날짜를 누르면 그날 일정만 보여요<span className="h-touch-only"> · 옆으로 밀면 달이 넘어가요</span>
+          </p>
         </div>
 
         {/* 이번 달 일정 목록 */}
         <div className="h-cal-list h-glass">
-          <strong>{m + 1}월의 일정</strong>
-          {monthEvents.length > 0 ? (
-            <div className="h-cal-items">
-              {monthEvents.map((ev) => (
+          <div className="h-cal-list-top">
+            <strong>{sel ? selLabel : `${m + 1}월의 일정`}</strong>
+            {sel && (
+              <button className="h-cal-today" onClick={() => setSel(null)}>
+                {m + 1}월 전체
+              </button>
+            )}
+          </div>
+          {shown.length > 0 ? (
+            <div className="h-cal-items" key={sel ?? 'all'}>
+              {shown.map((ev) => (
                 <div key={ev.id} className="h-cal-item">
                   <div className="h-cal-date">
                     <span>{ev.dow}</span>
@@ -192,12 +249,14 @@ export function Calendar() {
               ))}
             </div>
           ) : (
-            <p className="h-cal-empty">{status === 'loading' ? '학사일정을 불러오는 중…' : '이번 달에는 등록된 일정이 없습니다.'}</p>
+            <p className="h-cal-empty">
+              {status === 'loading' ? '학사일정을 불러오는 중…' : sel ? '이날은 일정이 없어요.' : '이번 달엔 일정이 없어요.'}
+            </p>
           )}
           <p className="h-cal-note">
-            {status === 'error' ? '※ 지금은 학사일정을 불러오지 못했어요. ' : '※ 학사 일정은 '}
+            {status === 'error' ? '학사일정을 불러오지 못했어요. ' : '학사일정은 '}
             <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">한림대 학사일정</a>
-            {status === 'error' ? '에서 확인해 주세요.' : '에서 자동으로 가져옵니다. 학생회 행사 날짜는 아직 예시입니다.'}
+            {status === 'error' ? '에서 확인해 주세요.' : ' 기준이에요. 학생회 행사 날짜는 아직 예시예요.'}
           </p>
         </div>
       </div>

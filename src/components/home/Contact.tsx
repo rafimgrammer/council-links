@@ -14,11 +14,11 @@ export function Contact() {
         <div className="h-contact-text">
           <p className="h-eyebrow"><span>110</span>문의</p>
           <h2 className="h-h2">
-            궁금한 게 있다면
+            궁금한 건
             <br />
-            언제든 말 걸어 주세요
+            편하게 물어보세요
           </h2>
-          <p>작은 불편도 괜찮습니다. 학생회실 [위치] · 평일 [운영 시간]</p>
+          <p>오픈채팅이 제일 빨라요. 학생회실 위치와 운영 시간은 정해지면 여기에 올릴게요.</p>
         </div>
         <div className="h-contact-btns">
           <a href={KAKAO_OPENCHAT_URL} {...external(KAKAO_OPENCHAT_URL)} className="h-btn h-btn-primary h-lift">

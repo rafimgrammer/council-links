@@ -52,6 +52,9 @@
   to   { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); }
 }
 
+/* 정지 모드: 등장 효과 없이 바로 완성 */
+.mark-layers.still .ly { animation: none; -webkit-mask: none; mask: none; }
+
 /* 주변 반짝이 */
 .sparkle {
   position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; background: #fff; opacity: 0;

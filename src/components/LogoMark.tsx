@@ -19,9 +19,10 @@ const LAYERS = [
   { key: 'sideR', src: sideR },
 ] as const
 
-export function LogoMark() {
+/** still: 등장 애니메이션 없이 완성된 모습으로 (소개 섹션처럼 부분 강조용) */
+export function LogoMark({ still = false }: { still?: boolean }) {
   return (
-    <div className="mark-layers" aria-hidden="true">
+    <div className={`mark-layers${still ? ' still' : ''}`} aria-hidden="true">
       {LAYERS.map(({ key, src }) => (
         <div key={key} className={`ly ly-${key}`} style={{ '--m': `url(${src})` } as CSSProperties}>
           <div className="lyr"><i /></div>

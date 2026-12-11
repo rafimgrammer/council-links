@@ -18,6 +18,12 @@ export interface SchoolEvent {
   k: 'school' | 'exam' | 'holiday'
 }
 
+/**
+ * 학생에게 필요 없는 교직원·행정 일정은 뺍니다.
+ * 교무회의, 교수세미나, 성적제출 마감(교수용), 수업일수 1/4·1/2·3/4(행정 기준일), 수시 면접일(입시)
+ */
+const STAFF_ONLY = /교무\s*회의|교수\s*세미나|교직원|성적\s*제출|수업\s*일수|수시\s*면접/
+
 const decode = (s: string) =>
   s
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
@@ -46,7 +52,8 @@ export function parseYear(html: string, acadYear: number): SchoolEvent[] {
   for (const [, cls, dt, dd] of html.matchAll(re)) {
     const raw = [...clean(dt).matchAll(/(\d{4})\.(\d{2})\.(\d{2})/g)].map(([, y, m, d]) => `${y}-${m}-${d}`)
     const t = clean(dd)
-    if (!raw.length || !t) continue
+    // "강의 보충일<12. 3.(수) 수시 면접일>" 처럼 꺾쇠 안은 설명이라 판단에서 제외
+    if (!raw.length || !t || STAFF_ONLY.test(t.replace(/<[^>]*>/g, ''))) continue
     const d = fixYear(raw[0], acadYear)
     // 끝 날짜는 그대로 두되, 시작일보다 앞서거나 반년 넘게 떨어져 있으면(오타) 같은 방식으로 바로잡음
     let last = raw[raw.length - 1]

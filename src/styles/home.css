@@ -2,7 +2,6 @@
    홍보 사이트(/) 스타일 — 모든 클래스는 h- 로 시작 (링크트리 스타일과 겹치지 않게)
    애니메이션은 transform/opacity 위주 (렉 방지)
    ───────────────────────────────────────────── */
-@property --h-ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 
 html { scroll-behavior: smooth; }
 
@@ -125,6 +124,33 @@ html { scroll-behavior: smooth; }
 .h-menu { display: flex; align-items: center; gap: 2px; font-size: 14.5px; font-weight: 600; }
 .home .h-menu a { padding: 10px 13px; border-radius: 999px; color: #463c5e; transition: color 0.2s ease, background-color 0.2s ease; }
 .home .h-menu a:hover { color: var(--h-accent); background: rgba(122, 76, 184, 0.07); }
+/* 지금 보고 있는 섹션 */
+.home .h-menu a.on { color: var(--h-accent-deep); background: rgba(122, 76, 184, 0.11); }
+.h-nav-wrap { transition: transform 0.35s var(--h-ease); }
+
+/* 맨 위 스크롤 진행 막대 (지원 브라우저만, 스크립트 없이) */
+.h-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  body:has(.home)::before { display: none; } /* 고정된 얇은 보라 선 대신 진행 막대 */
+  .h-progress {
+    display: block; position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; pointer-events: none;
+    background: linear-gradient(90deg, #b393e6, #7a4cb8); transform-origin: 0 50%;
+    animation: h-progress linear both; animation-timeline: scroll(root);
+  }
+  @keyframes h-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+/* 맨 위로 버튼 */
+.h-totop {
+  position: fixed; z-index: 35; right: max(18px, calc(env(safe-area-inset-right) + 12px)); bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
+  color: var(--h-accent); background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 1px rgba(122, 76, 184, 0.12), 0 10px 24px -10px rgba(84, 52, 146, 0.55);
+  opacity: 0; translate: 0 12px; scale: 0.9; pointer-events: none;
+  transition: opacity 0.25s ease, translate 0.35s var(--h-spring), scale 0.35s var(--h-spring);
+}
+.h-totop.show { opacity: 1; translate: none; scale: 1; pointer-events: auto; }
+.h-totop:active { scale: 0.9; }
 .home .h-menu .h-menu-cta { margin-left: 6px; padding: 11px 18px; background: var(--h-ink); color: #fff; }
 .home .h-menu .h-menu-cta:hover { background: var(--h-accent); color: #fff; }
 .h-burger {
@@ -167,21 +193,14 @@ html { scroll-behavior: smooth; }
 @keyframes h-word { from { opacity: 0; transform: translateY(55%); filter: blur(8px); } }
 .h-w.acc { color: var(--h-accent); }
 
-/* 버튼: 살짝 튕기며 등장, 보라 버튼엔 가끔 빛이 지나감 */
+/* 버튼: 살짝 튕기며 등장 */
 .h-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
 .h-hero .h-actions > * { animation: h-pop 0.9s var(--h-spring) backwards; }
 .h-hero .h-actions > :nth-child(1) { animation-delay: 1.65s; }
 .h-hero .h-actions > :nth-child(2) { animation-delay: 1.75s; }
 @keyframes h-pop { from { opacity: 0; translate: 0 18px; scale: 0.94; } }
-.h-hero .h-btn-primary { position: relative; overflow: hidden; isolation: isolate; }
-.h-hero .h-btn-primary::after {
-  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.42) 50%, transparent 65%);
-  translate: -120% 0; animation: h-sweep 5.5s ease-in-out 2.4s infinite;
-}
-@keyframes h-sweep { 0% { translate: -120% 0; } 22%, 100% { translate: 120% 0; } }
 
-/* 모집 배지: 등장 → 점 점등 → 테두리를 따라 빛이 한 바퀴 (주기적으로) */
+/* 모집 배지: 등장 → 점 점등 */
 .home .h-recruit {
   position: relative; isolation: isolate;
   align-self: flex-start; margin-top: 2px; display: inline-flex; align-items: center; gap: 8px;
@@ -195,22 +214,6 @@ html { scroll-behavior: smooth; }
 }
 .home .h-recruit:hover { color: #4a2f80; background: #fff; transform: translateY(-2px); }
 .h-recruit b { color: var(--h-accent); }
-.h-recruit::before {
-  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
-  background: conic-gradient(from var(--h-ang), transparent 0deg 240deg, #d2acf7 300deg, var(--h-accent) 345deg, transparent 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  opacity: 0;
-  animation: h-beam 5s linear 2.6s infinite;
-}
-@keyframes h-beam {
-  0% { --h-ang: 0deg; opacity: 0; }
-  6% { opacity: 1; }
-  34% { opacity: 1; }
-  40% { --h-ang: 360deg; opacity: 0; }
-  100% { --h-ang: 360deg; opacity: 0; }
-}
 /* 점: 사이트 보라색과 어울리는 밝은 바이올렛 + 은은한 빛 */
 .h-recruit i {
   position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%;
@@ -241,20 +244,83 @@ html { scroll-behavior: smooth; }
 .h-fx { position: absolute; inset: -12%; pointer-events: none; animation: h-fx-out 0.8s ease 2.9s forwards; }
 @keyframes h-fx-out { to { opacity: 0; visibility: hidden; } }
 
-/* ───────── 소개 ───────── */
-.h-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-.h-about-card { border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 14px; }
-.h-about-num { font-family: Cinzel, serif; font-size: 44px; font-weight: 700; color: var(--h-accent); line-height: 1; }
-.h-card-title { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
-.h-card-text { font-size: 15.5px; line-height: 1.75; color: var(--h-sub); }
+/* ───────── 소개: 로고의 각 부분을 눌러 보기 ───────── */
+.h-anat { border-radius: 28px; padding: clamp(24px, 4vw, 48px); display: flex; align-items: center; gap: clamp(24px, 5vw, 64px); }
+.h-anat-logo {
+  position: relative; flex: none; width: min(42%, 340px); aspect-ratio: 1; container-type: inline-size; --d: 1.5;
+}
+.h-anat-logo::before { /* 뒤 후광 */
+  content: ''; position: absolute; inset: -10%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(160, 110, 228, 0.28), transparent);
+}
+/* 고른 부분만 또렷하게 + 보라색, 나머지는 흐리게 */
+.h-anat-logo .ly { opacity: 0.28; transition: opacity 0.5s ease, scale 0.6s var(--h-spring); }
+.h-anat-logo[data-on~="mark"] .ly-mark,
+.h-anat-logo[data-on~="outer"] .ly-outer,
+.h-anat-logo[data-on~="inner"] .ly-inner,
+.h-anat-logo[data-on~="top"] .ly-top,
+.h-anat-logo[data-on~="sideL"] .ly-sideL,
+.h-anat-logo[data-on~="sideR"] .ly-sideR { opacity: 1; scale: 1.035; }
+.h-anat-logo[data-on~="mark"] .ly-mark .lyr > i,
+.h-anat-logo[data-on~="outer"] .ly-outer .lyr > i,
+.h-anat-logo[data-on~="inner"] .ly-inner .lyr > i,
+.h-anat-logo[data-on~="top"] .ly-top .lyr > i,
+.h-anat-logo[data-on~="sideL"] .ly-sideL .lyr > i,
+.h-anat-logo[data-on~="sideR"] .ly-sideR .lyr > i { background: linear-gradient(160deg, #b892ee 0%, #7a4cb8 100%); }
+.h-anat-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+/* 세그먼트 탭: 고른 칸으로 흰 바탕이 미끄러져 이동 */
+.h-seg {
+  position: relative; display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: 999px;
+  background: rgba(122, 76, 184, 0.09); max-width: 360px;
+}
+.h-seg-thumb {
+  position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 999px;
+  background: #fff; box-shadow: 0 2px 8px -2px rgba(84, 52, 146, 0.3);
+  transform: translateX(calc(var(--i) * 100%)); transition: transform 0.45s var(--h-spring);
+}
+.home .h-seg button {
+  position: relative; z-index: 1; min-height: 44px; border: 0; background: none; cursor: pointer;
+  font-size: 15px; font-weight: 700; color: var(--h-muted); transition: color 0.25s ease;
+}
+.home .h-seg button.on { color: var(--h-accent-deep); }
+.h-anat-text { display: flex; flex-direction: column; gap: 10px; min-height: 6.5em; animation: h-fade-up 0.45s var(--h-ease); }
+@keyframes h-fade-up { from { opacity: 0; translate: 0 8px; } }
+.h-card-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.h-card-text { font-size: 16px; line-height: 1.75; color: var(--h-sub); }
+/* 저절로 넘어가는 동안 보이는 진행 막대 */
+.h-anat-progress { display: flex; gap: 6px; max-width: 360px; }
+.h-anat-progress i { flex: 1; height: 3px; border-radius: 2px; background: rgba(122, 76, 184, 0.14); overflow: hidden; }
+.h-anat-progress i.done { background: rgba(122, 76, 184, 0.45); }
+.h-anat-progress i.on::after { content: ''; display: block; height: 100%; background: var(--h-accent); transform-origin: left; animation: h-bar 3.6s linear both; }
+@keyframes h-bar { from { transform: scaleX(0); } }
 
-/* ───────── 공약 ───────── */
-.h-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-.h-pledge { border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 12px; }
-.h-pledge-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+/* ───────── 공약: 눌러서 펼치는 목록 ───────── */
 .h-pledge-no { font-family: Cinzel, serif; font-weight: 700; font-size: 15px; color: var(--h-accent); }
-.h-pledge h3 { font-size: 19.5px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; }
-.h-pledge p { font-size: 15px; line-height: 1.75; color: var(--h-sub); }
+.h-plist { border-radius: 24px; padding: 6px; }
+.h-pitem { position: relative; border-radius: 18px; transition: background-color 0.3s ease; }
+.h-pitem + .h-pitem::before {
+  content: ""; position: absolute; top: 0; left: 20px; right: 20px; height: 1px; background: var(--h-line); transition: opacity 0.3s ease;
+}
+.h-pitem.open { background: rgba(255, 255, 255, 0.85); }
+.h-pitem.open::before, .h-pitem.open + .h-pitem::before { opacity: 0; }
+.home .h-phead {
+  width: 100%; display: flex; align-items: center; gap: 14px; padding: 20px 20px; min-height: 64px;
+  border: 0; background: none; cursor: pointer; text-align: left; color: var(--h-ink);
+}
+.h-phead .h-pledge-no { flex: none; width: 26px; }
+.h-ptitle { flex: 1; min-width: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; }
+.h-phead .h-tag { flex: none; }
+.h-pchev { flex: none; color: var(--h-muted); transition: transform 0.35s var(--h-ease), color 0.2s ease; }
+.h-pitem.open .h-pchev { transform: rotate(180deg); color: var(--h-accent); }
+/* 높이 애니메이션: grid 0fr → 1fr */
+.h-pbody { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s var(--h-ease); }
+.h-pitem.open .h-pbody { grid-template-rows: 1fr; }
+.h-pbody > div { overflow: hidden; }
+.h-pbody p {
+  padding: 0 20px 22px 60px; font-size: 15.5px; line-height: 1.75; color: var(--h-sub);
+  opacity: 0; translate: 0 -4px; transition: opacity 0.3s ease, translate 0.4s var(--h-ease);
+}
+.h-pitem.open .h-pbody p { opacity: 1; translate: none; transition-delay: 0.08s; }
 
 /* ───────── 달력 ───────── */
 .h-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13.5px; font-weight: 600; color: #463c5e; }
@@ -294,8 +360,28 @@ html { scroll-behavior: smooth; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .h-cal-list { flex: 1 1 280px; min-width: 0; border-radius: 24px; padding: 26px 22px; display: flex; flex-direction: column; gap: 16px; }
-.h-cal-list > strong { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-.h-cal-items { display: flex; flex-direction: column; gap: 8px; }
+.h-cal-list-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 30px; }
+.h-cal-list-top strong { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+.h-cal-items { display: flex; flex-direction: column; gap: 8px; animation: h-fade-up 0.35s var(--h-ease); }
+/* 날짜 칸 = 버튼 (누르면 그날 일정만) */
+button.h-day {
+  border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+button.h-day:hover { background: #fff; }
+button.h-day:active { transform: scale(0.94); }
+.h-day.sel { background: var(--h-accent) !important; box-shadow: 0 6px 14px -8px rgba(84, 52, 146, 0.8); }
+.h-day.sel .h-day-num { color: #fff !important; }
+.h-day.sel .h-ev-more { color: rgba(255, 255, 255, 0.85); }
+/* 달 넘길 때 넘긴 방향으로 살짝 미끄러지며 바뀜 */
+.h-days { touch-action: pan-y; }
+.h-days.slide-next { animation: h-slide-next 0.38s var(--h-ease); }
+.h-days.slide-prev { animation: h-slide-prev 0.38s var(--h-ease); }
+@keyframes h-slide-next { from { opacity: 0; translate: 32px 0; } }
+@keyframes h-slide-prev { from { opacity: 0; translate: -32px 0; } }
+.home .h-cal-hint { font-size: 12.5px; color: var(--h-muted); text-align: center; }
+.h-touch-only { display: none; }
+@media (hover: none) { .h-touch-only { display: inline; } }
 /* 넓은 화면: 일정이 많은 달은 목록만 스크롤 (달력 높이에 맞춤) */
 @media (min-width: 901px) {
   .h-cal-items {
@@ -315,16 +401,50 @@ html { scroll-behavior: smooth; }
 .h-cal-empty { font-size: 15px; color: var(--h-muted); line-height: 1.6; }
 .home .h-cal-note { margin-top: auto; font-size: 12.5px; color: var(--h-muted); line-height: 1.6; }
 
-/* ───────── 임원진 ───────── */
-.h-team { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
-.h-member { border-radius: 20px; padding: 10px 10px 16px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
-.h-photo {
-  width: 100%; aspect-ratio: 1; border-radius: 14px; object-fit: cover;
-  display: grid; place-items: center; color: var(--h-muted); font-size: 13px;
-  background: repeating-linear-gradient(135deg, #ece4f8 0 10px, #e6dcf5 10px 20px);
+/* ───────── 임원진: 조직도 (회장단 → 선 → 5개 국) ─────────
+   읽기 쉽게: 불투명 흰 카드 + "직책 | 이름" 한 줄씩 */
+.h-orgc { --h-link: rgba(122, 76, 184, 0.35); --h-gap: 28px; }
+.h-orgc-top { position: relative; display: flex; justify-content: center; gap: 14px; padding-bottom: var(--h-gap); }
+.h-orgc-top::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 2px; height: var(--h-gap); margin-left: -1px; background: var(--h-link); }
+.h-lead-card {
+  width: 210px; display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: 16px;
+  background: #fff; box-shadow: 0 0 0 1px rgba(122, 76, 184, 0.12), 0 8px 22px -14px rgba(84, 52, 146, 0.45);
 }
-.h-member span { font-size: 13px; font-weight: 700; color: var(--h-accent); }
-.h-member strong { font-size: 17px; margin-top: -6px; }
+.h-lead-card span {
+  flex: none; padding: 5px 10px; border-radius: 8px; font-size: 13.5px; font-weight: 800; color: #fff; background: var(--h-accent);
+}
+.h-lead-card strong { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; color: var(--h-ink); }
+.h-orgc-depts {
+  position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding-top: var(--h-gap);
+  align-items: start; /* 국마다 인원만큼만 높이 */
+}
+/* 가로 선: 첫 국 가운데 ~ 마지막 국 가운데 */
+.h-orgc-depts::before { content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 2px; background: var(--h-link); }
+.h-dept {
+  position: relative; border-radius: 16px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(122, 76, 184, 0.12), 0 8px 22px -14px rgba(84, 52, 146, 0.45);
+}
+.h-dept::before { content: ''; position: absolute; left: 50%; top: calc(var(--h-gap) * -1); width: 2px; height: var(--h-gap); margin-left: -1px; background: var(--h-link); }
+.h-dept h3 {
+  padding: 11px 16px; border-radius: 16px 16px 0 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em;
+  color: #fff; background: var(--h-accent);
+}
+.h-dept ul { list-style: none; margin: 0; padding: 4px 16px 8px; }
+.h-dept li { display: flex; align-items: center; gap: 12px; min-height: 46px; }
+.h-dept li + li { border-top: 1px solid #efe9f8; }
+.h-dept li span { flex: none; width: 30px; font-size: 13px; font-weight: 700; color: var(--h-muted); }
+.h-dept li b { font-size: 17px; font-weight: 700; color: var(--h-ink); }
+.h-dept li:first-child b { font-weight: 800; } /* 국장 */
+/* 공석: 누르면 지원 페이지로 */
+.home .h-dept li.vac a {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #9a90ad;
+}
+.h-dept li.vac em {
+  font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--h-accent);
+  padding: 3px 8px; border-radius: 999px; background: rgba(122, 76, 184, 0.1); transition: background-color 0.2s ease;
+}
+.home .h-dept li.vac a:hover { color: #9a90ad; }
+.home .h-dept li.vac a:hover em { background: rgba(122, 76, 184, 0.18); }
 
 /* ───────── 소식: 얇은 선으로 나눈 목록 ───────── */
 .h-live { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: #463c5e; }
@@ -382,7 +502,7 @@ html { scroll-behavior: smooth; }
 
 /* ───────── 스크롤하면 살며시 올라오기 (브라우저 기본 기능, 스크립트 없음) ───────── */
 @supports (animation-timeline: view()) {
-  .h-sec .h-head, .h-grid-3 > *, .h-grid-4 > *, .h-cal-row > *, .h-team > *, .h-news, .h-contact {
+  .h-sec .h-head, .h-anat, .h-plist, .h-cal-row > *, .h-orgc-top, .h-orgc-depts, .h-news, .h-contact {
     animation: h-reveal linear both;
     animation-timeline: view();
     animation-range: entry 0% entry 55%;
@@ -414,6 +534,20 @@ html { scroll-behavior: smooth; }
   .h-name b { margin-right: -0.5em; }
   .home .h-recruit { align-self: center; }
   .h-actions { justify-content: center; }
+
+  /* 아래로 스크롤하면 메뉴를 위로 숨겨 화면을 넓게 (올리면 다시 나타남) */
+  .h-nav-wrap.hide { transform: translateY(calc(-100% - 6px)); }
+
+  /* 소개: 로고 위, 설명 아래 */
+  .h-anat { flex-direction: column; text-align: center; }
+  .h-anat-logo { width: min(64%, 300px); }
+  .h-anat-side { width: 100%; align-items: center; }
+  .h-seg, .h-anat-progress { width: 100%; }
+
+  /* 조직도: 5칸은 좁으니 2~3열 카드로 (연결선 없이) */
+  .h-orgc-top { padding-bottom: 16px; }
+  .h-orgc-top::after, .h-orgc-depts::before, .h-dept::before { display: none; }
+  .h-orgc-depts { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 0; }
 }
 
 /* ═════════════ 휴대폰 ═════════════ */
@@ -438,15 +572,17 @@ html { scroll-behavior: smooth; }
   .h-head-text { gap: 12px; }
   .h-lead, .h-head .h-lead { font-size: 15px; }
 
-  .h-about-card { padding: 22px; border-radius: 20px; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
-  .h-about-card > :first-child { flex: none; }
-  .h-about-num { font-size: 36px; }
-  .h-about-card svg { width: 44px; height: 36px; }
-  .h-card-title { font-size: 19px; }
-  .h-card-text { flex-basis: 100%; font-size: 15px; }
+  .h-anat { padding: 24px 18px 22px; border-radius: 24px; gap: 22px; }
+  .h-anat-logo { width: min(66vw, 250px); }
+  .h-anat-text { min-height: 7em; }
+  .h-card-title { font-size: 20px; }
+  .h-card-text { font-size: 15px; }
 
-  .h-pledge { padding: 22px; border-radius: 18px; }
-  .h-pledge h3 { font-size: 18px; }
+  .h-plist { border-radius: 20px; padding: 4px; }
+  .home .h-phead { padding: 16px 14px; gap: 12px; }
+  .h-phead .h-pledge-no { width: 22px; font-size: 14px; }
+  .h-ptitle { font-size: 16px; }
+  .h-pbody p { padding: 0 16px 18px 48px; font-size: 15px; }
 
   /* 달력: 휴대폰에선 칸 안 글자 대신 색 막대로, 자세한 건 아래 목록에서 */
   .h-cal { padding: 16px 12px; border-radius: 20px; gap: 12px; }
@@ -461,9 +597,16 @@ html { scroll-behavior: smooth; }
   .h-cal-month { gap: 8px; }
   .h-cal-list { padding: 22px 16px; border-radius: 20px; }
 
-  .h-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .h-member { border-radius: 18px; padding: 8px 8px 14px; gap: 10px; }
-  .h-member strong { font-size: 16px; }
+  .h-orgc-top { gap: 10px; padding-bottom: 10px; }
+  .h-lead-card { flex: 1; width: auto; min-width: 0; padding: 14px 14px; gap: 10px; }
+  .h-lead-card strong { font-size: 19px; }
+  .h-orgc-depts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .h-dept h3 { padding: 10px 14px; font-size: 15px; }
+  .h-dept ul { padding: 2px 12px 6px; }
+  .h-dept li { gap: 10px; min-height: 42px; }
+  .h-dept li span { width: 28px; font-size: 12.5px; }
+  .h-dept li b { font-size: 16px; }
+  .home .h-dept li.vac a { font-size: 14px; gap: 6px; }
 
   .h-news { padding: 4px; border-radius: 20px; }
   .home .h-news-item { flex-wrap: wrap; padding: 14px 14px; gap: 6px 10px; }
@@ -499,6 +642,11 @@ html { scroll-behavior: smooth; }
   .h-lift, .home .h-recruit, .h-cal-nav, .home .h-news-item { transition-duration: 0.15s; }
   .h-lift:active, .home .h-recruit:active, .h-cal-nav:active { transform: scale(0.97); }
   .home .h-news-item:active { background: rgba(255, 255, 255, 0.85); }
+  button.h-day:hover { background: rgba(255, 255, 255, 0.5); }
+  button.h-day.has:hover { background: rgba(255, 255, 255, 0.92); }
+  .home .h-dept li.vac a:hover em { background: rgba(122, 76, 184, 0.1); }
+  .home .h-dept li.vac a:active em { background: rgba(122, 76, 184, 0.22); }
+  .home .h-seg button:active, .home .h-phead:active .h-ptitle { opacity: 0.6; }
 }
 
 /* 동작 줄이기 설정: 모든 등장 효과 없이 바로 보여 주기 */

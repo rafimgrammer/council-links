@@ -54,13 +54,13 @@ export function News() {
     <section id="news" className="h-sec">
       <div className="h-head">
         <div className="h-head-text">
-          <p className="h-eyebrow"><span>101</span>소식</p>
-          <h2 className="h-h2">학교 소식</h2>
+          <p className="h-eyebrow"><span>101</span>공지</p>
+          <h2 className="h-h2">학과 공지</h2>
         </div>
         <div className={`h-live${state.status === 'error' ? ' off' : ''}`}>
           <i aria-hidden="true" />
           {state.status === 'ok'
-            ? `소프트웨어학부 공지사항에서 자동 수집 · ${fmtTime(state.updatedAt)} 업데이트`
+            ? `소프트웨어학부 공지사항 · ${fmtTime(state.updatedAt)} 기준`
             : state.status === 'loading'
               ? '소프트웨어학부 공지사항 불러오는 중…'
               : '지금은 공지를 불러올 수 없어요'}
@@ -78,7 +78,7 @@ export function News() {
           ))}
 
         {state.status === 'error' && (
-          <p className="h-news-empty">학교 사이트에서 공지를 가져오지 못했어요. 아래 링크에서 바로 확인해 주세요.</p>
+          <p className="h-news-empty">공지를 불러오지 못했어요. 아래 링크에서 확인해 주세요.</p>
         )}
 
         {state.status === 'ok' &&
@@ -93,7 +93,7 @@ export function News() {
           ))}
 
         <a href={BOARD_URL} target="_blank" rel="noopener noreferrer" className="h-news-all">
-          학교 홈페이지에서 전체 보기 →
+          공지 전체 보기 →
         </a>
       </div>
     </section>

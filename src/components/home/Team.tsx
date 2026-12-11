@@ -1,16 +1,55 @@
+import { Link } from 'react-router-dom'
+
 /**
- * 임원진 — 여기서 이름과 사진을 고치면 됩니다.
- * 사진: src/assets/team/ 에 넣고 위에서 import 한 뒤 photo 에 넣으세요.
- *   예) import president from '../../assets/team/president.jpg'
- *       { role: '회장', name: '홍길동', photo: president }
+ * 임원진 조직도 — 여기서 이름을 고치면 됩니다.
+ * name 을 '' 로 두면 '공석' 으로 보이고, 누르면 지원 페이지(/link)로 갑니다.
  */
-const MEMBERS: { role: string; name: string; photo?: string }[] = [
-  { role: '회장', name: '[이름]' },
-  { role: '부회장', name: '[이름]' },
-  { role: '총무', name: '[이름]' },
-  { role: '기획부장', name: '[이름]' },
-  { role: '홍보부장', name: '[이름]' },
-  { role: '복지부장', name: '[이름]' },
+const LEADERS = [
+  { role: '회장', name: '소선웅' },
+  { role: '부회장', name: '강수연' },
+]
+
+const DEPTS: { name: string; members: { role: string; name: string }[] }[] = [
+  {
+    name: '홍보국',
+    members: [
+      { role: '국장', name: '박채연' },
+      { role: '부장', name: '문승현' },
+      { role: '부장', name: '윤진성' },
+      { role: '부원', name: '' },
+    ],
+  },
+  {
+    name: '총무국',
+    members: [
+      { role: '국장', name: '강건우' },
+      { role: '부원', name: '' },
+    ],
+  },
+  {
+    name: '사무기획국',
+    members: [
+      { role: '국장', name: '박제민' },
+      { role: '부장', name: '김유진' },
+      { role: '부원', name: '' },
+    ],
+  },
+  {
+    name: '복지국',
+    members: [
+      { role: '국장', name: '윤도원' },
+      { role: '부장', name: '김신우' },
+      { role: '부원', name: '' },
+    ],
+  },
+  {
+    name: '대외국',
+    members: [
+      { role: '국장', name: '이종민' },
+      { role: '부장', name: '조해교' },
+      { role: '부원', name: '' },
+    ],
+  },
 ]
 
 export function Team() {
@@ -19,21 +58,41 @@ export function Team() {
       <div className="h-head">
         <div className="h-head-text">
           <p className="h-eyebrow"><span>100</span>임원진</p>
-          <h2 className="h-h2">함께하는 사람들</h2>
+          <h2 className="h-h2">제1대 학생회 조직도</h2>
         </div>
       </div>
-      <div className="h-team">
-        {MEMBERS.map((m) => (
-          <div key={m.role} className="h-member h-glass">
-            {m.photo ? (
-              <img className="h-photo" src={m.photo} alt={`${m.role} ${m.name}`} loading="lazy" />
-            ) : (
-              <div className="h-photo">{m.role} 사진</div>
-            )}
-            <span>{m.role}</span>
-            <strong>{m.name}</strong>
-          </div>
-        ))}
+
+      <div className="h-orgc">
+        <div className="h-orgc-top">
+          {LEADERS.map((l) => (
+            <div key={l.role} className="h-lead-card">
+              <span>{l.role}</span>
+              <strong>{l.name}</strong>
+            </div>
+          ))}
+        </div>
+
+        <div className="h-orgc-depts">
+          {DEPTS.map((d) => (
+            <article key={d.name} className="h-dept">
+              <h3>{d.name}</h3>
+              <ul>
+                {d.members.map((mb, i) => (
+                  <li key={i} className={mb.name ? undefined : 'vac'}>
+                    <span>{mb.role}</span>
+                    {mb.name ? (
+                      <b>{mb.name}</b>
+                    ) : (
+                      <Link to="/link" aria-label={`${d.name} ${mb.role} 공석, 지원하기`}>
+                        공석<em>지원 →</em>
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )

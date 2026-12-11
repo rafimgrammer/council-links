@@ -1,32 +1,101 @@
+import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
+import { LogoMark } from '../LogoMark'
+
+/** 로고의 세 부분 — layers 는 LogoMark 의 레이어 이름 (강조할 부분) */
+const PARTS = [
+  {
+    key: 'one',
+    tab: '01',
+    title: '첫 학생회',
+    text: '컴퓨터공학과 첫 학번이 꾸리는 첫 학생회라서 01을 넣었어요. 정해진 게 없어서 하나씩 직접 정하고 있어요.',
+    layers: ['mark'],
+  },
+  {
+    key: 'ring',
+    tab: '고리',
+    title: '고리',
+    text: '01을 둘러싼 고리는 지금 학번과 다음 학번이 이어진다는 뜻이에요.',
+    layers: ['outer', 'inner'],
+  },
+  {
+    key: 'star',
+    tab: '별',
+    title: '별 세 개',
+    text: '학과 사람들 한 명 한 명을 뜻해요. 누구든 자기 자리가 있는 학과였으면 해요.',
+    layers: ['top', 'sideL', 'sideR'],
+  },
+]
+
+const AUTO_MS = 3600 // 손대기 전까지 저절로 넘어가는 간격
+
 export function About() {
+  const [idx, setIdx] = useState(0)
+  const [touched, setTouched] = useState(false)
+  const ref = useRef<HTMLElement>(null)
+  const part = PARTS[idx]
+
+  // 화면에 보이는 동안만 저절로 넘김 (한 번이라도 누르면 멈춤)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || touched || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let timer = 0
+    const io = new IntersectionObserver(([e]) => {
+      clearInterval(timer)
+      if (e.isIntersecting) timer = window.setInterval(() => setIdx((i) => (i + 1) % PARTS.length), AUTO_MS)
+    }, { threshold: 0.4 })
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      clearInterval(timer)
+    }
+  }, [touched])
+
+  const pick = (i: number) => {
+    setTouched(true)
+    setIdx(i)
+  }
+
   return (
-    <section id="about" className="h-sec">
+    <section id="about" className="h-sec" ref={ref}>
       <div className="h-head">
         <div className="h-head-text">
           <p className="h-eyebrow"><span>001</span>소개</p>
-          <h2 className="h-h2">로고에 담은 세 가지 마음</h2>
+          <h2 className="h-h2">로고 이야기</h2>
         </div>
-        <p className="h-lead">숫자 01과 그 둘레를 감싼 고리, 그리고 세 개의 별. 우리가 어떤 학생회가 되고 싶은지를 담았습니다.</p>
       </div>
-      <div className="h-grid-3">
-        <div className="h-about-card h-glass">
-          <span className="h-about-num">01</span>
-          <h3 className="h-card-title">처음</h3>
-          <p className="h-card-text">학과의 첫 학번이 세우는 첫 학생회. 정해진 길이 없기에 우리가 기준을 만듭니다.</p>
+
+      <div className="h-anat h-glass">
+        <div className="h-anat-logo" data-on={part.layers.join(' ')}>
+          <LogoMark still />
         </div>
-        <div className="h-about-card h-glass">
-          <svg width="58" height="44" viewBox="0 0 58 44" fill="none" stroke="#7a4cb8" strokeWidth="3.2" strokeLinecap="round" aria-hidden="true">
-            <path d="M29 22c-6-8-11-12-17-12a10 10 0 0 0 0 24c6 0 11-4 17-12s11-12 17-12a10 10 0 0 1 0 24c-6 0-11-4-17-12Z" />
-          </svg>
-          <h3 className="h-card-title">이어짐</h3>
-          <p className="h-card-text">01을 감싼 고리처럼 학생과 학과, 오늘과 다음 학번을 끊김 없이 잇겠습니다.</p>
-        </div>
-        <div className="h-about-card h-glass">
-          <svg width="44" height="44" viewBox="0 0 24 24" fill="#7a4cb8" aria-hidden="true">
-            <path d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5-5.6.7-9.8 4.9-10.5 10.5C11.3 16.9 7.1 12.7 1.5 12 7.1 11.3 11.3 7.1 12 1.5Z" />
-          </svg>
-          <h3 className="h-card-title">각자의 빛</h3>
-          <p className="h-card-text">세 개의 별처럼 한 사람 한 사람이 자기 자리에서 빛날 수 있는 학과를 만듭니다.</p>
+
+        <div className="h-anat-side">
+          <div className="h-seg" role="tablist" aria-label="로고 부분" style={{ '--i': idx } as CSSProperties}>
+            <span className="h-seg-thumb" aria-hidden="true" />
+            {PARTS.map((p, i) => (
+              <button
+                key={p.key}
+                role="tab"
+                id={`anat-tab-${p.key}`}
+                aria-selected={i === idx}
+                aria-controls="anat-panel"
+                className={i === idx ? 'on' : undefined}
+                onClick={() => pick(i)}
+              >
+                {p.tab}
+              </button>
+            ))}
+          </div>
+          <div id="anat-panel" role="tabpanel" aria-labelledby={`anat-tab-${part.key}`} className="h-anat-text" key={part.key}>
+            <h3 className="h-card-title">{part.title}</h3>
+            <p className="h-card-text">{part.text}</p>
+          </div>
+          {!touched && (
+            <div className="h-anat-progress" aria-hidden="true">
+              {PARTS.map((p, i) => <i key={p.key} className={i === idx ? 'on' : i < idx ? 'done' : undefined} />)}
+            </div>
+          )}
         </div>
       </div>
     </section>
