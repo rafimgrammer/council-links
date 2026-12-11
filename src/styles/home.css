@@ -182,9 +182,9 @@ html { scroll-behavior: smooth; }
 .h-name b span:nth-child(1) { animation-delay: 1.12s; }
 .h-name b span:nth-child(2) { animation-delay: 1.3s; }
 
-/* 학교 이름: 단어별로 블러에서 선명하게 */
+/* 학교 이름: 단어별로 블러에서 선명하게 (자간은 그대로 — 자간이 바뀌면 줄 길이가 변해 글자가 옆으로 밀림) */
 .home .h-org { margin-top: 2px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
-.h-w { display: inline-block; animation: h-mist 1.6s var(--h-mist) both; animation-delay: calc(1.4s + var(--w) * 0.11s); }
+.h-w { display: inline-block; animation: h-mist-soft 1.6s var(--h-mist) both; animation-delay: calc(1.4s + var(--w) * 0.11s); }
 .h-w.acc { color: var(--h-accent); }
 
 /* 버튼: 흐릿하게 천천히 떠오르며 등장 */
