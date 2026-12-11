@@ -170,21 +170,28 @@ html { scroll-behavior: smooth; }
 }
 @keyframes h-mist-soft { from { opacity: 0; filter: blur(10px); translate: 0 10px; } }
 .h-tl { display: block; }
-.h-mist { display: inline-block; animation: h-mist 1.7s var(--h-mist) both; animation-delay: calc(0.35s + var(--m) * 0.2s); }
+.h-mist { display: inline-block; animation: h-mist 1.4s var(--h-mist) both; animation-delay: calc(0.35s + var(--m) * 0.2s); }
+/* 흐릿할 땐 0/1 로 깜빡이다가 알아볼 즈음 진짜 글자로 (MistTitle — 슬로건·영원·학교 이름) — 진짜 글자는 투명하게 자리만 잡음 */
+:is(.h-mist, .h-w, .h-name b > span) .c { position: relative; display: inline-block; }
+:is(.h-mist, .h-w, .h-name b > span) .c i { display: none; font-style: inherit; }
+:is(.h-mist, .h-w, .h-name b > span) .c.scr { color: transparent; }
+:is(.h-mist, .h-w, .h-name b > span) .c.scr i { display: block; position: absolute; inset: 0; text-align: center; color: var(--h-accent); opacity: 0.75; }
+:is(.h-mist, .h-w, .h-name b > span) .c.done { animation: h-decoded 0.5s ease-out; }
+@keyframes h-decoded { from { opacity: 0.35; } }
 
 /* 영원: 선이 그어지고 글자가 돌며 등장 */
 .h-name { display: flex; align-items: center; gap: 14px; margin-top: -4px; }
-.h-name i { width: 36px; height: 1.5px; background: var(--h-accent); opacity: 0.5; transform-origin: left center; animation: h-line 1.3s var(--h-mist) 1.05s both; }
+.h-name > i { width: 36px; height: 1.5px; background: var(--h-accent); opacity: 0.5; transform-origin: left center; animation: h-line 1.3s var(--h-mist) 1.05s both; }
 @keyframes h-line { from { transform: scaleX(0); opacity: 0; } }
 .h-name b { font-size: 26px; font-weight: 800; letter-spacing: 0.5em; margin-right: -0.5em; color: var(--h-accent); }
-.h-name i:last-child { transform-origin: right center; animation-delay: 1.05s; }
-.h-name b span { display: inline-block; animation: h-mist-soft 1.6s var(--h-mist) both; }
-.h-name b span:nth-child(1) { animation-delay: 1.12s; }
-.h-name b span:nth-child(2) { animation-delay: 1.3s; }
+.h-name > i:last-child { transform-origin: right center; animation-delay: 1.05s; }
+.h-name b > span { display: inline-block; animation: h-mist-soft 1.6s var(--h-mist) both; }
+.h-name b > span:nth-child(1) { animation-delay: 1.12s; }
+.h-name b > span:nth-child(2) { animation-delay: 1.3s; }
 
 /* 학교 이름: 단어별로 블러에서 선명하게 (자간은 그대로 — 자간이 바뀌면 줄 길이가 변해 글자가 옆으로 밀림) */
 .home .h-org { margin-top: 2px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
-.h-w { display: inline-block; animation: h-mist-soft 1.6s var(--h-mist) both; animation-delay: calc(1.4s + var(--w) * 0.11s); }
+.h-w { display: inline-block; animation: h-mist-soft 1.3s var(--h-mist) both; animation-delay: calc(1.4s + var(--w) * 0.11s); }
 .h-w.acc { color: var(--h-accent); }
 
 /* 버튼: 흐릿하게 천천히 떠오르며 등장 */

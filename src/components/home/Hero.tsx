@@ -3,11 +3,25 @@ import type { CSSProperties, PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { LogoMark } from '../LogoMark'
 import { useLiquidGlass } from '../../lib/liquidGlass'
+import { DecodeChars, MistTitle, useBinaryDecode } from './MistTitle'
+
+/** 학교 이름 단어가 떠오르기 시작하는 시각(ms) — home.css 의 .h-w 지연(1.4s + 0.11s × 순번)과 맞춤 */
+const ORG_START = 1400
+const ORG_STEP = 110
+/** 영원 글자가 떠오르기 시작하는 시각(ms) — home.css 의 .h-name b span 지연(1.12s, 1.3s)과 맞춤 */
+const NAME_START = 1120
+const NAME_STEP = 180
 
 /** 로고 주변 반짝이 위치 (x%, y%, 지연초, 크기) — 링크트리 인트로와 같은 느낌 */
 const SPARKLES: [number, number, number, number][] = [
   [12, 18, 0.2, 1], [86, 14, 0.7, 0.8], [96, 58, 1.1, 1.1], [6, 66, 0.5, 0.7],
   [50, 2, 1.4, 0.9], [26, 96, 0.9, 0.8], [76, 94, 1.6, 1],
+]
+
+/** 슬로건 두 줄 (둘째 줄은 보라 기울임) */
+const TITLE_LINES = [
+  { words: [{ text: 'From' }, { text: 'binary,' }] },
+  { words: [{ text: 'Beyond' }, { text: 'binary' }], className: 'h-title-accent' },
 ]
 
 /** 학교 이름: 단어별로 등장, accent 는 보라색 */
@@ -47,6 +61,10 @@ export function Hero() {
 
   // 첫 화면이 안 보이면 계속 도는 애니메이션을 멈춤 (CSS: .h-hero[data-off])
   const heroRef = useRef<HTMLElement>(null)
+  const nameRef = useRef<HTMLElement>(null)
+  useBinaryDecode(nameRef)
+  const orgRef = useRef<HTMLHeadingElement>(null)
+  useBinaryDecode(orgRef)
   useEffect(() => {
     const el = heroRef.current
     if (!el) return
@@ -64,32 +82,31 @@ export function Hero() {
       <div className="h-hero-text">
         <p className="h-title">
           <span className="h-sr">From binary, Beyond binary</span>
-          {/* 단어마다 안개 속에서 천천히 떠오르듯 (흐림 → 선명, 퍼진 자간 → 모임) */}
-          <span className="h-tl" aria-hidden="true">
-            <span className="h-mist" style={{ '--m': 0 } as CSSProperties}>From</span>{' '}
-            <span className="h-mist" style={{ '--m': 1 } as CSSProperties}>binary,</span>
-          </span>
-          <span className="h-tl h-title-accent" aria-hidden="true">
-            <span className="h-mist" style={{ '--m': 2 } as CSSProperties}>Beyond</span>{' '}
-            <span className="h-mist" style={{ '--m': 3 } as CSSProperties}>binary</span>
-          </span>
+          {/* 단어마다 안개 속에서 떠오르며, 흐릿할 땐 0/1 로 깜빡이다 알아볼 즈음 진짜 글자로 */}
+          <MistTitle lines={TITLE_LINES} />
         </p>
         <div className="h-name">
           <i aria-hidden="true" />
-          <b aria-label="영원">
-            <span aria-hidden="true">영</span>
-            <span aria-hidden="true">원</span>
+          <b aria-label="영원" ref={nameRef}>
+            <span aria-hidden="true"><DecodeChars text="영" start={NAME_START} fixed="0" /></span>
+            <span aria-hidden="true"><DecodeChars text="원" start={NAME_START + NAME_STEP} fixed="1" /></span>
           </b>
           <i aria-hidden="true" />
         </div>
         {/* 무슨 사이트인지 바로 보이도록 한국어 이름 */}
-        <h1 className="h-org">
-          {ORG_WORDS.map(({ w, accent }, i) => (
-            <span key={w}>
-              <span className={`h-w${accent ? ' acc' : ''}`} style={{ '--w': i } as CSSProperties}>{w}</span>
-              {i < ORG_WORDS.length - 1 ? ' ' : ''}
-            </span>
-          ))}
+        <h1 className="h-org" ref={orgRef}>
+          <span className="h-sr">{ORG_WORDS.map(({ w }) => w).join(' ')}</span>
+          {/* 슬로건처럼 흐릿할 땐 0/1 로 깜빡이다 알아볼 즈음 진짜 글자로 */}
+          <span aria-hidden="true">
+            {ORG_WORDS.map(({ w, accent }, i) => (
+              <span key={w}>
+                <span className={`h-w${accent ? ' acc' : ''}`} style={{ '--w': i } as CSSProperties}>
+                  <DecodeChars text={w} start={ORG_START + i * ORG_STEP} seed={i} />
+                </span>
+                {i < ORG_WORDS.length - 1 ? ' ' : ''}
+              </span>
+            ))}
+          </span>
         </h1>
         <div className="h-actions" onPointerMove={onGlassMove}>
           <a href="#pledge" className="h-btn h-liquid h-lg h-lg-tint" ref={primaryRef}>
