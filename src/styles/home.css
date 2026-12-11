@@ -116,8 +116,8 @@ html { scroll-behavior: smooth; }
 .h-nav {
   position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 8px 8px 8px 14px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
 }
+.home .h-nav.h-liquid { background: rgba(255, 255, 255, 0.42); } /* 글자가 잘 읽히도록 버튼보다 조금 더 하얗게 */
 .home .h-brand { display: flex; align-items: center; gap: 10px; color: var(--h-ink); min-width: 0; }
 .h-brand .h-mk { width: 32px; height: 32px; }
 .h-brand span:last-child { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; white-space: nowrap; }
@@ -200,6 +200,47 @@ html { scroll-behavior: smooth; }
 .h-hero .h-actions > :nth-child(1) { animation-delay: 1.65s; }
 .h-hero .h-actions > :nth-child(2) { animation-delay: 1.75s; }
 @keyframes h-pop { from { opacity: 0; translate: 0 18px; scale: 0.94; } }
+
+/* ───── 애플 리퀴드 글래스 (헤더·첫 화면 버튼 공용) ─────
+   투명한 유리 + 가장자리 빛 반사(안쪽 그림자 여러 겹). 뒤 화면 굴절은 src/lib/liquidGlass.ts 가 크로미움에서 덧씌움.
+   굴절이 안 되는 브라우저(사파리 등)는 아래 흐림 유리로 대체. */
+.home .h-liquid {
+  -webkit-backdrop-filter: blur(14px) saturate(1.8); backdrop-filter: blur(14px) saturate(1.8);
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32),
+    inset 1.8px 3px 0 -2px rgba(255, 255, 255, 0.95),
+    inset -2px -2px 0 -2px rgba(255, 255, 255, 0.85),
+    inset -3px -8px 1px -6px rgba(255, 255, 255, 0.6),
+    inset -0.3px -1px 4px 0 rgba(40, 20, 80, 0.1),
+    inset -1.5px 2.5px 0 -2px rgba(40, 20, 80, 0.16),
+    inset 0 3px 4px -2px rgba(40, 20, 80, 0.16),
+    inset 2px -6.5px 1px -4px rgba(40, 20, 80, 0.08),
+    0 1px 5px 0 rgba(60, 30, 110, 0.1),
+    0 8px 24px -6px rgba(60, 30, 110, 0.16);
+}
+
+/* 버튼: 누르면 물방울처럼 부풀었다가 출렁이며 돌아옴 + 손 위치를 따라오는 빛 */
+.home .h-lg {
+  position: relative; isolation: isolate; overflow: hidden;
+  transition: transform 0.6s cubic-bezier(0.3, 1.8, 0.5, 1), background-color 0.3s ease;
+}
+.h-lg::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(90px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.55), transparent 70%);
+  transition: opacity 0.35s ease;
+}
+.h-lg:hover::after { opacity: 1; }
+.home .h-lg:hover { transform: scale(1.04); }
+.home .h-lg:active { transform: scale(1.1, 1.06); transition-duration: 0.18s; transition-timing-function: var(--h-ease); }
+.home .h-lg:active::after { opacity: 1; }
+
+/* 보라 빛이 도는 유리 (주 버튼) */
+.home .h-lg-tint { color: #fff; text-shadow: 0 1px 2px rgba(50, 15, 100, 0.35); background: rgba(104, 60, 168, 0.86); }
+.home .h-lg-tint:hover { color: #fff; background: rgba(104, 60, 168, 0.92); }
+/* 맑은 유리 (보조 버튼) */
+.home .h-lg-clear { color: var(--h-ink); background: rgba(255, 255, 255, 0.22); }
+.home .h-lg-clear:hover { color: var(--h-ink); background: rgba(255, 255, 255, 0.32); }
 
 /* 모집 배지: 등장 → 점 점등 */
 .home .h-recruit {
@@ -384,7 +425,10 @@ button.h-day:active { transform: scale(0.94); }
 @keyframes h-slide-prev { from { opacity: 0; translate: -32px 0; } }
 .home .h-cal-hint { font-size: 12.5px; color: var(--h-muted); text-align: center; }
 .h-touch-only { display: none; }
-@media (hover: none) { .h-touch-only { display: inline; } }
+@media (hover: none) {
+  .home .h-lg:hover { transform: none; }
+  .h-lg:hover::after { opacity: 0; }
+  .home .h-lg:active::after { opacity: 1; transition-duration: 0.05s; } .h-touch-only { display: inline; } }
 /* 넓은 화면: 일정이 많은 달은 목록만 스크롤 (달력 높이에 맞춤) */
 @media (min-width: 901px) {
   .h-cal-items {

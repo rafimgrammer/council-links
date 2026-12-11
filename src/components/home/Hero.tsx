@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
-import type { CSSProperties } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties, PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { LogoMark } from '../LogoMark'
 import { Scramble } from './Scramble'
+import { useLiquidGlass } from '../../lib/liquidGlass'
 
 /** 로고 주변 반짝이 위치 (x%, y%, 지연초, 크기) — 링크트리 인트로와 같은 느낌 */
 const SPARKLES: [number, number, number, number][] = [
@@ -26,9 +27,22 @@ const ORG_WORDS: { w: string; accent?: boolean }[] = [
   1.30 학교 이름: 단어별로 블러에서 선명하게
   1.65 버튼 → 1.95 모집 배지 (점 점등)
 */
+/** 유리 버튼: 손가락·마우스 위치에 빛이 따라오도록 좌표를 CSS 변수로 넘김 */
+const onGlassMove = (e: PointerEvent<HTMLDivElement>) => {
+  const btn = (e.target as Element).closest<HTMLElement>('.h-lg')
+  if (!btn) return
+  const r = btn.getBoundingClientRect()
+  btn.style.setProperty('--mx', `${e.clientX - r.left}px`)
+  btn.style.setProperty('--my', `${e.clientY - r.top}px`)
+}
+
 export function Hero() {
   // 선 그리기가 끝나면 마스크를 걷어 그림자 가장자리가 잘리지 않게 (이후엔 다시 그릴 것도 없음)
   const [done, setDone] = useState(false)
+  const primaryRef = useRef<HTMLAnchorElement>(null)
+  const ghostRef = useRef<HTMLAnchorElement>(null)
+  useLiquidGlass(primaryRef, { scale: -60, border: 0.16, blur: 4 })
+  useLiquidGlass(ghostRef, { scale: -60, border: 0.16, blur: 4 })
   useEffect(() => {
     const t = setTimeout(() => setDone(true), 3000)
     return () => clearTimeout(t)
@@ -61,14 +75,16 @@ export function Hero() {
             </span>
           ))}
         </h1>
-        <div className="h-actions">
-          <a href="#pledge" className="h-btn h-btn-primary h-lift">
+        <div className="h-actions" onPointerMove={onGlassMove}>
+          <a href="#pledge" className="h-btn h-liquid h-lg h-lg-tint" ref={primaryRef}>
             공약 보기
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </a>
-          <a href="#contact" className="h-btn h-btn-ghost h-glass h-lift">문의하기</a>
+          <a href="#contact" className="h-btn h-liquid h-lg h-lg-clear" ref={ghostRef}>
+            문의하기
+          </a>
         </div>
         {/* 모집 배지 — 모집이 끝나면 이 Link 를 지우면 됩니다 */}
         <Link to="/link" className="h-recruit">

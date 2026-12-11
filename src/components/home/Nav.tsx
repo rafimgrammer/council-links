@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
+import { useLiquidGlass } from '../../lib/liquidGlass'
 
 const ITEMS = [
   { href: '#about', label: '소개' },
@@ -13,6 +14,8 @@ export function Nav() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('') // 지금 보고 있는 섹션
   const [hidden, setHidden] = useState(false) // 아래로 스크롤하면 숨김 (휴대폰·태블릿만, CSS 에서 적용)
+  const navRef = useRef<HTMLElement>(null)
+  useLiquidGlass(navRef, { scale: -80, border: 0.14, blur: 3, after: 'blur(2px) saturate(1.7) brightness(1.04)' })
 
   // 메뉴가 열려 있을 때 바깥을 누르거나 Esc 를 누르면 닫기
   useEffect(() => {
@@ -71,7 +74,7 @@ export function Nav() {
 
   return (
     <header className={`h-nav-wrap${hidden && !open ? ' hide' : ''}`}>
-      <nav className="h-nav h-glass" aria-label="주 메뉴">
+      <nav className="h-nav h-liquid" ref={navRef} aria-label="주 메뉴">
         <a href="#top" className="h-brand" onClick={close}>
           <span className="h-mk" aria-hidden="true" />
           <span>컴퓨터공학과 제1대 학생회</span>
