@@ -28,7 +28,6 @@ export function Hero() {
           제1대 학생회 모집 중
           <b>지원하기 →</b>
         </Link>
-        <p className="h-kicker h-rise" style={rise(1)}>HALLYM UNIVERSITY · 1ST COMPUTER ENGINEERING</p>
         {/* 무슨 사이트인지 바로 보이도록 한국어 이름을 제일 크게 */}
         <h1 className="h-org h-rise" style={rise(1)}>
           한림대학교 컴퓨터공학과 <span>1기 학생회</span>
@@ -42,10 +41,7 @@ export function Hero() {
           <i aria-hidden="true" />
           <b>영원</b>
         </div>
-        <p className="h-lead h-rise" style={rise(4)}>
-          0과 1에서 시작해, 0과 1 너머까지. 한림대학교 컴퓨터공학과의 첫 번째 학생회가 학생 여러분과 함께 걸어갑니다.
-        </p>
-        <div className="h-actions h-rise" style={rise(5)}>
+        <div className="h-actions h-rise" style={rise(4)}>
           <a href="#pledge" className="h-btn h-btn-primary h-lift">
             공약 살펴보기
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

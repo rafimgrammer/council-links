@@ -85,7 +85,6 @@ html { scroll-behavior: smooth; }
   display: flex; align-items: center; gap: 48px;
 }
 .h-hero-text { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
-.h-kicker { font-family: Cinzel, serif; font-weight: 700; font-size: 14px; letter-spacing: 0.22em; color: var(--h-accent); }
 /* 모집 배지 */
 .home .h-recruit {
   align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
@@ -105,14 +104,13 @@ html { scroll-behavior: smooth; }
 }
 @keyframes h-ping { from { transform: scale(1); opacity: 0.6; } to { transform: scale(2.8); opacity: 0; } }
 /* 사이트 이름 (한국어) */
-.home .h-org { margin-top: -10px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
+.home .h-org { font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
 .h-org span { color: var(--h-accent); }
 .h-title { font-family: Cinzel, serif; font-size: clamp(38px, 4.6vw, 62px); line-height: 1.12; font-weight: 700; letter-spacing: 0.01em; }
 .h-title span { color: var(--h-accent); }
 .h-name { display: flex; align-items: center; gap: 14px; margin-top: -4px; }
 .h-name i { width: 36px; height: 1.5px; background: var(--h-accent); opacity: 0.5; }
 .h-name b { font-size: 26px; font-weight: 800; letter-spacing: 0.5em; color: var(--h-accent); }
-.h-hero-text .h-lead { max-width: 500px; }
 .h-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
 
 .h-hero-art { flex: 1 1 380px; display: flex; justify-content: center; }
@@ -256,14 +254,12 @@ html { scroll-behavior: smooth; }
   /* 첫 화면에 "무슨 사이트인지"가 바로 보이도록 로고는 작게, 글자는 위로 */
   .h-hero { padding: 14px 20px 48px; gap: 16px; }
   .h-logo { width: min(40vw, 170px); }
-  .h-kicker { display: none; }
-  .home .h-org { margin-top: 2px; font-size: clamp(21px, 6vw, 24px); }
+  .home .h-org { font-size: clamp(21px, 6vw, 24px); }
   .home .h-recruit { font-size: 13.5px; padding: 8px 14px 8px 12px; }
   .h-title { font-size: clamp(26px, 7.6vw, 34px); }
   .h-name b { font-size: 19px; }
   .h-name { margin-top: -6px; }
   .h-hero-text { gap: 14px; }
-  .h-hero-text .h-lead { font-size: 15.5px; }
   .h-actions { width: 100%; }
   .h-actions .h-btn { flex: 1 1 0; padding: 14px 16px; font-size: 15px; }
 
