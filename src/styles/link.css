@@ -211,7 +211,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .arrow { flex: none; color: var(--faint); transition: transform 0.35s var(--ease), color 0.25s ease; }
 .card:hover .arrow { color: var(--accent); transform: translate(2px, -2px); }
 
-.foot { margin-top: 18px; text-align: center; font-size: 11.5px; color: var(--faint); letter-spacing: 0.01em; }
+/* 홍보 사이트로 가는 작은 링크 */
+.home-link {
+  align-self: center; display: inline-flex; align-items: center; gap: 4px; margin-top: 6px;
+  padding: 8px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--muted);
+  transition: color 0.25s ease, background 0.25s ease;
+}
+.home-link:hover { color: var(--accent); background: rgba(255, 255, 255, 0.5); }
+.home-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.foot { margin-top: 8px; text-align: center; font-size: 11.5px; color: var(--faint); letter-spacing: 0.01em; }
 
 /* ───────── 공유 버튼 · 토스트 ───────── */
 .share {

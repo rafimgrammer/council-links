@@ -1,0 +1,35 @@
+/* 홍보 사이트(/) 전용 스타일 — Claude Design 시안의 <helmet> 스타일을 그대로 옮김 */
+html { scroll-behavior: smooth; }
+.home a { color: #7a4cb8; }
+.home a:hover { color: #5a3292; }
+.home button { font: inherit; }
+.home .mk {
+  background: #7a4cb8;
+  -webkit-mask: url('../assets/logo/logo-mask.png') center / 100% 100% no-repeat;
+  mask: url('../assets/logo/logo-mask.png') center / 100% 100% no-repeat;
+}
+.home .emb {
+  position: absolute; inset: 0;
+  background: linear-gradient(160deg, #fff 0%, #f6f1fd 55%, #ebe2f8 100%);
+  -webkit-mask: url('../assets/logo/logo-mask.png') center / 100% 100% no-repeat;
+  mask: url('../assets/logo/logo-mask.png') center / 100% 100% no-repeat;
+}
+.home .emb-wrap {
+  filter: drop-shadow(-2px -2px 2px #fff) drop-shadow(3px 4px 4px rgba(84, 52, 146, 0.42)) drop-shadow(10px 16px 20px rgba(84, 52, 146, 0.18));
+  animation: home-rise 2.4s cubic-bezier(0.2, 0.75, 0.2, 1) both, home-float 6s ease-in-out 2.4s infinite alternate;
+}
+@keyframes home-rise { from { opacity: 0; transform: translateY(24px) scale(0.94); filter: blur(10px); } }
+@keyframes home-float { to { transform: translateY(-10px); } }
+.home .glass {
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: inset 0 1px 0 #fff, 0 12px 32px -18px rgba(84, 52, 146, 0.42);
+
+  /* backdrop-filter 제거: 뒤 배경이 고정 그라데이션이라 차이 없고 스크롤 렉만 생김 */
+}
+.home .lift { transition: transform 0.3s cubic-bezier(0.2, 0.75, 0.2, 1), box-shadow 0.3s; }
+.home .lift:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 #fff, 0 20px 40px -18px rgba(84, 52, 146, 0.5); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .home .emb-wrap { animation: none; }
+}

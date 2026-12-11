@@ -1,22 +1,52 @@
-# 한림대 컴퓨터공학과 학생회 · 지원 링크 페이지
+# 한림대 컴퓨터공학과 1기 학생회 사이트
 
-React + Vite + TypeScript. 인트로 애니메이션 뒤에 3D 양각 로고와 지원 폼 링크 하나만 보이는 단일 페이지입니다.
+React + Vite + TypeScript + React Router · Netlify 배포 (https://youngwon01.netlify.app)
+
+| 주소 | 화면 |
+|---|---|
+| `/` | 지원 페이지 (별빛 → 선 그리기 로고 인트로 + 지원 폼 링크 하나) — 카톡 공유용 기본 주소 |
+| `/home` | 학생회 홍보 사이트 (소개 · 공약 · 달력 · 임원진 · 소식 · 문의) |
+| 그 외 | `/`로 이동 |
 
 ## 실행
 ```bash
 npm install
-npm run dev      # 개발 서버
+npm run dev      # http://localhost:5173  /  http://localhost:5173/home
 npm run build    # 배포용 빌드 (dist/)
 ```
+GitHub `main`에 push하면 Netlify가 자동으로 다시 배포합니다.
 
-## 문구·링크 수정
-`src/data/links.ts` 한 파일만 고치면 됩니다.
-- `PROFILE` : 제목, 영문 라벨, 푸터
-- `LINK`    : 배지 / 카드 제목 / 폼 주소
+## 어디를 고치면 되나요?
+| 바꿀 내용 | 파일 |
+|---|---|
+| 지원 페이지 제목 · 지원 폼 링크 | `src/data/links.ts` |
+| 달력 일정 | `src/data/home.ts` (`EVENTS`, 처음 보여 줄 달 `CALENDAR_START`) |
+| 홍보 사이트 각 섹션 문구 | `src/components/home/*.tsx` (Hero, About, Pledge, Team, News, Contact, Footer) |
+| 오픈채팅 · 인스타 주소 | `src/components/home/Contact.tsx` 맨 위 상수 |
+| 임원진 사진 | `src/components/home/Team.tsx` (맨 위 주석 참고) |
+| 카톡 미리보기 이미지 · 문구 | `public/og.png`, `index.html`의 `og:` 태그 |
 
-## 동작
-- 첫 화면: 별빛 → 선 그리기 → 01 등장 후, 로고가 자리를 잡고 링크가 나타납니다.
-- 인트로 중 화면을 탭하면 건너뛰고, 자리 잡은 로고를 누르면 인트로를 다시 봅니다.
-- 자리 잡은 뒤 로고는 PC에서 마우스, 안드로이드에서 폰 기울기를 따라 살짝 3D로 돌아갑니다.
-- 렉 방지: 양각 그림자는 애니메이션 중에 다시 계산하지 않고 한 번만 그려서 재사용합니다.
-- 우측 상단 버튼: 모바일은 공유 시트, PC는 링크 복사.
+## 구조
+```
+src/
+  main.tsx                 라우터 ( / , /home )
+  pages/LinkPage.tsx       지원 페이지 (인트로 단계 intro → settle → ready)
+  pages/HomePage.tsx       홍보 사이트
+  components/LogoMark.tsx  인트로용 레이어 로고
+  components/home/         홍보 사이트 섹션 + Calendar(달 이동)
+  data/links.ts            지원 페이지 문구 · 링크
+  data/home.ts             달력 일정
+  styles/link.css          지원 페이지 스타일 + 로고 애니메이션
+  styles/home.css          홍보 사이트 스타일 (.home 범위)
+  assets/logo/             로고 마스크 PNG (전체 1장 + 레이어 7장)
+public/_redirects          Netlify에서 /home 새로고침 시 404 방지
+public/og.png              링크 미리보기 이미지
+```
+
+## 렉 방지 메모
+- 로고 양각 그림자는 애니메이션 중에 다시 계산하지 않고 한 번만 그려서 재사용합니다.
+- 홍보 사이트의 유리 카드는 `backdrop-filter`를 쓰지 않습니다 (스크롤 렉 원인).
+
+## 학교 공지 크롤링 (예정)
+`News.tsx`는 지금 자리만 잡아 둔 상태입니다. 브라우저에서 학교 사이트를 직접 불러오면 CORS에 막히므로,
+Netlify Functions(또는 Scheduled Functions)로 서버에서 가져와 JSON으로 내려 주고 `News.tsx`에서 fetch 하는 구조를 추천합니다.

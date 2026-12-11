@@ -1,8 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check, ClipboardPen, Share2 } from 'lucide-react'
-import { LogoMark } from './components/LogoMark'
-import { LINK, PROFILE } from './data/links'
+import { LogoMark } from '../components/LogoMark'
+import { LINK, PROFILE } from '../data/links'
+import '../styles/link.css'
 
 type Phase = 'intro' | 'settle' | 'ready'
 
@@ -21,7 +23,7 @@ const SPARKLES: [number, number, number, number][] = [
   [50, 16, 1.4, 0.9], [34, 84, 0.9, 0.8], [68, 86, 1.6, 1], [92, 44, 0.35, 0.6], [8, 46, 1.25, 0.9],
 ]
 
-export default function App() {
+export default function LinkPage() {
   const [phase, setPhase] = useState<Phase>(() => (prefersReduced() ? 'ready' : 'intro'))
   const [skipped, setSkipped] = useState(prefersReduced)
   const [run, setRun] = useState(0)
@@ -68,7 +70,15 @@ export default function App() {
   // 인트로 중에는 스크롤 잠금
   useEffect(() => {
     document.body.style.overflow = phase === 'intro' ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
   }, [phase])
+
+  // 탭 제목 (홍보 사이트에서 돌아왔을 때도 맞게)
+  useEffect(() => {
+    document.title = '한림대 컴퓨터공학과 1기 학생회'
+  }, [])
 
   // 자리 잡은 뒤: 마우스/폰 기울기를 따라 로고가 살짝 3D로 회전 (리렌더 없이 transform만)
   useEffect(() => {
@@ -187,6 +197,10 @@ export default function App() {
           </span>
           <ArrowUpRight className="arrow" size={20} strokeWidth={2} />
         </a>
+
+        <Link className="home-link reveal" style={next()} to="/home">
+          학생회 홈페이지 둘러보기 <ArrowUpRight size={15} strokeWidth={2.2} />
+        </Link>
 
         <footer className="foot reveal" style={next()}>{PROFILE.footer}</footer>
       </main>
