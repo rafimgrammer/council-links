@@ -15,9 +15,9 @@ import type { CSSProperties, RefObject } from 'react'
  */
 export const INTRO = {
   logo: 1.55,
-  copy: 3.95, // 로고(01)가 거의 다 만들어질 즈음 바로 이어서
-  name: 4.35,
-  ui: 4.75,
+  copy: 3.75, // 로고(01)가 완성되는 순간(약 3.9초)에 슬로건·영원·버튼이 함께 (슬로건 첫 줄 = copy + 0.15)
+  name: 3.9,
+  ui: 3.9,
   step: 0.12,
 } as const
 

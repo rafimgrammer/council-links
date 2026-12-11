@@ -309,12 +309,14 @@ html { scroll-behavior: smooth; }
 @keyframes orb1 { 0% { opacity: 0; transform: scale(2.6) rotateX(78deg) rotateZ(0deg); } 20% { opacity: 1; } 75% { opacity: 1; transform: scale(1.02) rotateX(0deg) rotateZ(540deg); } 100% { opacity: 0; transform: scale(1.02) rotateX(0deg) rotateZ(600deg); } }
 @keyframes orb2 { 0% { opacity: 0; transform: scale(3) rotateY(76deg) rotateZ(0deg); } 20% { opacity: 1; } 75% { opacity: 1; transform: scale(1) rotateY(0deg) rotateZ(-540deg); } 100% { opacity: 0; transform: scale(1) rotateY(0deg) rotateZ(-600deg); } }
 @keyframes orb3 { 0% { opacity: 0; transform: scale(2.2) rotateX(60deg) rotateY(40deg); } 20% { opacity: 1; } 75% { opacity: 0.9; transform: scale(1) rotateX(0deg) rotateY(0deg) rotateZ(360deg); } 100% { opacity: 0; transform: scale(1.15) rotateZ(400deg); } }
+/* 가운데 빛: 흰 점 + 번짐을 그림자 대신 그라데이션 하나로 (휴대폰에서 큰 그림자를 14배로 키우다
+   메모리가 터져 화면이 멈추던 문제 → 번짐까지 담은 상자를 최대 5배까지만 키움) */
 .h-orbit .core {
-  position: absolute; left: 50%; top: 50%; width: 4.35cqw; height: 4.35cqw; translate: -50% -50%; border-radius: 50%; opacity: 0;
-  background: #fff; box-shadow: 0 0 8.7cqw 4.35cqw rgba(170, 120, 255, 0.8);
+  position: absolute; left: 50%; top: 50%; width: 30.45cqw; height: 30.45cqw; translate: -50% -50%; border-radius: 50%; opacity: 0;
+  background: radial-gradient(closest-side, #fff 13.5%, rgba(170, 120, 255, 0.8) 15.5%, rgba(170, 120, 255, 0.42) 42%, rgba(170, 120, 255, 0) 72%);
   animation: core 1.6s ease both;
 }
-@keyframes core { 0% { opacity: 0; scale: 0; } 40% { opacity: 1; scale: 1; } 85% { opacity: 1; scale: 1.6; } 100% { opacity: 0; scale: 14; } }
+@keyframes core { 0% { opacity: 0; scale: 0; } 40% { opacity: 1; scale: 1; } 85% { opacity: 1; scale: 1.6; } 100% { opacity: 0; scale: 5; } }
 .home[data-intro="done"] .h-orbit { display: none; }
 
 /* ───────── 소개: 로고의 각 부분을 눌러 보기 ───────── */
@@ -841,6 +843,8 @@ button.h-day:active { transform: scale(0.94); }
 .h-lite .h-liquid { -webkit-backdrop-filter: none; backdrop-filter: none; } /* 유리 흐림 → 반투명 면 */
 .h-lite .h-liquid:not(.h-lg-tint) { background: rgba(255, 255, 255, 0.55); }
 .h-lite .h-orbit .ring { box-shadow: none; } /* 고리 번짐 빛 생략 */
+/* 휴대폰: 최대 3배로 커지는 고리에 번짐 그림자까지 그리면 메모리를 크게 써서 생략 (고리 선·빛 점은 그대로) */
+@media (pointer: coarse) { .h-orbit .ring { box-shadow: none; } }
 .h-lite .h-fx { display: none; } /* 로고 주변 반짝이 생략 */
 .h-lite .h-sec .h-head { animation-name: h-reveal; } /* 스크롤 등장에서 흐림 생략 */
 .h-lite .h-pz-dim { -webkit-backdrop-filter: none; backdrop-filter: none; }
