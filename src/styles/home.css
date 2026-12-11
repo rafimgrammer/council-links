@@ -157,9 +157,9 @@ html { scroll-behavior: smooth; }
 .h-hero-text { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
 
 /* 슬로건 */
-/* 영문 글꼴: Bodoni Moda — 굵기 대비가 큰 디도네 세리프, 강조 줄은 기울임 */
-.h-title { font-family: 'Bodoni Moda', Didot, Georgia, serif; font-optical-sizing: auto; font-size: clamp(42px, 5.2vw, 72px); line-height: 1.05; font-weight: 500; letter-spacing: -0.015em; }
-.h-title .h-title-accent { color: var(--h-accent); font-style: italic; letter-spacing: -0.015em; }
+/* 영문 글꼴: Cinzel — 로마 비문풍 대문자 세리프 */
+.h-title { font-family: Cinzel, serif; font-size: clamp(38px, 4.6vw, 62px); line-height: 1.12; font-weight: 700; letter-spacing: 0.01em; }
+.h-title .h-title-accent { color: var(--h-accent); }
 /* ───── 아련한 등장: 안개 속에서 천천히 떠오르듯 (흐림 → 선명, 아주 느리게, 튕김 없이) ─────
    로고 애니메이션(0~3초)과 겹치며 은은하게 따라 나옴 */
 .home { --h-mist: cubic-bezier(0.16, 1, 0.3, 1); }
@@ -333,7 +333,7 @@ html { scroll-behavior: smooth; }
 @keyframes h-bar { from { transform: scaleX(0); } }
 
 /* ───────── 공약: 눌러서 펼치는 목록 ───────── */
-.h-pledge-no { font-family: 'Bodoni Moda', Didot, Georgia, serif; font-style: italic; font-weight: 400; font-size: 19px; color: var(--h-accent); }
+.h-pledge-no { font-family: Cinzel, serif; font-weight: 700; font-size: 15px; color: var(--h-accent); }
 .h-plist { border-radius: 14px; padding: 6px; }
 /* 아직 내용이 없을 때: "추후 입력 예정" 한 줄 */
 .h-tbd {
@@ -596,7 +596,7 @@ button.h-day:active { transform: scale(0.94); }
   .h-logo { width: min(62vw, 250px); }
   .home .h-org { font-size: clamp(21px, 6vw, 24px); }
   .home .h-recruit { font-size: 13.5px; padding: 8px 14px 8px 12px; }
-  .h-title { font-size: clamp(38px, 11.5vw, 50px); }
+  .h-title { font-size: clamp(26px, 7.6vw, 34px); }
   .h-name b { font-size: 19px; }
   .h-name { margin-top: -4px; }
   .h-hero-text { gap: 14px; }
