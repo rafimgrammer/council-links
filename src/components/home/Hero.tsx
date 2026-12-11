@@ -43,13 +43,25 @@ export function Hero() {
   const ghostRef = useRef<HTMLAnchorElement>(null)
   useLiquidGlass(primaryRef, { scale: -60, border: 0.16, blur: 4 })
   useLiquidGlass(ghostRef, { scale: -60, border: 0.16, blur: 4 })
+  const badgeRef = useRef<HTMLAnchorElement>(null)
+  useLiquidGlass(badgeRef, { scale: -45, border: 0.2, blur: 3 })
+
+  // 첫 화면이 안 보이면 계속 도는 애니메이션을 멈춤 (CSS: .h-hero[data-off])
+  const heroRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const el = heroRef.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => el.toggleAttribute('data-off', !e.isIntersecting))
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   useEffect(() => {
     const t = setTimeout(() => setDone(true), 3000)
     return () => clearTimeout(t)
   }, [])
 
   return (
-    <section id="top" className="h-hero">
+    <section id="top" className="h-hero" ref={heroRef}>
       <div className="h-hero-text">
         <p className="h-title">
           <span className="h-sr">From binary, Beyond binary</span>
@@ -87,7 +99,7 @@ export function Hero() {
           </a>
         </div>
         {/* 모집 배지 — 모집이 끝나면 이 Link 를 지우면 됩니다 */}
-        <Link to="/link" className="h-recruit">
+        <Link to="/link" className="h-recruit h-liquid" ref={badgeRef}>
           <i aria-hidden="true" />
           제1대 학생회 모집 중
           <b>지원하기 →</b>

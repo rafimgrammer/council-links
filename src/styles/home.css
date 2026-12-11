@@ -14,6 +14,18 @@ html { scroll-behavior: smooth; }
   --h-line: rgba(122, 76, 184, 0.14);
   --h-ease: cubic-bezier(0.22, 0.8, 0.2, 1);
   --h-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  /* 리퀴드 글래스 가장자리 빛 반사 + 그림자 (.h-liquid, 펼친 메뉴 공용) */
+  --lg-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32),
+    inset 1.8px 3px 0 -2px rgba(255, 255, 255, 0.95),
+    inset -2px -2px 0 -2px rgba(255, 255, 255, 0.85),
+    inset -3px -8px 1px -6px rgba(255, 255, 255, 0.6),
+    inset -0.3px -1px 4px 0 rgba(40, 20, 80, 0.1),
+    inset -1.5px 2.5px 0 -2px rgba(40, 20, 80, 0.16),
+    inset 0 3px 4px -2px rgba(40, 20, 80, 0.16),
+    inset 2px -6.5px 1px -4px rgba(40, 20, 80, 0.08),
+    0 1px 5px 0 rgba(60, 30, 110, 0.1),
+    0 8px 24px -6px rgba(60, 30, 110, 0.16);
   min-height: 100vh;
   font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   color: var(--h-ink);
@@ -114,10 +126,12 @@ html { scroll-behavior: smooth; }
 /* ───────── 메뉴 (위에 고정) ───────── */
 .h-nav-wrap { position: sticky; top: 0; z-index: 40; max-width: 1180px; margin: 0 auto; padding: 14px 24px 0; }
 .h-nav {
-  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 8px 8px 8px 14px; border-radius: 999px;
 }
-.home .h-nav.h-liquid { background: rgba(255, 255, 255, 0.42); } /* 글자가 잘 읽히도록 버튼보다 조금 더 하얗게 */
+/* 메뉴바 뒤의 유리 층 (메뉴바 자체에 주면 안쪽 버튼·펼친 메뉴가 유리 효과를 못 받음) */
+.h-nav-glass { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
+.home .h-nav-glass.h-liquid { background: rgba(255, 255, 255, 0.42); } /* 글자가 잘 읽히도록 버튼보다 조금 더 하얗게 */
 .home .h-brand { display: flex; align-items: center; gap: 10px; color: var(--h-ink); min-width: 0; }
 .h-brand .h-mk { width: 32px; height: 32px; }
 .h-brand span:last-child { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; white-space: nowrap; }
@@ -126,7 +140,6 @@ html { scroll-behavior: smooth; }
 .home .h-menu a:hover { color: var(--h-accent); background: rgba(122, 76, 184, 0.07); }
 /* 지금 보고 있는 섹션 */
 .home .h-menu a.on { color: var(--h-accent-deep); background: rgba(122, 76, 184, 0.11); }
-.h-nav-wrap { transition: transform 0.35s var(--h-ease); }
 
 /* 맨 위 스크롤 진행 막대 (지원 브라우저만, 스크립트 없이) */
 .h-progress { display: none; }
@@ -145,20 +158,25 @@ html { scroll-behavior: smooth; }
   position: fixed; z-index: 35; right: max(18px, calc(env(safe-area-inset-right) + 12px)); bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
   display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
   color: var(--h-accent-deep); /* 유리 모양은 .h-liquid */
-  opacity: 0; translate: 0 12px; scale: 0.9; pointer-events: none;
-  transition: opacity 0.25s ease, translate 0.35s var(--h-spring), scale 0.35s var(--h-spring);
+  opacity: 0; translate: 0 12px; scale: 0.9; pointer-events: none; visibility: hidden; /* 숨김 땐 유리 효과도 안 그려서 렉 방지 */
+  transition: opacity 0.25s ease, translate 0.35s var(--h-spring), scale 0.35s var(--h-spring), visibility 0s linear 0.35s;
 }
-.h-totop.show { opacity: 1; translate: none; scale: 1; pointer-events: auto; }
+.h-totop.show { opacity: 1; translate: none; scale: 1; pointer-events: auto; visibility: visible; transition-delay: 0s; }
 .home .h-totop.h-liquid { background: rgba(255, 255, 255, 0.3); }
 .h-totop:active { scale: 1.14; transition-duration: 0.18s; } /* 누르면 물방울처럼 부풀었다가 출렁이며 돌아옴 */
 .home .h-menu .h-menu-cta { margin-left: 6px; padding: 11px 18px; background: var(--h-ink); color: #fff; }
 .home .h-menu .h-menu-cta:hover { background: var(--h-accent); color: #fff; }
 .h-burger {
   display: none; place-items: center; width: 44px; height: 44px; border-radius: 50%;
-  border: 0; background: rgba(122, 76, 184, 0.09); color: var(--h-accent); cursor: pointer;
+  border: 0; background: rgba(122, 76, 184, 0.09); color: var(--h-accent-deep); cursor: pointer;
+  transition: transform 0.6s cubic-bezier(0.3, 1.8, 0.5, 1), background-color 0.3s ease;
 }
+.home .h-burger.h-liquid { background: rgba(196, 164, 245, 0.26); }
+.home .h-burger:active { transform: scale(1.14); transition-duration: 0.18s; transition-timing-function: var(--h-ease); }
 
 /* ───────── 첫 화면 ───────── */
+/* 첫 화면이 안 보일 땐 계속 도는 애니메이션(로고 둥실, 점 깜빡임)을 멈춰 렉 방지 — 보이면 그대로 이어짐 */
+.h-hero[data-off] *, .h-hero[data-off] *::before, .h-hero[data-off] *::after { animation-play-state: paused !important; }
 .h-hero {
   max-width: 1180px; margin: 0 auto; padding: 64px 24px 96px;
   display: flex; align-items: center; gap: 48px;
@@ -207,17 +225,7 @@ html { scroll-behavior: smooth; }
 .home .h-liquid {
   -webkit-backdrop-filter: blur(14px) saturate(1.8); backdrop-filter: blur(14px) saturate(1.8);
   background: rgba(255, 255, 255, 0.16);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.32),
-    inset 1.8px 3px 0 -2px rgba(255, 255, 255, 0.95),
-    inset -2px -2px 0 -2px rgba(255, 255, 255, 0.85),
-    inset -3px -8px 1px -6px rgba(255, 255, 255, 0.6),
-    inset -0.3px -1px 4px 0 rgba(40, 20, 80, 0.1),
-    inset -1.5px 2.5px 0 -2px rgba(40, 20, 80, 0.16),
-    inset 0 3px 4px -2px rgba(40, 20, 80, 0.16),
-    inset 2px -6.5px 1px -4px rgba(40, 20, 80, 0.08),
-    0 1px 5px 0 rgba(60, 30, 110, 0.1),
-    0 8px 24px -6px rgba(60, 30, 110, 0.16);
+  box-shadow: var(--lg-shadow);
 }
 
 /* 버튼: 누르면 물방울처럼 부풀었다가 출렁이며 돌아옴 + 손 위치를 따라오는 빛 */
@@ -252,14 +260,14 @@ html { scroll-behavior: smooth; }
   position: relative; isolation: isolate;
   align-self: flex-start; margin-top: 2px; display: inline-flex; align-items: center; gap: 8px;
   padding: 9px 16px 9px 13px; border-radius: 999px; font-size: 14px; font-weight: 700;
-  color: #4a2f80; background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(122, 76, 184, 0.24);
-  box-shadow: 0 8px 20px -14px rgba(84, 52, 146, 0.55);
-  transition: transform 0.3s var(--h-ease), background-color 0.3s ease;
+  color: #4a2f80; /* 유리 모양은 .h-liquid */
+  transition: transform 0.6s cubic-bezier(0.3, 1.8, 0.5, 1), background-color 0.3s ease;
   animation: h-pop 0.9s var(--h-spring) 1.95s backwards;
   -webkit-tap-highlight-color: transparent;
 }
-.home .h-recruit:hover { color: #4a2f80; background: #fff; transform: translateY(-2px); }
+.home .h-recruit.h-liquid { background: rgba(255, 255, 255, 0.34); }
+.home .h-recruit:hover { color: #4a2f80; background: rgba(255, 255, 255, 0.5); transform: scale(1.04); }
+.home .h-recruit:active { transform: scale(1.08); transition-duration: 0.18s; }
 .h-recruit b { color: var(--h-accent); }
 /* 점: 사이트 보라색과 어울리는 밝은 바이올렛 + 은은한 빛 */
 .h-recruit i {
@@ -562,14 +570,22 @@ button.h-day:active { transform: scale(0.94); }
   @keyframes h-reveal { from { opacity: 0; translate: 0 32px; } }
 }
 
+/* 큰 화면에선 메뉴가 메뉴바 안의 한 줄이라 유리 효과 없음 */
+@media (min-width: 901px) {
+  .h-menu { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+
 /* ═════════════ 태블릿 ═════════════ */
 @media (max-width: 900px) {
   .h-burger { display: grid; }
   .h-menu {
     position: absolute; left: 0; right: 0; top: calc(100% + 8px);
     flex-direction: column; align-items: stretch; gap: 2px; padding: 8px;
-    border-radius: 22px; background: rgba(255, 255, 255, 0.97);
-    box-shadow: 0 0 0 1px rgba(122, 76, 184, 0.08), 0 18px 40px -16px rgba(84, 52, 146, 0.45);
+    border-radius: 24px;
+    /* 펼친 메뉴: 글씨가 잘 읽히도록 하얀 기가 많은 리퀴드 글래스 (굴절은 liquidGlass.ts) */
+    background: rgba(255, 255, 255, 0.62);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8);
+    box-shadow: var(--lg-shadow), 0 18px 40px -16px rgba(84, 52, 146, 0.35);
     font-size: 16px;
     opacity: 0; visibility: hidden; transform: translateY(-6px) scale(0.98); transform-origin: top center;
     transition: opacity 0.22s ease, transform 0.22s var(--h-ease), visibility 0s linear 0.22s;
@@ -588,7 +604,6 @@ button.h-day:active { transform: scale(0.94); }
   .h-actions { justify-content: center; }
 
   /* 아래로 스크롤하면 메뉴를 위로 숨겨 화면을 넓게 (올리면 다시 나타남) */
-  .h-nav-wrap.hide { transform: translateY(calc(-100% - 6px)); }
 
   /* 소개: 로고 위, 설명 아래 */
   .h-anat { flex-direction: column; text-align: center; }
@@ -784,14 +799,16 @@ button.h-day:active { transform: scale(0.94); }
 /* 터치 화면: 탭한 뒤 hover 효과가 눌린 채로 남지 않게 하고, 대신 누르는 순간 살짝 눌리는 느낌 */
 @media (hover: none) {
   .h-lift:hover, .home .h-recruit:hover { transform: none; }
+  .home .h-recruit.h-liquid:hover { background: rgba(255, 255, 255, 0.34); }
   .h-lift:hover { box-shadow: 0 0 0 1px rgba(122, 76, 184, 0.06), 0 10px 30px -22px rgba(84, 52, 146, 0.4); }
   .home .h-btn-primary:hover { background: var(--h-accent); }
   .h-btn:hover svg, .h-news-item:hover svg { transform: none; }
   .home .h-news-item:hover { background: transparent; }
   .h-news-item:hover::before, .h-news-item:hover + .h-news-item::before { opacity: 1; }
   .h-cal-nav:hover { background: #fff; border-color: var(--h-line); }
-  .h-lift, .home .h-recruit, .h-cal-nav, .home .h-news-item { transition-duration: 0.15s; }
-  .h-lift:active, .home .h-recruit:active, .h-cal-nav:active { transform: scale(0.97); }
+  .h-lift, .h-cal-nav, .home .h-news-item { transition-duration: 0.15s; }
+  .h-lift:active, .h-cal-nav:active { transform: scale(0.97); }
+  .home .h-recruit:active { transform: scale(1.08); }
   .home .h-news-item:active { background: rgba(255, 255, 255, 0.85); }
   button.h-day:hover { background: rgba(255, 255, 255, 0.5); }
   button.h-day.has:hover { background: rgba(255, 255, 255, 0.92); }

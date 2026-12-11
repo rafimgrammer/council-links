@@ -71,10 +71,12 @@ export function useLiquidGlass<T extends HTMLElement>(ref: RefObject<T | null>, 
     })
     defs().appendChild(filter)
 
+    let last = ''
     const build = () => {
       const w = Math.round(node.offsetWidth)
       const h = Math.round(node.offsetHeight)
-      if (!w || !h) return
+      if (!w || !h || last === `${w}x${h}`) return // 크기가 그대로면 다시 만들지 않음
+      last = `${w}x${h}`
       const r = Math.min(parseFloat(getComputedStyle(node).borderTopLeftRadius) || 0, h / 2, w / 2)
       filter.setAttribute('width', String(w))
       filter.setAttribute('height', String(h))
