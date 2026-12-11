@@ -101,7 +101,7 @@ export function Contact() {
               인스타그램
             </a>
             <Link
-              to="/"
+              to="/link"
               className="glass lift"
               style={{
                 display: 'inline-flex',

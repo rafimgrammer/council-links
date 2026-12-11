@@ -198,7 +198,7 @@ export default function LinkPage() {
           <ArrowUpRight className="arrow" size={20} strokeWidth={2} />
         </a>
 
-        <Link className="home-link reveal" style={next()} to="/home">
+        <Link className="home-link reveal" style={next()} to="/">
           학생회 홈페이지 둘러보기 <ArrowUpRight size={15} strokeWidth={2.2} />
         </Link>
 

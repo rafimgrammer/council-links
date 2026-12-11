@@ -8,10 +8,10 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        {/* 카톡 등에 공유된 기본 주소 = 지원 페이지 */}
-        <Route path="/" element={<LinkPage />} />
-        {/* 학생회 홍보 사이트 */}
-        <Route path="/home" element={<HomePage />} />
+        {/* 기본 주소 = 학생회 홍보 사이트 */}
+        <Route path="/" element={<HomePage />} />
+        {/* 링크트리 (지원 폼) */}
+        <Route path="/link" element={<LinkPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

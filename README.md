@@ -4,14 +4,14 @@ React + Vite + TypeScript + React Router · Netlify 배포 (https://youngwon01.n
 
 | 주소 | 화면 |
 |---|---|
-| `/` | 지원 페이지 (별빛 → 선 그리기 로고 인트로 + 지원 폼 링크 하나) — 카톡 공유용 기본 주소 |
-| `/home` | 학생회 홍보 사이트 (소개 · 공약 · 달력 · 임원진 · 소식 · 문의) |
+| `/` | 학생회 홍보 사이트 (소개 · 공약 · 달력 · 임원진 · 소식 · 문의) |
+| `/link` | 링크트리 (별빛 → 선 그리기 로고 인트로 + 지원 폼 링크 하나) |
 | 그 외 | `/`로 이동 |
 
 ## 실행
 ```bash
 npm install
-npm run dev      # http://localhost:5173  /  http://localhost:5173/home
+npm run dev      # http://localhost:5173  /  http://localhost:5173/link
 npm run build    # 배포용 빌드 (dist/)
 ```
 GitHub `main`에 push하면 Netlify가 자동으로 다시 배포합니다.
@@ -19,7 +19,7 @@ GitHub `main`에 push하면 Netlify가 자동으로 다시 배포합니다.
 ## 어디를 고치면 되나요?
 | 바꿀 내용 | 파일 |
 |---|---|
-| 지원 페이지 제목 · 지원 폼 링크 | `src/data/links.ts` |
+| 링크트리 제목 · 지원 폼 링크 | `src/data/links.ts` |
 | 달력 일정 | `src/data/home.ts` (`EVENTS`, 처음 보여 줄 달 `CALENDAR_START`) |
 | 홍보 사이트 각 섹션 문구 | `src/components/home/*.tsx` (Hero, About, Pledge, Team, News, Contact, Footer) |
 | 오픈채팅 · 인스타 주소 | `src/components/home/Contact.tsx` 맨 위 상수 |
@@ -29,7 +29,7 @@ GitHub `main`에 push하면 Netlify가 자동으로 다시 배포합니다.
 ## 구조
 ```
 src/
-  main.tsx                 라우터 ( / , /home )
+  main.tsx                 라우터 ( / 홍보 사이트, /link 링크트리 )
   pages/LinkPage.tsx       지원 페이지 (인트로 단계 intro → settle → ready)
   pages/HomePage.tsx       홍보 사이트
   components/LogoMark.tsx  인트로용 레이어 로고
@@ -39,7 +39,7 @@ src/
   styles/link.css          지원 페이지 스타일 + 로고 애니메이션
   styles/home.css          홍보 사이트 스타일 (.home 범위)
   assets/logo/             로고 마스크 PNG (전체 1장 + 레이어 7장)
-public/_redirects          Netlify에서 /home 새로고침 시 404 방지
+public/_redirects          Netlify에서 /link 새로고침 시 404 방지
 public/og.png              링크 미리보기 이미지
 ```
 
