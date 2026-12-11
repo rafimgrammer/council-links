@@ -15,9 +15,9 @@ import type { CSSProperties, RefObject } from 'react'
  */
 export const INTRO = {
   logo: 1.55,
-  copy: 4.25,
-  name: 4.85,
-  ui: 5.6,
+  copy: 3.95, // 로고(01)가 거의 다 만들어질 즈음 바로 이어서
+  name: 4.35,
+  ui: 4.75,
   step: 0.12,
 } as const
 
