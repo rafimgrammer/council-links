@@ -597,11 +597,46 @@ button.h-day { position: relative; }
 .h-news-item:hover::before, .h-news-item:hover + .h-news-item::before { opacity: 0; }
 .h-news-item .h-tag { flex: none; }
 .h-news-item .h-tag.on { background: var(--h-accent); color: #fff; }
-.h-news-item strong { flex: 1 1 auto; min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.5; }
+.h-news-item strong { flex: 1 1 auto; min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 제목 앞 [부서명] 은 작은 회색 글씨로 */
+.h-news-dept { margin-right: 8px; font-size: 12.5px; font-weight: 600; color: #8a80a0; }
+.h-news-new { flex: none; font-size: 11px; font-weight: 800; padding: 3px 7px; border-radius: 999px; background: var(--h-accent); color: #fff; }
+/* 게시판별 태그 색 (학사 · 장학 · 일반) */
+.h-tag.aca { background: #eef8ef; color: #2c7a43; }
+.h-tag.sch { background: #fde8f3; color: #9b2c6a; }
+.h-tag.gen { background: #ece4f8; color: #5a3292; }
 .h-news-item time { flex: none; font-size: 14px; color: var(--h-muted); font-variant-numeric: tabular-nums; }
 .h-news-item svg { flex: none; transition: transform 0.3s var(--h-ease); }
 .h-news-item:hover svg { transform: translate(2px, -2px); }
 .home .h-news-all { align-self: center; margin-top: 4px; padding: 14px 20px; font-weight: 700; font-size: 15px; }
+/* 탭 (학과 · 학교 · 학생회) */
+.h-news-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: -14px; }
+.h-ntabs {
+  display: flex; gap: 4px; max-width: 100%; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 0 1px rgba(120, 73, 183, 0.06); overflow-x: auto; scrollbar-width: none;
+}
+.h-ntabs::-webkit-scrollbar { display: none; }
+.home .h-ntabs button {
+  flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: none; cursor: pointer;
+  font-size: 14.5px; font-weight: 700; color: #4b4065; white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+.home .h-ntabs button:hover { color: var(--h-ink); }
+.home .h-ntabs button.on { background: #fff; color: var(--h-ink); box-shadow: 0 4px 12px -6px rgba(84, 52, 146, 0.4); }
+/* 탭을 바꾸면 목록이 살짝 올라오며 나타남 (transform · opacity 만) */
+.h-news-pane { animation: h-pane-in 0.32s var(--h-ease) both; }
+@keyframes h-pane-in { from { opacity: 0; transform: translateY(8px); } }
+/* 학교 공지 '전체 보기': 학사 · 장학 · 일반 칩 */
+.h-news-chips { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; padding: 12px 16px; font-size: 14px; font-weight: 700; color: var(--h-sub); }
+.home .h-news-chip {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 700; border: 1px solid transparent; transition: transform 0.2s var(--h-ease), border-color 0.2s ease;
+}
+.home .h-news-chip.aca { background: #eef8ef; color: #2c7a43; }
+.home .h-news-chip.sch { background: #fde8f3; color: #9b2c6a; }
+.home .h-news-chip.gen { background: #ece4f8; color: #5a3292; }
+.home .h-news-chip:hover { border-color: currentColor; }
+.home .h-news-chip:active { transform: scale(0.96); }
 .h-news-item .h-tag.pin { color: #b0306a; background: rgba(240, 120, 170, 0.14); }
 .h-live.off i { background: #b7aec8; box-shadow: 0 0 0 4px rgba(183, 174, 200, 0.22); }
 .h-news-empty { padding: 26px 18px 10px; text-align: center; font-size: 15px; line-height: 1.6; color: var(--h-sub); }
@@ -729,8 +764,9 @@ button.h-day { position: relative; }
   .home .h-news-item { flex-wrap: wrap; padding: 14px 14px; gap: 6px 10px; }
   .h-news-item + .h-news-item::before { left: 14px; right: 14px; }
   .h-news-item strong { flex-basis: 100%; order: 3; font-size: 15px; }
-  /* 긴 공지 제목은 두 줄까지만 */
-  .h-news-item:not(.h-news-skel) strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .h-news-top { margin-bottom: -8px; }
+  .h-ntabs { width: 100%; box-sizing: border-box; } /* 탭이 넘치면 가로로 밀어서 봄 */
+  .home .h-ntabs button { flex: 1 0 auto; padding: 0 16px; font-size: 14px; }
   .h-news-item time { margin-left: auto; font-size: 13px; }
   .h-live { font-size: 12.5px; }
 

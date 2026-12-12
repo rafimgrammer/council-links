@@ -85,15 +85,17 @@ const QuickGrid = memo(function QuickGrid({ onPick }: { onPick?: () => void }) {
   )
 })
 
-/** 신청하기 목록 (상태 배지). 주소가 아직 '#' 이면 누를 수 없게 */
+const APPLY_STATUS = { open: '신청 중', closed: '마감', soon: '준비 중' } as const
+
+/** 신청하기 목록 (상태 배지). 신청 중이 아니거나 주소가 아직 '#' 이면 누를 수 없게 */
 const ApplyList = memo(function ApplyList({ onPick }: { onPick?: () => void }) {
   return (
     <ul className="gnb-list">
       {APPLY_ITEMS.map(({ label, href, status }) => {
-        const badge = <em className={`gnb-st ${status}`}>{status === 'open' ? '신청 중' : '마감'}</em>
+        const badge = <em className={`gnb-st ${status}`}>{APPLY_STATUS[status]}</em>
         return (
           <li key={label}>
-            {href === '#' ? (
+            {href === '#' || status !== 'open' ? (
               <span className="gnb-li dead" aria-disabled="true">{label}{badge}</span>
             ) : (
               <SmartLink href={href} className="gnb-li" onClick={onPick}>{label}{badge}</SmartLink>

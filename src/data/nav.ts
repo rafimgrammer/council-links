@@ -38,13 +38,13 @@ export const NAV: NavMenu[] = [
 
 /* ───────── 신청하기 ───────── */
 /** deadline: 신청 마감일 'YYYY-MM-DD' (한국 날짜, 그날까지). 넣으면 첫 화면 '이번 주 한눈에 보기'가 마감 임박을 알려 줘요 */
-export type ApplyItem = { label: string; href: string; status: 'open' | 'closed'; deadline?: string }
+/** status: 'open' 신청 중 · 'closed' 마감 · 'soon' 준비 중 (준비 중·마감이면 메뉴에서 눌리지 않음) */
+export type ApplyItem = { label: string; href: string; status: 'open' | 'closed' | 'soon'; deadline?: string }
 
 export const APPLY_ITEMS: ApplyItem[] = [
-  { label: '행사 신청', href: '#', status: 'closed' }, // TODO: 실제 주소로 교체 (신청을 받기 시작하면 status: 'open')
-  { label: '물품 대여', href: '#', status: 'closed' }, // TODO: 실제 주소로 교체
-  { label: '사물함', href: '#', status: 'closed' }, // TODO: 실제 주소로 교체
-  { label: '건의함', href: '/contact', status: 'open' }, // TODO: 건의 폼이 생기면 실제 주소로 교체 (지금은 문의 페이지)
+  { label: '행사 신청', href: '#', status: 'soon' }, // TODO: 실제 주소로 교체 (신청을 받기 시작하면 status: 'open')
+  { label: '물품 대여', href: '#', status: 'soon' }, // TODO: 실제 주소로 교체 (신청을 받기 시작하면 status: 'open')
+  { label: '건의함', href: '/contact', status: 'soon' }, // TODO: 건의 폼이 생기면 주소 교체 + status: 'open' (지금은 문의 페이지)
 ]
 
 /* ───────── 바로가기 ───────── */

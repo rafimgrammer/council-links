@@ -101,7 +101,7 @@ a.gnb-li:hover { background: rgba(120, 73, 183, 0.08); color: var(--g-accent-dee
 .gnb-li.on { color: var(--g-accent-deep); font-weight: 800; }
 .gnb-st { font-style: normal; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
 .gnb-st.open { background: rgba(120, 73, 183, 0.12); color: var(--g-accent-deep); }
-.gnb-st.closed { background: rgba(36, 27, 56, 0.06); color: #8a829b; }
+.gnb-st.closed, .gnb-st.soon { background: rgba(36, 27, 56, 0.06); color: #8a829b; }
 
 /* 바로가기 4×2 */
 .gnb-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
