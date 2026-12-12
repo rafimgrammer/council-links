@@ -70,8 +70,9 @@
 
 /* ───────── 펼침 메뉴 ───────── */
 .gnb-dd { position: relative; }
+/* 펼침 메뉴 바탕: 뒤 글자가 비쳐 읽기 어렵지 않게 거의 불투명 (흐림은 브라우저에 따라 안 먹을 때가 있어서 색만으로 가림) */
 .gnb-glass {
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(252, 250, 255, 0.97);
   border: 1px solid rgba(255, 255, 255, 0.92);
   box-shadow: 0 0 0 1px rgba(120, 73, 183, 0.06), 0 18px 40px -22px rgba(84, 52, 146, 0.5);
 }

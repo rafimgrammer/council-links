@@ -1,15 +1,55 @@
 import { useEffect, useRef, useState } from 'react'
-import { Briefcase, FlaskConical, Trophy, X } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import { AudioWaveform, CodeXml, Cpu, Rocket, ShieldCheck, TrendingUp, X } from 'lucide-react'
+import type { LucideProps } from 'lucide-react'
+import type { ComponentType, CSSProperties } from 'react'
 import { CLUBS, CLUBS_SOURCE } from '../../data/clubs'
 import type { Club, ClubKind } from '../../data/clubs'
 
-const KIND_ICON: Record<ClubKind, LucideIcon> = { 학술: FlaskConical, 운동: Trophy, '취업·창업': Briefcase }
+type Motif = ComponentType<LucideProps>
+
+/** 농구공 (lucide 에 없어서 같은 선 굵기로 직접 그림) */
+function Basketball({ size = 24, strokeWidth = 2, ...rest }: LucideProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" {...rest}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 2v20M2 12h20M4.9 4.9c3.1 3.1 3.1 11.1 0 14.2M19.1 4.9c-3.1 3.1-3.1 11.1 0 14.2" />
+    </svg>
+  )
+}
+
+/** 축구공 (가운데 오각형 + 바깥으로 뻗는 선) */
+function SoccerBall({ size = 24, strokeWidth = 2, ...rest }: LucideProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinejoin="round" strokeLinecap="round" {...rest}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 8.4l3.42 2.49-1.3 4.02H9.88l-1.3-4.02z" />
+      <path d="M12 8.4V2M15.42 10.89l6.09-1.98M14.12 14.91l3.76 5.18M9.88 14.91l-3.76 5.18M8.58 10.89L2.49 8.91" />
+    </svg>
+  )
+}
+
+/** 동아리마다 하는 일을 보여 주는 큰 그림 (없으면 분야 기본값) */
+const MOTIF: Record<string, Motif> = {
+  UP: CodeXml,
+  VIP: Rocket,
+  노네임: TrendingUp,
+  대쉬: Basketball,
+  레코스: SoccerBall,
+  멀티플렉스: AudioWaveform,
+  블레스: SoccerBall,
+  'C.愛.랑': Cpu,
+  일레븐: SoccerBall,
+  '허스(HUS)': ShieldCheck,
+  펜타곤: Basketball,
+}
+const KIND_MOTIF: Record<ClubKind, Motif> = { 학술: CodeXml, 운동: SoccerBall, '취업·창업': Rocket }
 const KIND_CLASS: Record<ClubKind, string> = { 학술: 'k-study', 운동: 'k-sport', '취업·창업': 'k-career' }
 
 /** 카드·상세 창 위쪽 표지: 로고 이미지가 있으면 그것, 없으면 분야 색 + 이름 */
 function Cover({ club, big }: { club: Club; big?: boolean }) {
-  const Icon = KIND_ICON[club.kind]
+  const Motif = MOTIF[club.name] ?? KIND_MOTIF[club.kind]
+  // 같은 공이라도 동아리마다 조금씩 다른 각도로
+  const tilt = (([...club.name].reduce((a, c) => a + c.charCodeAt(0), 0) % 5) - 2) * 9
   if (club.image) {
     return (
       <div className={`h-club-cover img${big ? ' big' : ''}`}>
@@ -18,9 +58,14 @@ function Cover({ club, big }: { club: Club; big?: boolean }) {
     )
   }
   return (
-    <div className={`h-club-cover ${KIND_CLASS[club.kind]}${big ? ' big' : ''}`} aria-hidden="true">
-      <Icon className="h-club-cover-ic" size={big ? 30 : 22} strokeWidth={1.8} />
-      <span>{club.name}</span>
+    <div
+      className={`h-club-cover ${KIND_CLASS[club.kind]}${big ? ' big' : ''}`}
+      style={{ '--tilt': `${tilt}deg` } as CSSProperties}
+      aria-hidden="true"
+    >
+      <span className="h-club-kind">{club.kind}</span>
+      <Motif className="h-club-motif" size={160} strokeWidth={1.15} />
+      <span className="h-club-name">{club.name}</span>
     </div>
   )
 }

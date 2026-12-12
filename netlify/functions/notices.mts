@@ -9,13 +9,14 @@ import { getStore } from '@netlify/blobs'
 import { NOTICES_KEY, NOTICES_STORE } from '../lib/schoolNotices.mts'
 import type { NoticesPayload } from '../lib/schoolNotices.mts'
 
-const json = (data: unknown, status = 200) =>
+/** cache: false 면 브라우저·CDN 이 저장하지 않음 (빈 결과가 10분 동안 남아 '불러올 수 없어요'가 계속 뜨지 않게) */
+const json = (data: unknown, cache = true) =>
   new Response(JSON.stringify(data), {
-    status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'public, max-age=600',
-      'Netlify-CDN-Cache-Control': 'public, s-maxage=600',
+      ...(cache
+        ? { 'Cache-Control': 'public, max-age=600', 'Netlify-CDN-Cache-Control': 'public, s-maxage=600' }
+        : { 'Cache-Control': 'no-store' }),
     },
   })
 
@@ -26,10 +27,10 @@ export default async function handler(req?: Request): Promise<Response> {
   }
   try {
     const data = (await getStore(NOTICES_STORE).get(NOTICES_KEY, { type: 'json' })) as NoticesPayload | null
-    return json(data ?? { updatedAt: null, items: [] })
+    return data?.items?.length ? json(data) : json({ updatedAt: null, items: [] }, false)
   } catch (e) {
     // 저장소를 못 읽으면 (로컬 npm run dev 등) 빈 목록 → 화면엔 '학교 홈페이지에서 보기'
     console.warn('[notices]', e)
-    return json({ updatedAt: null, items: [] })
+    return json({ updatedAt: null, items: [] }, false)
   }
 }
