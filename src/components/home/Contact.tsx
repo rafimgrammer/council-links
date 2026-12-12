@@ -13,7 +13,7 @@ export function Contact() {
     <section id="contact" className="h-sec">
       <div className="h-contact h-glass">
         <div className="h-contact-text">
-          <p className="h-eyebrow"><span>110</span>문의</p>
+          <p className="h-eyebrow"><span>111</span>문의</p>
           <h2 className="h-h2">
             궁금한 건
             <br />

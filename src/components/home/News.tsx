@@ -58,7 +58,7 @@ export function News() {
     <section id="news" className="h-sec">
       <div className="h-head">
         <div className="h-head-text">
-          <p className="h-eyebrow"><span>101</span>공지</p>
+          <p className="h-eyebrow"><span>110</span>공지</p>
           <h2 className="h-h2">학과 공지</h2>
         </div>
         <div className={`h-live${state.status === 'error' ? ' off' : ''}`}>

@@ -47,8 +47,8 @@ html { scroll-behavior: smooth; }
   padding-right: env(safe-area-inset-right);
 }
 .home ::selection { background: rgba(163, 92, 230, 0.22); }
-.home a { color: var(--h-accent); text-decoration: none; }
-.home a:hover { color: var(--h-accent-deep); }
+.home a:where(:not(.gnb-scope a)) { color: var(--h-accent); text-decoration: none; }
+.home a:where(:not(.gnb-scope a)):hover { color: var(--h-accent-deep); }
 .home a:focus-visible, .home button:focus-visible { outline: 2px solid var(--h-accent); outline-offset: 3px; }
 .home button { font: inherit; }
 .home h1, .home h2, .home h3, .home p { margin: 0; }
@@ -167,7 +167,7 @@ html { scroll-behavior: smooth; }
 @keyframes h-fadeUp { from { opacity: 0; translate: 0 12px; } }
 @keyframes h-fadeIn { from { opacity: 0; } }
 /* 인트로 중엔 버튼을 누를 수 없게 (등장 전 잘못 눌림 방지) */
-.home:not([data-intro="done"]) :is(.h-actions a, .h-recruit, .h-quick a) { pointer-events: none; }
+.home[data-intro]:not([data-intro="done"]) :is(.h-recruit, .h-quick a) { pointer-events: none; }
 
 /* 슬로건: 아래에서 한 줄씩 올라옴 */
 /* 영문 글꼴: Cinzel — 로마 비문풍 대문자 세리프 */
@@ -188,12 +188,9 @@ html { scroll-behavior: smooth; }
 .home .h-org { margin-top: 2px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; animation: h-fadeUp 0.9s var(--h-ease2) var(--t-ui) backwards; }
 .h-org .acc { color: var(--h-accent); }
 
-/* 버튼: 공약 보기 → 문의하기 → 지원하기(모집 배지) 순서로 --t-step 간격 */
-.h-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
-.h-hero .h-actions > * { animation: h-fadeUp 0.9s var(--h-ease2) var(--t-ui) backwards; }
-.h-hero .h-actions > :nth-child(2) { animation-delay: calc(var(--t-ui) + var(--t-step)); }
+/* 모집 배지(지원하기)는 슬로건 위, 로고 완성(--t-ui)과 함께 등장 */
 /* 첫 화면 아래 섹션(휴대폰에선 화면 아래쪽에 걸쳐 보임)도 인트로가 끝난 뒤에 */
-.home:not([data-intro="done"]) main > .h-hero ~ * { opacity: 0; }
+.home[data-intro]:not([data-intro="done"]) main > .h-hero ~ * { opacity: 0; }
 .home[data-intro="done"] main > .h-hero ~ * { animation: h-fadeIn 0.8s ease both; }
 /* 개발 중 안내 띠도 버튼 뒤에 */
 .home .h-wip { animation: h-fadeIn 0.8s ease calc(var(--t-ui) + var(--t-step) * 3) backwards; }
@@ -237,11 +234,11 @@ html { scroll-behavior: smooth; }
 /* 모집 배지: 등장 → 점 점등 */
 .home .h-recruit {
   position: relative; isolation: isolate;
-  align-self: flex-start; margin-top: 2px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; /* 터치하기 좋게 */
+  align-self: flex-start; margin-bottom: 2px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; /* 터치하기 좋게 */
   padding: 9px 16px 9px 13px; border-radius: 999px; font-size: 14px; font-weight: 700;
   color: #4a2f80; /* 유리 모양은 .h-liquid */
   transition: transform 0.6s cubic-bezier(0.3, 1.8, 0.5, 1), background-color 0.3s ease;
-  animation: h-fadeUp 0.9s var(--h-ease2) calc(var(--t-ui) + var(--t-step) * 2) backwards;
+  animation: h-fadeUp 0.9s var(--h-ease2) var(--t-ui) backwards;
   -webkit-tap-highlight-color: transparent;
 }
 .home .h-recruit.h-liquid { background: rgba(255, 255, 255, 0.34); }
@@ -253,12 +250,12 @@ html { scroll-behavior: smooth; }
   position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #e3b8ff, #a35ce6 70%);
   box-shadow: 0 0 0 3px rgba(163, 92, 230, 0.16), 0 0 8px rgba(163, 92, 230, 0.7);
-  animation: h-ignite 1.2s ease-out calc(var(--t-ui) + var(--t-step) * 2 + 0.35s) backwards;
+  animation: h-ignite 1.2s ease-out calc(var(--t-ui) + 0.35s) backwards;
 }
 @keyframes h-ignite { from { opacity: 0; box-shadow: 0 0 0 0 rgba(163, 92, 230, 0), 0 0 0 rgba(163, 92, 230, 0); } }
 .h-recruit i::after {
   content: ''; position: absolute; inset: 0; border-radius: 50%; background: #a35ce6;
-  animation: h-ping 2.4s ease-out calc(var(--t-ui) + var(--t-step) * 2 + 0.85s) infinite backwards;
+  animation: h-ping 2.4s ease-out calc(var(--t-ui) + 0.85s) infinite backwards;
 }
 @keyframes h-ping { from { transform: scale(1); opacity: 0.6; } to { transform: scale(2.8); opacity: 0; } }
 
@@ -640,7 +637,7 @@ button.h-day { position: relative; }
 
 /* ───────── 스크롤하면 살며시 올라오기 (브라우저 기본 기능, 스크립트 없음) ───────── */
 @supports (animation-timeline: view()) {
-  .h-sec .h-head, .h-anat, .h-plist, .h-cal-row > *, .h-orgc-top, .h-orgc-depts, .h-news, .h-contact {
+  .h-sec .h-head, .h-anat, .h-plist, .h-cal-row > *, .h-orgc-top, .h-orgc-depts, .h-news, .h-contact, .h-clubs {
     animation: h-reveal linear both;
     animation-timeline: view();
     animation-range: entry 0% entry 65%;
@@ -660,7 +657,6 @@ button.h-day { position: relative; }
   /* 자간(0.5em)이 마지막 글자 뒤에도 붙어 가운데에서 살짝 밀리는 것 보정 */
   .h-name b { margin-right: -0.5em; }
   .home .h-recruit { align-self: center; }
-  .h-actions { justify-content: center; }
 
   /* 아래로 스크롤하면 메뉴를 위로 숨겨 화면을 넓게 (올리면 다시 나타남) */
 
@@ -688,8 +684,6 @@ button.h-day { position: relative; }
   .h-name b { font-size: 19px; }
   .h-name { margin-top: -4px; }
   .h-hero-text { gap: 14px; }
-  .h-actions { width: 100%; }
-  .h-actions .h-btn { flex: 1 1 0; padding: 14px 16px; font-size: 15px; }
 
   .h-sec { padding: 40px 18px 56px; gap: 22px; scroll-margin-top: 12px; }
   .h-head-text { gap: 12px; }
@@ -884,7 +878,7 @@ button.h-day { position: relative; }
 /* 궤도 고리·빛은 GPU 가 따로 돌리게 (메인 스레드가 바빠도 끊기지 않게) */
 .h-orbit .ring, .h-orbit .core { will-change: transform, opacity; }
 /* 인트로 중엔 아직 안 보이는 첫 화면 유리 버튼의 배경 흐림 계산을 쉬게 (고리가 뒤로 지나갈 때마다 다시 계산됨) */
-.home:not([data-intro="done"]) .h-hero .h-liquid { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.home[data-intro]:not([data-intro="done"]) .h-hero .h-liquid { -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* 화면 밖 섹션은 가까이 올 때까지 배치·그리기를 건너뜀 (첫 로딩·스크롤 렉 감소). 크기는 한 번 그려지면 기억 */
 .h-sec { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 
@@ -905,3 +899,127 @@ button.h-day { position: relative; }
   .home *, .home *::before, .home *::after { animation: none !important; transition-duration: 0.01ms !important; }
   .h-fx, .h-orbit { display: none; }
 }
+
+/* ═════════════ 첫 화면 = 헤더 포함 딱 한 화면 ═════════════
+   첫 화면 높이 = 화면 높이(100svh, 미지원 시 100vh) − 개발 중 안내 띠(--wip-h) − 헤더(--gnb-h, gnb.css)
+   로고·글자 크기는 화면 높이(svh)에도 맞춰 줄어들어 작은 화면에서도 버튼까지 잘리지 않게 */
+.home { --wip-h: 34px; }
+.h-wip { box-sizing: border-box; height: calc(var(--wip-h) + env(safe-area-inset-top)); flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
+.h-hero {
+  box-sizing: border-box;
+  min-height: calc(100vh - var(--gnb-h) - var(--wip-h) - env(safe-area-inset-top));
+  min-height: calc(100svh - var(--gnb-h) - var(--wip-h) - env(safe-area-inset-top));
+  padding-top: clamp(12px, 3svh, 32px); padding-bottom: clamp(16px, 5svh, 56px);
+}
+.h-logo { width: min(100%, 440px, 64svh); }
+.h-title { font-size: clamp(32px, min(4.6vw, 8.2svh), 62px); }
+.h-hero-text { gap: clamp(12px, 2.6svh, 22px); }
+.h-sec { scroll-margin-top: calc(var(--gnb-h) + 8px); } /* 메뉴로 이동할 때 헤더에 제목이 가리지 않게 */
+@media (max-width: 900px) {
+  .h-hero { gap: clamp(10px, 2.4svh, 22px); }
+  .h-logo { width: min(36vw, 260px, 27svh); }
+}
+@media (max-width: 600px) {
+  .h-logo { width: min(62vw, 250px, 29svh); }
+  .h-title { font-size: clamp(24px, min(7.6vw, 4.7svh), 34px); }
+  .h-hero-text { gap: clamp(8px, 1.7svh, 14px); }
+  .home .h-org { font-size: clamp(19px, min(6vw, 3.4svh), 24px); }
+}
+
+/* ───────── 동아리: 표지 카드 → 누르면 상세 창 ───────── */
+.home .h-clubs-note { max-width: 420px; font-size: 13.5px; line-height: 1.6; color: var(--h-muted); }
+.h-clubs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.h-club {
+  display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; overflow: hidden; border-radius: 16px;
+  font: inherit; color: inherit; text-align: left; cursor: pointer;
+  transition: transform 0.25s ease-out;
+}
+@media (hover: hover) { .h-club:hover { transform: translateY(-3px); } }
+.h-club:active { transform: scale(0.98); transition-duration: 0.12s; }
+.h-club:focus-visible { outline: 2px solid var(--h-accent); outline-offset: 3px; }
+
+/* 표지: 로고가 없으면 분야별 보라 계열 + 이름 */
+.h-club-cover {
+  position: relative; display: grid; place-items: center; align-content: center; gap: 8px; aspect-ratio: 16 / 9;
+  color: #fff; overflow: hidden; isolation: isolate;
+}
+.h-club-cover::before { /* 은은한 2진수 결 */
+  content: '01 10 11 00 01 10 11 00 01 10 11 00 01 10 11 00 01 10 11 00 01 10 11 00 01 10 11 00 01 10 11 00 01 10 11 00 01 10 11 00 01 10 11 00 01 10 11 00';
+  position: absolute; inset: -10%; z-index: -1; padding: 6px; transform: rotate(-8deg);
+  font: 600 13px/1.9 ui-monospace, Consolas, monospace; letter-spacing: 0.3em; word-break: break-all; opacity: 0.12;
+}
+.h-club-cover.k-study { background: linear-gradient(140deg, #9b6fd8 0%, #6a3cab 100%); }
+.h-club-cover.k-sport { background: linear-gradient(140deg, #c9a3ef 0%, #8b5cc9 100%); }
+.h-club-cover.k-career { background: linear-gradient(140deg, #8c79d6 0%, #55389f 100%); }
+.h-club-cover span { font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; letter-spacing: -0.01em; text-shadow: 0 2px 12px rgba(40, 16, 80, 0.25); }
+.h-club-cover-ic { opacity: 0.85; }
+.h-club-cover.img { background: #fff; }
+.h-club-cover.img img { width: 100%; height: 100%; object-fit: contain; }
+
+.h-club-body { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; }
+.h-club-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.h-club-top strong { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+.h-club-desc {
+  font-size: 14px; line-height: 1.6; color: var(--h-sub);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; /* 두 줄 넘으면 … */
+}
+.h-club-st { flex: none; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(36, 27, 56, 0.06); color: #8a829b; }
+.h-club-st.on { background: rgba(120, 73, 183, 0.12); color: var(--h-accent-deep); }
+.h-club-tag { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 6px; background: rgba(120, 73, 183, 0.1); color: var(--h-accent-deep); }
+
+/* 상세 창 */
+.h-club-dlg {
+  width: min(640px, calc(100vw - 32px)); max-height: min(86svh, 820px); margin: auto; padding: 0; border: 0; border-radius: 18px;
+  background: #fbf9fe; color: var(--h-ink); box-shadow: 0 30px 80px -30px rgba(40, 20, 80, 0.55);
+  overflow: hidden; animation: h-dlg-in 0.28s ease-out;
+}
+.h-club-dlg::backdrop { background: rgba(36, 22, 64, 0.42); animation: h-dlg-fade 0.28s ease-out; }
+.h-club-dlg.closing { animation: h-dlg-out 0.2s ease-in forwards; }
+.h-club-dlg.closing::backdrop { animation: h-dlg-fade 0.2s ease-in reverse forwards; }
+@keyframes h-dlg-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@keyframes h-dlg-out { to { opacity: 0; transform: translateY(12px) scale(0.98); } }
+@keyframes h-dlg-fade { from { opacity: 0; } }
+.h-club-dlg-in { display: flex; flex-direction: column; max-height: inherit; }
+.h-club-dlg-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 10px 12px 24px; border-bottom: 1px solid rgba(120, 73, 183, 0.1); }
+.h-club-dlg-top h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.h-club-x { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; color: var(--h-muted); cursor: pointer; }
+.h-club-x:hover { background: rgba(120, 73, 183, 0.08); color: var(--h-ink); }
+.h-club-dlg-body { overflow-y: auto; overscroll-behavior: contain; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 14px; }
+.h-club-dlg-body .h-club-cover { border-radius: 14px; }
+.h-club-cover.big span { font-size: clamp(28px, 5vw, 40px); }
+.h-club-dlg-meta { display: flex; align-items: center; gap: 8px; }
+.h-club-dlg-body h4 { margin-top: 4px; font-size: 17px; font-weight: 800; }
+.h-club-detail { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.h-club-detail li { position: relative; padding-left: 16px; font-size: 15px; line-height: 1.65; color: var(--h-sub); }
+.h-club-detail li::before { content: ''; position: absolute; left: 2px; top: 0.72em; width: 6px; height: 6px; border-radius: 50%; background: var(--h-accent); opacity: 0.6; }
+.h-club-ig { align-self: flex-start; }
+.h-club-src { margin-top: 6px; padding-top: 14px; border-top: 1px solid rgba(120, 73, 183, 0.1); font-size: 12.5px; line-height: 1.6; color: var(--h-muted); }
+.h-club-src a { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .h-clubs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } /* 휴대폰: 2열 */
+  .h-club { border-radius: 14px; }
+  .h-club-cover { aspect-ratio: 4 / 3; }
+  .h-club-cover span { font-size: 19px; }
+  .h-club-cover::before { font-size: 10px; opacity: 0.1; }
+  .h-club-body { padding: 12px 12px 14px; gap: 5px; }
+  .h-club-top strong { font-size: 15.5px; }
+  .h-club-desc { font-size: 12.5px; line-height: 1.5; }
+  /* 상세 창: 아래에서 올라오는 시트 */
+  .h-club-dlg { width: 100vw; max-width: 100vw; max-height: 88svh; margin: auto 0 0; border-radius: 20px 20px 0 0; animation-name: h-sheet-in; }
+  .h-club-dlg.closing { animation-name: h-sheet-out; }
+  .h-club-dlg-top { padding-left: 20px; }
+  .h-club-dlg .h-club-cover { aspect-ratio: 16 / 9; }
+  .h-club-dlg-body { padding: 16px 20px calc(24px + env(safe-area-inset-bottom)); }
+  @keyframes h-sheet-in { from { transform: translateY(100%); } }
+  @keyframes h-sheet-out { to { transform: translateY(100%); } }
+}
+
+/* ───────── 세부 페이지 (/about, /pledge …) ───────── */
+.h-subpage main { min-height: calc(100svh - var(--gnb-h) - 72px); } /* 내용이 짧아도 바닥글이 화면 아래에 */
+.h-subpage .h-sec { padding-top: clamp(28px, 5vw, 56px); }
+.h-loading { min-height: 60vh; }
+
+/* 로고 양각 그림자(.lyr 의 drop-shadow 3겹): 움직이는 동안만 레이어를 따로 두고(will-change, logo.css),
+   멈춘 로고는 한 장으로 합쳐 그려 둠 → 스크롤할 때마다 그림자 8장을 다시 합성하지 않음 (GPU 가속이 없는 PC에서 큰 차이) */
+.home[data-intro="done"] .h-logo .lyr, .h-anat-logo .lyr, .h-pz-mark .lyr { will-change: auto; }

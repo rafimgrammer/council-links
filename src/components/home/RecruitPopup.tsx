@@ -82,7 +82,13 @@ export function RecruitPopup({ ready = true }: { ready?: boolean }) {
     if (!ready || window.location.hash) return
     if (Number(storage.get(localStorage, HIDE_KEY) || 0) > Date.now()) return
     if (storage.get(sessionStorage, SEEN_KEY)) return
-    const t = setTimeout(() => setOpen(true), DELAY_MS)
+    // 헤더의 전체 화면 메뉴를 보고 있으면 닫을 때까지 기다렸다가 띄움 (메뉴 위를 덮지 않게)
+    let t = 0
+    const tryOpen = () => {
+      if (document.querySelector('.gnb-sheet[data-open]')) t = window.setTimeout(tryOpen, 800)
+      else setOpen(true)
+    }
+    t = window.setTimeout(tryOpen, DELAY_MS)
     return () => clearTimeout(t)
   }, [ready])
 

@@ -1,0 +1,197 @@
+/* ─────────────────────────────────────────────
+   사이트 공통 헤더(GNB) — components/SiteHeader.tsx
+   움직임은 transform · opacity 만 (0.2~0.3초 ease-out), 흐림(backdrop-filter)은 헤더와 열린 펼침 메뉴에만 12px 이하
+   ───────────────────────────────────────────── */
+
+:root { --gnb-h: 64px; }
+@media (max-width: 768px) { :root { --gnb-h: 56px; } }
+
+.gnb-scope {
+  --g-ink: #241b38;
+  --g-sub: #574c6e;
+  --g-muted: #6f6588;
+  --g-accent: #7849b7;
+  --g-accent-deep: #5f3597;
+  --g-soft: #f1eafb;
+  --g-ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+  font-family: 'SUIT Variable', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  color: var(--g-ink);
+}
+.gnb-scope a { color: inherit; text-decoration: none; }
+.gnb-scope button { font-family: inherit; color: inherit; }
+.gnb-scope ul { list-style: none; margin: 0; padding: 0; }
+.gnb-scope :is(a, button):focus-visible { outline: 2px solid var(--g-accent); outline-offset: 2px; }
+
+/* ───────── 헤더 막대 ───────── */
+.gnb {
+  position: sticky; top: 0; z-index: 50; height: var(--gnb-h);
+  transition: transform 0.3s var(--g-ease);
+}
+.gnb.away { transform: translateY(-100%); } /* 아래로 내리는 중엔 숨김 */
+/* 유리 배경은 따로 겹친 층의 투명도만 바꿔서 나타냄 (그림자·흐림 자체는 움직이지 않음) */
+.gnb::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: rgba(255, 255, 255, 0.62);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 1px rgba(120, 73, 183, 0.05), 0 10px 28px -22px rgba(84, 52, 146, 0.45);
+  transition: opacity 0.3s ease-out;
+}
+.gnb.solid::before { opacity: 1; -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); }
+.gnb-in {
+  position: relative; max-width: 1180px; height: 100%; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+
+.gnb-logo { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding-right: 6px; flex: none; }
+.gnb-logo img { width: 30px; height: 30px; border-radius: 50%; }
+.gnb-logo span { font-size: 17px; font-weight: 800; letter-spacing: 0.12em; color: var(--g-accent-deep); }
+
+/* ───────── 가운데 메뉴 ───────── */
+.gnb-nav { flex: 1; display: flex; justify-content: center; min-width: 0; }
+.gnb-nav > ul { display: flex; align-items: center; gap: 2px; }
+.gnb-top {
+  position: relative; display: inline-flex; align-items: center; gap: 3px; min-height: 44px; padding: 0 14px;
+  border: 0; border-radius: 10px; background: none; cursor: pointer;
+  font-size: 15px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap;
+  transition: color 0.2s ease-out;
+}
+.gnb-top:hover, .gnb-top[aria-expanded="true"] { color: var(--g-accent); }
+/* 지금 보고 있는 섹션 밑줄 */
+.gnb-top::after {
+  content: ''; position: absolute; left: 14px; right: 14px; bottom: 7px; height: 2px; border-radius: 1px;
+  background: var(--g-accent); transform: scaleX(0); transition: transform 0.25s var(--g-ease);
+}
+.gnb-top.on { color: var(--g-accent-deep); }
+.gnb-top.on::after { transform: scaleX(1); }
+.gnb-dd .gnb-top::after { right: 30px; }
+.gnb-chev { transition: transform 0.25s var(--g-ease); opacity: 0.7; }
+[aria-expanded="true"] > .gnb-chev { transform: rotate(180deg); }
+
+/* ───────── 펼침 메뉴 ───────── */
+.gnb-dd { position: relative; }
+.gnb-glass {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 1px rgba(120, 73, 183, 0.06), 0 18px 40px -22px rgba(84, 52, 146, 0.5);
+}
+.gnb-panel {
+  position: absolute; top: calc(100% + 8px); left: 50%; translate: -50% 0; z-index: 2;
+  min-width: 188px; padding: 8px; border-radius: 16px;
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out, visibility 0s linear 0.2s;
+}
+.gnb-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; } /* 버튼 → 메뉴로 마우스를 옮길 때 끊기지 않게 */
+.gnb-panel[data-open] {
+  opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.gnb-panel.wide { width: 380px; padding: 14px 12px 10px; left: auto; right: -40px; translate: none; }
+
+.gnb-panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; padding: 0 8px 10px; }
+.gnb-panel-head b { font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; }
+.gnb-panel-head span { font-size: 11.5px; font-weight: 600; color: var(--g-muted); letter-spacing: 0.02em; }
+
+.gnb-li {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 44px; padding: 0 12px;
+  border-radius: 10px; font-size: 14.5px; font-weight: 600; white-space: nowrap;
+  transition: background-color 0.2s ease-out, color 0.2s ease-out;
+}
+a.gnb-li:hover { background: rgba(120, 73, 183, 0.08); color: var(--g-accent-deep); }
+.gnb-li.dead { color: var(--g-muted); cursor: default; }
+.gnb-li.on { color: var(--g-accent-deep); font-weight: 800; }
+.gnb-st { font-style: normal; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+.gnb-st.open { background: rgba(120, 73, 183, 0.12); color: var(--g-accent-deep); }
+.gnb-st.closed { background: rgba(36, 27, 56, 0.06); color: #8a829b; }
+
+/* 바로가기 4×2 */
+.gnb-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.gnb-qi {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 44px; padding: 8px 2px;
+  border-radius: 12px; -webkit-tap-highlight-color: transparent;
+}
+.gnb-qi-ic {
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  background: var(--g-soft); color: var(--g-accent);
+  transition: transform 0.25s var(--g-ease);
+}
+.gnb-qi.hi .gnb-qi-ic { background: var(--g-accent); color: #fff; }
+.gnb-qi-label {
+  max-width: 100%; font-size: 12.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+@media (hover: hover) { .gnb-qi:hover .gnb-qi-ic { transform: translateY(-3px); } }
+.gnb-qi:active .gnb-qi-ic { transform: scale(0.92); transition-duration: 0.12s; }
+
+/* ───────── 오른쪽 버튼 ───────── */
+.gnb-acts { display: flex; align-items: center; gap: 8px; flex: none; }
+.gnb-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  font-size: 14.5px; font-weight: 700; white-space: nowrap;
+  transition: background-color 0.2s ease-out, transform 0.2s ease-out;
+}
+.gnb-btn:active { transform: scale(0.97); }
+.gnb-btn.line { border: 1.5px solid rgba(120, 73, 183, 0.38); background: rgba(255, 255, 255, 0.35); color: var(--g-accent-deep); }
+.gnb-btn.line:hover, .gnb-btn.line.on { background: rgba(255, 255, 255, 0.75); }
+.gnb-btn.fill { padding-right: 8px; background: var(--g-accent); color: #fff; box-shadow: 0 6px 16px -8px rgba(84, 52, 146, 0.7); }
+.gnb-btn.fill:hover { background: var(--g-accent-deep); }
+.gnb-dday {
+  padding: 4px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.2);
+  font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em; font-variant-numeric: tabular-nums;
+}
+.gnb-burger {
+  display: none; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; cursor: pointer;
+}
+.gnb-burger:active { background: rgba(120, 73, 183, 0.1); }
+
+@media (max-width: 1080px) {
+  .gnb-top { padding: 0 10px; }
+  .gnb-top::after { left: 10px; right: 10px; }
+  .gnb-dd .gnb-top::after { right: 26px; }
+  .gnb-btn.line { display: none; }
+}
+
+/* ───────── 휴대폰·작은 태블릿: 로고 · 지원하기 · ☰ ───────── */
+@media (max-width: 768px) {
+  .gnb-in { padding: 0 10px 0 16px; gap: 6px; }
+  .gnb-nav { display: none; }
+  .gnb-acts { margin-left: auto; gap: 4px; }
+  .gnb-btn.fill { padding: 0 6px 0 14px; font-size: 14px; gap: 6px; }
+  .gnb-burger { display: grid; }
+}
+
+/* 전체 화면 메뉴 (흐림 대신 거의 불투명한 배경) */
+.gnb-sheet {
+  position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column;
+  background: rgba(247, 242, 253, 0.98);
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  opacity: 0; visibility: hidden; transform: translateY(-10px);
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out, visibility 0s linear 0.25s;
+}
+.gnb-sheet[data-open] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.gnb-sheet-top { flex: none; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 10px 0 16px; }
+.gnb-sheet-body { flex: 1; display: flex; flex-direction: column; gap: 22px; padding: 6px 20px 24px; }
+.gnb-m-list > li { border-bottom: 1px solid rgba(120, 73, 183, 0.1); }
+.gnb-m-top {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 54px; padding: 0 4px;
+  border: 0; background: none; cursor: pointer; text-align: left;
+  font-size: 19px; font-weight: 800; letter-spacing: -0.02em;
+}
+.gnb-m-top.on { color: var(--g-accent-deep); }
+.gnb-acc { display: none; padding: 0 0 10px; }
+.gnb-acc[data-open] { display: block; animation: gnb-fade 0.22s ease-out; }
+.gnb-acc .gnb-li { font-size: 15.5px; }
+@keyframes gnb-fade { from { opacity: 0; transform: translateY(-4px); } }
+.gnb-m-quick { padding: 14px 8px 8px; border-radius: 16px; background: rgba(255, 255, 255, 0.75); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 0 0 1px rgba(120, 73, 183, 0.06); }
+.gnb-sns { display: flex; justify-content: center; gap: 14px; margin-top: auto; padding-top: 4px; }
+.gnb-sns > * { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--g-soft); color: var(--g-accent); }
+.gnb-sns .dead { opacity: 0.45; }
+
+/* ───────── 메인 인트로: 버튼이 나타날 때 위에서 내려옴 (intro.ts 의 --t-ui) ───────── */
+.home[data-intro] .gnb { animation: gnb-enter 0.35s ease-out var(--t-ui, 0s) backwards; }
+@keyframes gnb-enter { from { translate: 0 -100%; opacity: 0; } }
+.home[data-intro]:not([data-intro="done"]) .gnb { pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gnb-scope, .gnb-scope *, .gnb-scope::before { transition-duration: 0.01ms !important; animation: none !important; }
+}
