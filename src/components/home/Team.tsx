@@ -35,6 +35,10 @@ const LEADERS: { role: string; name: string; photo: string; history: [string, st
   },
 ]
 
+/** 'RETURN' 처럼 따옴표로 묶인 이름은 중간에 줄이 바뀌지 않게 */
+const keepQuoted = (t: string) =>
+  t.split(/('[^']+')/).map((part, i) => (i % 2 ? <span key={i} className="h-nowrap">{part}</span> : part))
+
 const DEPTS: { name: string; members: { role: string; name: string }[] }[] = [
   {
     name: '홍보국',
@@ -103,7 +107,7 @@ export function Team() {
                   {l.history.map(([y, t]) => (
                     <li key={t}>
                       <b>{y}</b>
-                      {t}
+                      <span>{keepQuoted(t)}</span>
                     </li>
                   ))}
                 </ul>

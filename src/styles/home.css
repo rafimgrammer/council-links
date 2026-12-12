@@ -573,6 +573,7 @@ button.h-day { position: relative; }
 .h-lead-name strong { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; color: var(--h-ink); }
 .h-lead-hist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
 .h-lead-hist li { display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: var(--h-sub); }
+.h-nowrap { white-space: nowrap; }
 .h-lead-hist b { flex: none; font-weight: 700; color: var(--h-accent); font-variant-numeric: tabular-nums; }
 .h-orgc-depts {
   position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding-top: var(--h-gap);
@@ -763,11 +764,14 @@ button.h-day { position: relative; }
   .h-cal-list { padding: 22px 16px; border-radius: 12px; }
 
   .h-orgc-top { gap: 10px; padding-bottom: 10px; }
-  .h-lead-card { grid-template-columns: 116px minmax(0, 1fr); }
-  .h-lead-photo { min-height: 200px; }
-  .h-lead-info { gap: 10px; padding: 16px 16px 18px; }
-  .h-lead-name strong { font-size: 21px; }
-  .h-lead-hist li { font-size: 13px; gap: 8px; }
+  /* 휴대폰: 위에 사진 띠(잘리지 않게 전신 그대로, 가운데 아래 붙임), 아래에 이름·이력 전체 폭 */
+  .h-lead-card { grid-template-columns: minmax(0, 1fr); }
+  .h-lead-photo { height: 230px; min-height: 0; }
+  .h-lead-photo img { inset: 18px 0 0; height: calc(100% - 18px); object-fit: contain; object-position: center bottom; }
+  .h-lead-info { gap: 12px; padding: 18px 18px 20px; }
+  .h-lead-name strong { font-size: 22px; }
+  .h-lead-hist { gap: 6px; }
+  .h-lead-hist li { font-size: 14px; gap: 10px; }
   .h-orgc-depts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .h-dept h3 { padding: 10px 14px; font-size: 15px; }
   .h-dept ul { padding: 2px 12px 6px; }
