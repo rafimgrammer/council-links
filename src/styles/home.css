@@ -920,7 +920,8 @@ button.h-day { position: relative; }
   .h-logo { width: min(36vw, 260px, 27svh); }
 }
 @media (max-width: 600px) {
-  .h-logo { width: min(62vw, 250px, 29svh); }
+  /* 휴대폰: 로고를 화면 폭의 76% 로 크게 (첫 화면이 한 화면보다 조금 길어질 수 있음) */
+  .h-logo { width: min(76vw, 300px); }
   .h-title { font-size: clamp(24px, min(7.6vw, 4.7svh), 34px); }
   .h-hero-text { gap: clamp(8px, 1.7svh, 14px); }
   .home .h-org { font-size: clamp(19px, min(6vw, 3.4svh), 24px); }
