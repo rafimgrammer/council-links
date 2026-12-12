@@ -3,6 +3,7 @@ import type { CSSProperties, PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { LogoMark } from '../LogoMark'
 import { useLiquidGlass } from '../../lib/liquidGlass'
+import { QuickLinks } from './QuickLinks'
 
 /** 로고 주변 반짝이 위치 (x%, y%, 지연초, 크기) — 링크트리 인트로와 같은 느낌. 지연은 로고 시작(--ld) 기준 */
 const SPARKLES: [number, number, number, number][] = [
@@ -21,7 +22,7 @@ const ORG_WORDS: { w: string; accent?: boolean }[] = [
 /*
   첫 화면 등장 순서·시간은 intro.ts 의 INTRO (초) 한 곳에서 정합니다.
   0 ~ 1.9  궤도 고리 → 1.55 로고(별 → 선 그리기 → 01) → 3.9 로고 완성과 동시에 슬로건·영원
-  · 학교 이름·공약 보기 → 문의하기 → 지원하기 (0.12초 간격)
+  · 학교 이름·공약 보기 → 문의하기 → 지원하기 (0.12초 간격) → 0.15초 뒤 자주 찾는 서비스
 */
 /** 유리 버튼: 손가락·마우스 위치에 빛이 따라오도록 좌표를 CSS 변수로 넘김 */
 const onGlassMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -91,6 +92,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
           제1대 학생회 모집 중
           <b>지원하기 →</b>
         </Link>
+        <QuickLinks />
       </div>
 
       <div className="h-hero-art">

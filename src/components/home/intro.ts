@@ -10,6 +10,7 @@ import type { CSSProperties, RefObject } from 'react'
  *  copy  + 0.15s / + 0.3s  슬로건 두 줄이 아래에서 한 줄씩 올라옴
  *  name          영원이 자간이 좁혀지며 나타남
  *  ui    + step × n  공약 보기 → 문의하기 → 지원하기, 학교 이름·개발 중 안내 띠
+ *  ui + step × 2 + quick  자주 찾는 서비스 바로가기
  *
  * ui 시점에 인트로가 끝난 것으로 보고 스크롤 잠금을 풀고 버튼을 누를 수 있게 합니다.
  */
@@ -19,6 +20,7 @@ export const INTRO = {
   name: 3.9,
   ui: 3.9,
   step: 0.12,
+  quick: 0.15, // 마지막 버튼(지원하기, ui + step × 2)이 나타난 뒤 자주 찾는 서비스가 뜨기까지
 } as const
 
 /** .home 에 넣는 CSS 변수 (home.css 의 --ld, --t-copy, --t-name, --t-ui, --t-step) */
@@ -28,6 +30,7 @@ export const INTRO_VARS = {
   '--t-name': `${INTRO.name}s`,
   '--t-ui': `${INTRO.ui}s`,
   '--t-step': `${INTRO.step}s`,
+  '--t-quick': `${INTRO.ui + INTRO.step * 2 + INTRO.quick}s`,
 } as CSSProperties
 
 /** 인트로 중인 CSS 애니메이션을 모두 최종 상태로 (반복 애니메이션·스크롤 연동 애니메이션은 그대로 둠) */
