@@ -5,7 +5,7 @@
  *  학사 일정 · 시험 · 공휴일은 한림대 학사일정에서 자동으로 가져옵니다 (netlify/functions/schedule.mts).
  *  여기에는 학생회 행사만 직접 적으면 됩니다.
  *
- *  d: 'YYYY-MM-DD' 시작일, end: 끝나는 날(여러 날이면), t: 표시할 이름
+ *  d: 'YYYY-MM-DD' 시작일, end: 끝나는 날(여러 날이면), t: 표시할 이름, time: 시작 시각 'HH:MM'(있으면 '이번 주 한눈에 보기'에 표시)
  *  예: { d: '2027-03-05', t: '개강총회', k: 'council' }, 여러 날이면 end: '2027-03-06' 추가
  */
 
@@ -24,6 +24,8 @@ export interface CalendarEvent {
   end?: string
   t: string
   k: EventKind
+  /** 시작 시각 'HH:MM' (선택) */
+  time?: string
 }
 
 /** 학생회 행사 — 확정되면 여기에 추가 (비어 있으면 달력엔 학사일정만 보여요) */

@@ -34,7 +34,7 @@ html { scroll-behavior: smooth; }
     radial-gradient(var(--h-glow-a) at 6% 120px, rgba(183, 140, 240, 0.48), transparent 70%),
     radial-gradient(var(--h-glow-b) at 96% 380px, rgba(242, 176, 220, 0.4), transparent 70%),
     radial-gradient(var(--h-glow-c) at 50% 0, rgba(206, 186, 246, 0.6), transparent 72%),
-    linear-gradient(180deg, #e8dcf8 0, #ebe1f8 900px, #e0d3f3 48%, #d3c2ee 76%, #c4ace5 100%);
+    linear-gradient(180deg, #e8dcf8 0, #ebe1f8 min(900px, 40%), #e0d3f3 max(48%, min(900px, 40%)), #d3c2ee 76%, #c4ace5 100%);
   --h-glow-a: 720px 560px;
   --h-glow-b: 640px 520px;
   --h-glow-c: 1100px 420px;
@@ -1023,3 +1023,76 @@ button.h-day { position: relative; }
 /* 로고 양각 그림자(.lyr 의 drop-shadow 3겹): 움직이는 동안만 레이어를 따로 두고(will-change, logo.css),
    멈춘 로고는 한 장으로 합쳐 그려 둠 → 스크롤할 때마다 그림자 8장을 다시 합성하지 않음 (GPU 가속이 없는 PC에서 큰 차이) */
 .home[data-intro="done"] .h-logo .lyr, .h-anat-logo .lyr, .h-pz-mark .lyr { will-change: auto; }
+
+/* ═════════════ 이번 주 한눈에 보기 (첫 화면 바로 아래, 채팅) — components/home/ThisWeek.tsx ═════════════ */
+.h-week {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 28px 56px;
+  contain-intrinsic-size: auto 460px;
+}
+.h-week .h-head { align-self: center; }
+.h-week-en { font-size: 13px; letter-spacing: 0.16em; }
+.h-chat {
+  justify-self: end; width: 100%; max-width: 560px; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 26px;
+}
+/* 프로필 줄: 보라 동그라미 안에 흰 영원 로고 */
+.h-chat-who { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; font-size: 13.5px; color: #6b6084; }
+.h-chat-who b { font-weight: 700; color: var(--h-ink); }
+.h-chat-who time { font-size: 12px; font-weight: 500; color: #9a90ad; }
+.h-chat-av {
+  display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%;
+  background: #7a4cb8; box-shadow: 0 4px 10px -4px rgba(122, 76, 184, 0.5);
+}
+.h-chat-av::before {
+  content: ''; width: 80%; height: 80%; background: #fff;
+  -webkit-mask: url('../assets/logo/logo-mask.png') center / contain no-repeat;
+  mask: url('../assets/logo/logo-mask.png') center / contain no-repeat;
+}
+/* 말풍선 */
+.h-chat-body { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.h-bb {
+  max-width: 85%; padding: 12px 16px; border-radius: 18px 18px 18px 6px; background: #fff;
+  font-size: 15px; line-height: 1.55; color: var(--h-ink); overflow-wrap: anywhere;
+  box-shadow: 0 4px 14px -8px rgba(84, 52, 146, 0.4);
+  transform-origin: 0 100%;
+}
+.h-bb b { font-weight: 700; color: #7a4cb8; }
+/* 바로가기 알약 버튼 */
+.h-chat-qs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.home .h-chat-q {
+  display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 16px;
+  border-radius: 999px; border: 1px solid #cdb9ef; background: #fff;
+  font-size: 13.5px; font-weight: 700; color: #7a4cb8;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--h-ease);
+}
+.home .h-chat-q:hover { background: #f1eafb; border-color: #b89ce6; color: var(--h-accent-deep); }
+.home .h-chat-q:active { transform: scale(0.97); }
+
+/* '입력 중…' 점 3개 — 첫 말풍선 자리에 잠깐 겹쳐 보임 (자리를 미리 잡아 둬서 화면이 밀리지 않음) */
+.h-chat-typing {
+  position: absolute; top: 0; left: 0; display: inline-flex; align-items: center; gap: 4px;
+  padding: 16px 18px; border-radius: 18px 18px 18px 6px; background: #fff;
+  box-shadow: 0 4px 14px -8px rgba(84, 52, 146, 0.4);
+  opacity: 0; transform: translateY(6px); pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.25s var(--h-ease);
+}
+.h-chat-typing i { width: 6px; height: 6px; border-radius: 50%; background: #b39ad9; }
+.h-chat[data-phase="typing"] .h-chat-typing { opacity: 1; transform: none; }
+.h-chat[data-phase="typing"] .h-chat-typing i { animation: h-typing 0.9s ease-in-out infinite; }
+.h-chat[data-phase="typing"] .h-chat-typing i:nth-child(2) { animation-delay: 0.15s; }
+.h-chat[data-phase="typing"] .h-chat-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes h-typing { 0%, 60%, 100% { transform: translateY(0); opacity: 0.45; } 30% { transform: translateY(-3px); opacity: 1; } }
+
+/* 등장: 말풍선이 0.25초 간격으로 하나씩, 버튼은 마지막 말풍선 다음 (transform·opacity 만) */
+.h-chat:not([data-phase="shown"]) :is(.h-bb, .h-chat-qs) { opacity: 0; transform: translateY(12px); }
+.h-chat[data-phase="shown"] :is(.h-bb, .h-chat-qs) { animation: h-bubble 0.45s var(--h-ease) calc(var(--i, 0) * 0.25s) both; }
+@keyframes h-bubble { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+
+@media (max-width: 900px) {
+  .h-week { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .h-chat { justify-self: stretch; max-width: none; }
+}
+@media (max-width: 600px) {
+  .h-chat { padding: 18px 16px; border-radius: 22px; }
+  .h-bb { max-width: 92%; font-size: 14.5px; }
+}

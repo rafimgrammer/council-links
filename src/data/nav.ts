@@ -37,7 +37,8 @@ export const NAV: NavMenu[] = [
 ]
 
 /* ───────── 신청하기 ───────── */
-export type ApplyItem = { label: string; href: string; status: 'open' | 'closed' }
+/** deadline: 신청 마감일 'YYYY-MM-DD' (한국 날짜, 그날까지). 넣으면 첫 화면 '이번 주 한눈에 보기'가 마감 임박을 알려 줘요 */
+export type ApplyItem = { label: string; href: string; status: 'open' | 'closed'; deadline?: string }
 
 export const APPLY_ITEMS: ApplyItem[] = [
   { label: '행사 신청', href: '#', status: 'closed' }, // TODO: 실제 주소로 교체 (신청을 받기 시작하면 status: 'open')
@@ -47,7 +48,7 @@ export const APPLY_ITEMS: ApplyItem[] = [
 ]
 
 /* ───────── 바로가기 ───────── */
-/** 아이콘 이름 = components/QuickIcons.ts 의 QUICK_ICONS 에 있는 lucide-react 아이콘 */
+/** 아이콘 이름 = components/QuickIcons.tsx 의 QUICK_ICONS 에 있는 lucide-react 아이콘 */
 export type QuickLinkIcon =
   | 'ClipboardList'
   | 'LogIn'
@@ -57,6 +58,7 @@ export type QuickLinkIcon =
   | 'BookOpen'
   | 'Building2'
   | 'MessageSquareHeart'
+  | 'Instagram'
 
 export type QuickLink = { label: string; href: string; icon: QuickLinkIcon; highlight?: boolean }
 
@@ -69,7 +71,8 @@ export const QUICK_LINKS: QuickLink[] = [
   { label: '컴퓨터공학과', href: 'https://sw.hallym.ac.kr/sw/index.do', icon: 'Laptop' }, // TODO: 학과 전용 사이트가 생기면 교체 (지금은 소프트웨어학부)
   { label: '도서관', href: 'https://library.hallym.ac.kr/', icon: 'BookOpen' },
   { label: '학생생활관', href: 'https://www.hallym.ac.kr/sites/dorm/index.do', icon: 'Building2' },
-  { label: '학생회 건의함', href: '/contact', icon: 'MessageSquareHeart', highlight: true }, // TODO: 건의 폼이 생기면 교체 (지금은 문의 페이지)
+  // 학생회 건의함은 건의 폼이 생기면 다시: { label: '학생회 건의함', href: '(폼 주소)', icon: 'MessageSquareHeart', highlight: true }
+  { label: '학생회 인스타', href: 'https://www.instagram.com/hallym_01/', icon: 'Instagram', highlight: true },
 ]
 
 /* ───────── 모집 (지원하기 옆 D-day 배지) ───────── */
