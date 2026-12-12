@@ -63,7 +63,6 @@ export function About() {
     <section id="about" className="h-sec" ref={ref}>
       <div className="h-head">
         <div className="h-head-text">
-          <p className="h-eyebrow"><span>001</span>소개</p>
           <h2 className="h-h2">로고 이야기</h2>
         </div>
       </div>

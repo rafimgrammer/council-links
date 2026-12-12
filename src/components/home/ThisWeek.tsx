@@ -102,9 +102,8 @@ export function ThisWeek() {
     <section className="h-sec h-week" aria-labelledby="h-week-title">
       <div className="h-head">
         <div className="h-head-text">
-          <p className="h-eyebrow h-week-en">THIS WEEK</p>
           <h2 className="h-h2" id="h-week-title">이번 주 한눈에 보기</h2>
-          <p className="h-lead">학생회 일정 · 신청 마감 · 학교 공지를 매일 자동으로 정리해 드려요.</p>
+          <p className="h-lead">학생회 일정과 신청 마감, 새로 올라온 학교 공지를 매일 정리해 드려요.</p>
         </div>
       </div>
 

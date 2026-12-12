@@ -90,7 +90,7 @@ function ClubDialog({ club, onClose }: { club: Club; onClose: () => void }) {
             </a>
           )}
           <p className="h-club-src">
-            출처: <a href={CLUBS_SOURCE} target="_blank" rel="noopener noreferrer">소프트웨어학부 홈페이지</a> · 모집 시기와 연락처는 추후 입력 예정이에요.
+            출처: <a href={CLUBS_SOURCE} target="_blank" rel="noopener noreferrer">소프트웨어학부 홈페이지</a>. 모집 시기와 연락처는 추후 입력 예정이에요.
           </p>
         </div>
       </div>
@@ -107,7 +107,6 @@ export function Clubs() {
     <section id="clubs" className="h-sec">
       <div className="h-head">
         <div className="h-head-text">
-          <p className="h-eyebrow"><span>101</span>동아리</p>
           <h2 className="h-h2">컴퓨터공학부 동아리</h2>
         </div>
         <p className="h-clubs-note">

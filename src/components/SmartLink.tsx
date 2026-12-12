@@ -12,7 +12,7 @@ export const isHttp = (h: string) => /^https?:\/\//.test(h)
  */
 export const SmartLink = forwardRef<HTMLAnchorElement, AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }>(
   function SmartLink({ href, ...rest }, ref) {
-    if (href.startsWith('/')) return <Link to={href} ref={ref} {...rest} />
+    if (href.startsWith('/')) return <Link to={href} ref={ref} viewTransition {...rest} />
     if (isHttp(href)) return <a href={href} ref={ref} target="_blank" rel="noopener noreferrer" {...rest} />
     return <a href={href} ref={ref} {...rest} />
   },

@@ -9,7 +9,7 @@
 .gnb-scope {
   --g-ink: #241b38;
   --g-sub: #574c6e;
-  --g-muted: #6f6588;
+  --g-muted: #5e5478;
   --g-accent: #7849b7;
   --g-accent-deep: #5f3597;
   --g-soft: #f1eafb;
@@ -49,7 +49,8 @@
 /* ───────── 가운데 메뉴 ───────── */
 .gnb-nav { flex: 1; display: flex; justify-content: center; min-width: 0; }
 .gnb-nav > ul { display: flex; align-items: center; gap: 2px; }
-.gnb-top {
+/* .gnb-scope 를 붙여 home.css 의 `.home button { font: inherit }` 보다 우선 (안 그러면 드롭다운 버튼만 얇게 보임) */
+.gnb-scope .gnb-top {
   position: relative; display: inline-flex; align-items: center; gap: 3px; min-height: 44px; padding: 0 14px;
   border: 0; border-radius: 10px; background: none; cursor: pointer;
   font-size: 15px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap;
@@ -89,7 +90,7 @@
 
 .gnb-panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; padding: 0 8px 10px; }
 .gnb-panel-head b { font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; }
-.gnb-panel-head span { font-size: 11.5px; font-weight: 600; color: var(--g-muted); letter-spacing: 0.02em; }
+.gnb-panel-head span { font-size: 12.5px; font-weight: 600; color: var(--g-muted); letter-spacing: 0.02em; }
 
 .gnb-li {
   display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 44px; padding: 0 12px;
@@ -101,7 +102,7 @@ a.gnb-li:hover { background: rgba(120, 73, 183, 0.08); color: var(--g-accent-dee
 .gnb-li.on { color: var(--g-accent-deep); font-weight: 800; }
 .gnb-st { font-style: normal; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
 .gnb-st.open { background: rgba(120, 73, 183, 0.12); color: var(--g-accent-deep); }
-.gnb-st.closed, .gnb-st.soon { background: rgba(36, 27, 56, 0.06); color: #8a829b; }
+.gnb-st.closed, .gnb-st.soon { background: rgba(36, 27, 56, 0.06); color: var(--g-muted); }
 
 /* 바로가기 4×2 */
 .gnb-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
@@ -144,7 +145,7 @@ a.gnb-li:hover { background: rgba(120, 73, 183, 0.08); color: var(--g-accent-dee
 .gnb-burger:active { background: rgba(120, 73, 183, 0.1); }
 
 @media (max-width: 1080px) {
-  .gnb-top { padding: 0 10px; }
+  .gnb-scope .gnb-top { padding: 0 10px; }
   .gnb-top::after { left: 10px; right: 10px; }
   .gnb-dd .gnb-top::after { right: 26px; }
   .gnb-btn.line { display: none; }
@@ -172,7 +173,7 @@ a.gnb-li:hover { background: rgba(120, 73, 183, 0.08); color: var(--g-accent-dee
 .gnb-sheet-top { flex: none; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 10px 0 16px; }
 .gnb-sheet-body { flex: 1; display: flex; flex-direction: column; gap: 22px; padding: 6px 20px 24px; }
 .gnb-m-list > li { border-bottom: 1px solid rgba(120, 73, 183, 0.1); }
-.gnb-m-top {
+.gnb-scope .gnb-m-top {
   display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 54px; padding: 0 4px;
   border: 0; background: none; cursor: pointer; text-align: left;
   font-size: 19px; font-weight: 800; letter-spacing: -0.02em;

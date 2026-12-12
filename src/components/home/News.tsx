@@ -171,14 +171,14 @@ export function News() {
   if (tab === 'dept')
     status =
       dept.status === 'ok'
-        ? `소프트웨어학부 공지사항${dept.updatedAt ? ` · ${fmtUpdated(dept.updatedAt)} 기준` : ''}`
+        ? `소프트웨어학부 공지사항${dept.updatedAt ? `, ${fmtUpdated(dept.updatedAt)} 기준` : ''}`
         : dept.status === 'loading'
           ? '소프트웨어학부 공지사항 불러오는 중…'
           : '지금은 학과 공지를 불러올 수 없어요'
   else if (tab === 'school')
     status =
       school.status === 'ok'
-        ? `마지막 업데이트 ${fmtUpdated(school.updatedAt)} 기준`
+        ? `한림대학교 공지사항, ${fmtUpdated(school.updatedAt)} 기준`
         : school.status === 'loading'
           ? '학교 공지 불러오는 중…'
           : '지금은 학교 공지를 불러올 수 없어요'
@@ -187,7 +187,6 @@ export function News() {
     <section id="news" className="h-sec">
       <div className="h-head">
         <div className="h-head-text">
-          <p className="h-eyebrow"><span>110</span>소식</p>
           <h2 className="h-h2">공지 모아 보기</h2>
         </div>
       </div>

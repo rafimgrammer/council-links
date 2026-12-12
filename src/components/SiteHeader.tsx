@@ -276,7 +276,6 @@ export function SiteHeader() {
           {m.kind === 'quick' && (
             <p className="gnb-panel-head">
               <b>자주 찾는 서비스</b>
-              <span lang="en">Quick Links</span>
             </p>
           )}
           {panel}
@@ -339,8 +338,8 @@ export function SiteHeader() {
           </nav>
 
           <div className="gnb-acts">
-            <Link to="/contact" className={`gnb-btn line${here('/contact') ? ' on' : ''}`} aria-current={here('/contact')}>문의하기</Link>
-            <Link to={APPLY_URL} className="gnb-btn fill" aria-label={`지원하기 (${badge})`}>
+            <Link to="/contact" viewTransition className={`gnb-btn line${here('/contact') ? ' on' : ''}`} aria-current={here('/contact')}>문의하기</Link>
+            <Link to={APPLY_URL} viewTransition className="gnb-btn fill" aria-label={`지원하기 (${badge})`}>
               지원하기
               <span className="gnb-dday" aria-hidden="true">{badge}</span>
             </Link>
@@ -384,7 +383,6 @@ export function SiteHeader() {
             <section className="gnb-m-quick" aria-label="바로가기">
               <p className="gnb-panel-head">
                 <b>자주 찾는 서비스</b>
-                <span lang="en">Quick Links</span>
               </p>
               <QuickGrid onPick={closeSheet} />
             </section>

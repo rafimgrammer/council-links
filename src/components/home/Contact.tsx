@@ -13,13 +13,12 @@ export function Contact() {
     <section id="contact" className="h-sec">
       <div className="h-contact h-glass">
         <div className="h-contact-text">
-          <p className="h-eyebrow"><span>111</span>문의</p>
           <h2 className="h-h2">
             궁금한 건
             <br />
             편하게 물어보세요
           </h2>
-          <p>{ready(KAKAO_OPENCHAT_URL) ? '오픈채팅으로 편하게 물어보세요.' : '오픈채팅 주소는 추후 입력 예정이에요.'}</p>
+          <p>{ready(KAKAO_OPENCHAT_URL) ? '오픈채팅으로 물어보면 학생회가 답해 드려요.' : '오픈채팅 주소는 추후 입력 예정이에요.'}</p>
         </div>
         <div className="h-contact-btns">
           {ready(KAKAO_OPENCHAT_URL) ? (

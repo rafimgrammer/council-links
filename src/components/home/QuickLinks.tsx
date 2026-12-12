@@ -8,7 +8,6 @@ export function QuickLinks() {
     <nav className="h-quick h-glass" aria-labelledby="h-quick-title">
       <div className="h-quick-top">
         <h2 id="h-quick-title">자주 찾는 서비스</h2>
-        <span lang="en">Quick Links</span>
       </div>
       <ul className="h-quick-grid">
         {QUICK_LINKS.map(({ label, href, icon, highlight }) => {

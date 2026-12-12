@@ -9,8 +9,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
     "@netlify/blobs": "^11.1.13",
     "cheerio": "^1.2.0",
+    "gsap": "^3.15.1",
     "lucide-react": "^1.89.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

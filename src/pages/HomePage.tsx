@@ -7,6 +7,7 @@ import { RecruitPopup } from '../components/home/RecruitPopup'
 import { SiteHeader } from '../components/SiteHeader'
 import { LITE } from '../lib/liquidGlass'
 import { INTRO_VARS, useIntro } from '../components/home/intro'
+import { useHomeMotion } from '../lib/motion'
 import '../styles/home.css'
 
 /** 예전 한 페이지 주소(/#pledge 등)로 들어오면 나뉜 세부 페이지로 */
@@ -19,6 +20,7 @@ export default function HomePage() {
   const rootRef = useRef<HTMLDivElement>(null)
   const introPhase = useIntro(rootRef)
   const introDone = introPhase === 'done'
+  useHomeMotion(rootRef, introDone) // 스크롤하면 로고 글자 고리 회전, 슬로건 2진수 해독 (lib/motion.tsx)
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -39,7 +41,7 @@ export default function HomePage() {
       </p>
       <SiteHeader />
       <main>
-        <Hero ready={introDone} />
+        <Hero ready={introDone} phase={introPhase} />
         {/* 이번 주 한눈에 보기 — 문장은 lib/weeklyBrief.ts 가 매일 자동으로 */}
         <ThisWeek />
       </main>

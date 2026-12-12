@@ -17,6 +17,6 @@ export const PROFILE = {
 export const LINK = {
   /** 카드 위 작은 배지 */
   badge: '학생회 모집',
-  title: '제 1대 컴퓨터공학과 학생회 영원 지원 폼',
+  title: '컴퓨터공학과 제1대 학생회 영원 지원 폼',
   href: 'https://forms.gle/vx4xoW9aCvPoCoKB6',
 }

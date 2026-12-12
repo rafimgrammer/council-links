@@ -130,7 +130,7 @@ export function buildWeeklyBrief(today: Date, src: BriefSources): WeeklyBrief {
         [
           [`오늘 ${pre}`, ...name, `${ig} 있어요`],
           [`오늘은 ${pre}`, ...name, `${ig} 있는 날이에요`],
-          [`잊지 마세요! 오늘 ${pre}`, ...name, `${ig} 있어요`],
+          [`오늘 ${pre}`, ...name, `${ig} 잡혀 있어요`],
         ],
         t,
         1,
@@ -146,8 +146,8 @@ export function buildWeeklyBrief(today: Date, src: BriefSources): WeeklyBrief {
       pick<Bubble>(
         [
           [{ b: name }, ` 신청은 ${when} 마감이에요`],
-          [{ b: a.label }, `${josa(a.label, '은', '는')} ${when} 마감! 서둘러 주세요`],
-          [`마감 임박! `, { b: `${name} 신청` }, `${josa('신청', '이', '가')} ${when} 끝나요`],
+          [{ b: a.label }, `${josa(a.label, '은', '는')} ${when}까지 받아요`],
+          [{ b: `${name} 신청` }, `${josa('신청', '이', '가')} ${when} 끝나요`],
         ],
         t,
         2 + i, // 두 번째 항목은 다른 말투로
@@ -163,9 +163,9 @@ export function buildWeeklyBrief(today: Date, src: BriefSources): WeeklyBrief {
     bubbles.push(
       pick<Bubble>(
         [
-          ['이번 주엔 ', ...counts, '가 있어요!'],
-          ['이번 주는 ', ...counts, '가 기다리고 있어요'],
-          ['한 주 동안 ', ...counts, '가 잡혀 있어요!'],
+          ['이번 주에는 ', ...counts, '가 있어요'],
+          ['이번 주에 잡힌 건 ', ...counts, '예요'],
+          ['이번 주 달력에는 ', ...counts, '가 잡혀 있어요'],
         ],
         t,
         3,
@@ -180,7 +180,7 @@ export function buildWeeklyBrief(today: Date, src: BriefSources): WeeklyBrief {
       pick<Bubble>(
         [
           ['학교 공지가 새로 올라왔어요: ', { b: title }],
-          ['새 학교 공지 도착! ', { b: title }],
+          ['새 학교 공지: ', { b: title }],
         ],
         t,
         4,
@@ -193,9 +193,9 @@ export function buildWeeklyBrief(today: Date, src: BriefSources): WeeklyBrief {
     bubbles.push(
       pick<Bubble>(
         [
-          ['이번 주는 조용한 한 주예요. 건의할 게 있다면 언제든!'],
-          ['이번 주는 잡힌 일정이 없어요. 학생회에 하고 싶은 말이 있다면 언제든!'],
-          ['여유로운 한 주네요. 건의할 게 있다면 언제든 편하게 남겨 주세요!'],
+          ['이번 주에는 잡힌 일정이 없어요. 건의할 게 있으면 아래 건의하기를 눌러 주세요.'],
+          ['이번 주 일정은 없어요. 학생회에 하고 싶은 말은 건의하기로 남겨 주세요.'],
+          ['이번 주에는 학생회 일정이 없어요. 건의 사항은 언제든 받아요.'],
         ],
         t,
         5,

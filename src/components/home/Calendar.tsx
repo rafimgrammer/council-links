@@ -90,7 +90,7 @@ export function Calendar() {
       const eIn = end <= monthEnd
       const sd = Number(e.d.slice(8))
       const ed = Number(end.slice(8))
-      const dayLabel = e.d === end ? String(sd) : sIn && eIn ? `${sd}–${ed}` : sIn ? `${sd}~` : eIn ? `~${ed}` : '계속'
+      const dayLabel = e.d === end ? String(sd) : sIn && eIn ? `${sd}~${ed}` : sIn ? `${sd}~` : eIn ? `~${ed}` : '계속'
       const kind = EVENT_KINDS[e.k]
       return {
         id: `${e.d}|${end}|${e.t}`,
@@ -142,8 +142,7 @@ export function Calendar() {
     <section id="events" className="h-sec">
       <div className="h-head">
         <div className="h-head-text">
-          <p className="h-eyebrow"><span>011</span>일정</p>
-          <h2 className="h-h2">학사일정 · 학생회 행사</h2>
+          <h2 className="h-h2">학사일정과 학생회 행사</h2>
         </div>
         <div className="h-legend">
           {legend.map(([label, color]) => (
@@ -226,7 +225,7 @@ export function Calendar() {
             })}
           </div>
           <p className="h-cal-hint">
-            날짜를 누르면 그날 일정만 보여요<span className="h-touch-only"> · 옆으로 밀면 달이 넘어가요</span>
+            날짜를 누르면 그날 일정만 보여요.<span className="h-touch-only"> 옆으로 밀면 달이 넘어가요.</span>
           </p>
         </div>
 

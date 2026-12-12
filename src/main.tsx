@@ -6,6 +6,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import LinkPage from './pages/LinkPage'
 import HomePage from './pages/HomePage'
 import SubPage from './pages/SubPage'
+import { PageMotion } from './lib/motion'
 
 /** 세부 페이지: 주소 → 제목·섹션 (섹션 코드는 처음 들어갈 때 따로 받아서 첫 화면을 가볍게) */
 const section = <K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) =>
@@ -34,6 +35,7 @@ createRoot(document.getElementById('root')!).render(
               <SubPage title={title}>
                 <Suspense fallback={<div className="h-sec h-loading" aria-busy="true" />}>
                   <Section />
+                  <PageMotion />
                 </Suspense>
               </SubPage>
             }
