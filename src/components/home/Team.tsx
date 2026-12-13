@@ -1,17 +1,15 @@
 import { Link } from 'react-router-dom'
-import president from '../../assets/team/president.webp'
-import vice from '../../assets/team/vice.webp'
 
 /**
  * 임원진 조직도 — 여기서 이름을 고치면 됩니다.
  * name 을 '' 로 두면 '공석' 으로 보이고, 누르면 지원 페이지(/link)로 갑니다.
  */
-/** 회장단 — 사진·이력 출처: 선거 포스터 (docs/poster-A2.pdf). history: [연도, 내용] */
-const LEADERS: { role: string; name: string; photo: string; history: [string, string][] }[] = [
+/** 회장단 — 이력 출처: 선거 포스터 (docs/poster-A2.pdf). history: [연도, 내용]
+ *  사진은 본인 요청으로 싣지 않아요 (2026-12-13) */
+const LEADERS: { role: string; name: string; history: [string, string][] }[] = [
   {
     role: '회장',
     name: '소선웅',
-    photo: president,
     history: [
       ['2023', '한림대학교 소프트웨어학부 입학'],
       ['2023', "제5대 빅데이터 학생회 'RETURN' 홍보부원"],
@@ -24,7 +22,6 @@ const LEADERS: { role: string; name: string; photo: string; history: [string, st
   {
     role: '부회장',
     name: '강수연',
-    photo: vice,
     history: [
       ['2024', '한림대학교 소프트웨어학부 입학'],
       ['2024', "제6대 빅데이터 학생회 'WISH' 홍보부원"],
@@ -95,9 +92,6 @@ export function Team() {
         <div className="h-orgc-top">
           {LEADERS.map((l) => (
             <article key={l.role} className="h-lead-card">
-              <div className="h-lead-photo">
-                <img src={l.photo} alt={`${l.role} ${l.name}`} loading="eager" decoding="async" />
-              </div>
               <div className="h-lead-info">
                 <p className="h-lead-name">
                   <span className="h-lead-role">{l.role}</span>

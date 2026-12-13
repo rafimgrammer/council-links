@@ -560,13 +560,11 @@ button.h-day { position: relative; }
 .h-orgc { --h-link: rgba(120, 73, 183, 0.35); --h-gap: 28px; }
 .h-orgc-top { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; padding-bottom: var(--h-gap); }
 .h-orgc-top::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 2px; height: var(--h-gap); margin-left: -1px; background: var(--h-link); transform-origin: top; scale: 1 var(--ln1, 1); }
-/* 회장단: 누끼 사진(연보라 판 위, 아래 붙임) + 이름 + 이력 */
+/* 회장단: 이름 + 이력 (사진 없음) */
 .h-lead-card {
-  width: min(100%, 540px); display: grid; grid-template-columns: 190px minmax(0, 1fr); overflow: hidden; border-radius: 16px;
+  width: min(100%, 440px); display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border-radius: 16px;
   background: #fff; box-shadow: 0 0 0 1px rgba(120, 73, 183, 0.12), 0 8px 22px -14px rgba(84, 52, 146, 0.45);
 }
-.h-lead-photo { position: relative; min-height: 240px; background: linear-gradient(180deg, #efe6fb 0%, #dccbf5 100%); }
-.h-lead-photo img { position: absolute; inset: 14px 0 0; width: 100%; height: calc(100% - 14px); object-fit: contain; object-position: center bottom; }
 .h-lead-info { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px 24px; }
 .home .h-lead-name { display: flex; align-items: center; gap: 10px; }
 .h-lead-role { flex: none; padding: 5px 10px; border-radius: 8px; font-size: 13.5px; font-weight: 800; color: #fff; background: var(--h-accent); }
@@ -764,10 +762,6 @@ button.h-day { position: relative; }
   .h-cal-list { padding: 22px 16px; border-radius: 12px; }
 
   .h-orgc-top { gap: 10px; padding-bottom: 10px; }
-  /* 휴대폰: 위에 사진 띠(잘리지 않게 전신 그대로, 가운데 아래 붙임), 아래에 이름·이력 전체 폭 */
-  .h-lead-card { grid-template-columns: minmax(0, 1fr); }
-  .h-lead-photo { height: 230px; min-height: 0; }
-  .h-lead-photo img { inset: 18px 0 0; height: calc(100% - 18px); object-fit: contain; object-position: center bottom; }
   .h-lead-info { gap: 12px; padding: 18px 18px 20px; }
   .h-lead-name strong { font-size: 22px; }
   .h-lead-hist { gap: 6px; }
