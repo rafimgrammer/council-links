@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom'
 import { Hero } from '../components/home/Hero'
 import { ThisWeek } from '../components/home/ThisWeek'
 import { Footer } from '../components/home/Footer'
-import { RecruitPopup } from '../components/home/RecruitPopup'
 import { SiteHeader } from '../components/SiteHeader'
 import { LITE } from '../lib/liquidGlass'
 import { INTRO_VARS, useIntro } from '../components/home/intro'
@@ -41,13 +40,11 @@ export default function HomePage() {
       </p>
       <SiteHeader />
       <main>
-        <Hero ready={introDone} phase={introPhase} />
+        <Hero phase={introPhase} />
         {/* 이번 주 한눈에 보기 — 문장은 lib/weeklyBrief.ts 가 매일 자동으로 */}
         <ThisWeek />
       </main>
       <Footer />
-      {/* 첫 방문 지원하기 팝업 — 모집이 끝나면 이 줄을 지우면 됩니다 */}
-      <RecruitPopup ready={introDone} />
     </div>
   )
 }

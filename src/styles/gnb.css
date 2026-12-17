@@ -151,15 +151,14 @@ a.gnb-li:hover { background: rgba(120, 73, 183, 0.08); color: var(--g-accent-dee
   .gnb-scope .gnb-top { padding: 0 10px; }
   .gnb-top::after { left: 10px; right: 10px; }
   .gnb-dd .gnb-top::after { right: 26px; }
-  .gnb-btn.line { display: none; }
 }
 
-/* ───────── 휴대폰·작은 태블릿: 로고 · 지원하기 · ☰ ───────── */
+/* ───────── 휴대폰·작은 태블릿: 로고 · 문의하기 · ☰ ───────── */
 @media (max-width: 768px) {
   .gnb-in { padding: 0 10px 0 16px; gap: 6px; }
   .gnb-nav { display: none; }
   .gnb-acts { margin-left: auto; gap: 4px; }
-  .gnb-btn.fill { padding: 0 6px 0 14px; font-size: 14px; gap: 6px; }
+  .gnb-btn.line { padding: 0 14px; font-size: 14px; }
   .gnb-burger { display: grid; }
 }
 

@@ -1,8 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { CSSProperties } from 'react'
-import { Link } from 'react-router-dom'
 import { LogoMark } from '../LogoMark'
-import { useLiquidGlass } from '../../lib/liquidGlass'
 import { QuickLinks } from './QuickLinks'
 import { DecodeChars, useIntroDecode } from './BinaryDecode'
 import { INTRO } from './intro'
@@ -35,13 +33,11 @@ const ORG_WORDS: { w: string; accent?: boolean }[] = [
 
 /*
   첫 화면 등장 순서·시간은 intro.ts 의 INTRO (초) 한 곳에서 정합니다.
-  0 ~ 1.9  궤도 고리 → 1.55 로고(별 → 선 그리기 → 01) → 3.9 로고 완성과 동시에 모집 배지·슬로건·영원
+  0 ~ 1.9  궤도 고리 → 1.55 로고(별 → 선 그리기 → 01) → 3.9 로고 완성과 동시에 슬로건·영원
   · 학교 이름 → 0.15초 뒤 자주 찾는 서비스
 */
-/** ready: 인트로가 끝났는지 — 유리 굴절 효과는 그 뒤에 만들어 인트로 렉을 줄임 */
-export function Hero({ ready = true, phase = 'done' }: { ready?: boolean; phase?: IntroPhase }) {
-  const badgeRef = useRef<HTMLAnchorElement>(null)
-  useLiquidGlass(badgeRef, { scale: -45, border: 0.2, blur: 3, enabled: ready })
+
+export function Hero({ phase = 'done' }: { phase?: IntroPhase }) {
 
   // 첫 화면이 안 보이면 계속 도는 애니메이션을 멈춤 (CSS: .h-hero[data-off])
   const heroRef = useRef<HTMLElement>(null)
@@ -57,12 +53,6 @@ export function Hero({ ready = true, phase = 'done' }: { ready?: boolean; phase?
   return (
     <section id="top" className="h-hero" ref={heroRef}>
       <div className="h-hero-text">
-        {/* 모집 배지(지원하기, 슬로건 위) — 모집이 끝나면 이 Link 를 지우면 됩니다 */}
-        <Link to="/link" className="h-recruit h-liquid" ref={badgeRef}>
-          <i aria-hidden="true" />
-          제1대 학생회 모집 중
-          <b>지원하기</b>
-        </Link>
         <p className="h-title">
           <span className="h-sr">From binary, Beyond binary</span>
           {/* 아래에서 한 줄씩 올라옴 */}

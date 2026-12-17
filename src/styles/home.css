@@ -594,16 +594,8 @@ button.h-day { position: relative; }
 .h-dept li span { flex: none; width: 30px; font-size: 13px; font-weight: 700; color: var(--h-muted); }
 .h-dept li b { font-size: 17px; font-weight: 700; color: var(--h-ink); }
 .h-dept li:first-child b { font-weight: 800; } /* 국장 */
-/* 공석: 누르면 지원 페이지로 */
-.home .h-dept li.vac a {
-  display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #6f6588;
-}
-.h-dept li.vac em {
-  font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--h-accent);
-  padding: 3px 8px; border-radius: 999px; background: rgba(120, 73, 183, 0.1); transition: background-color 0.2s ease;
-}
-.home .h-dept li.vac a:hover { color: #6f6588; }
-.home .h-dept li.vac a:hover em { background: rgba(120, 73, 183, 0.18); }
+/* 공석 */
+.h-dept li.vac i { font-style: normal; font-size: 15px; font-weight: 600; color: #6f6588; }
 
 /* ───────── 소식: 얇은 선으로 나눈 목록 ───────── */
 .h-live { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: #463c5e; }

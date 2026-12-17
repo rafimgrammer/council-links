@@ -3,7 +3,6 @@ import type { ComponentType } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles/fonts.css'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import LinkPage from './pages/LinkPage'
 import HomePage from './pages/HomePage'
 import SubPage from './pages/SubPage'
 import { PageMotion } from './lib/motion'
@@ -41,8 +40,8 @@ createRoot(document.getElementById('root')!).render(
             }
           />
         ))}
-        {/* 링크트리 (지원 폼) */}
-        <Route path="/link" element={<LinkPage />} />
+        {/* 지원 폼 링크트리 — 모집 끝나서 첫 화면으로 (다음 모집 때 pages/LinkPage 를 import 해서 <LinkPage /> 로 되돌리기) */}
+        <Route path="/link" element={<Navigate to="/" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

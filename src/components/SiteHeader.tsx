@@ -2,7 +2,7 @@ import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, MouseEvent, ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ChevronDown, Menu, MessageCircle, X } from 'lucide-react'
-import { APPLY_ITEMS, APPLY_URL, NAV, QUICK_LINKS, SNS, recruitBadge } from '../data/nav'
+import { APPLY_ITEMS, NAV, QUICK_LINKS, SNS } from '../data/nav'
 import type { NavMenu } from '../data/nav'
 import { QUICK_ICONS } from './QuickIcons'
 import { SmartLink, isHttp } from './SmartLink'
@@ -13,7 +13,7 @@ import '../styles/gnb.css'
   - 맨 위: 투명 → 스크롤하면 유리 배경. 아래로 내리면 숨고, 올리면 다시 보임 (rAF + passive, 바뀔 때만 갱신)
   - 지금 보고 있는 페이지 메뉴에 밑줄
   - 데스크톱 펼침 메뉴: 호버·클릭·키보드(Tab, Enter, ESC). 메뉴에 처음 다가갈 때 내용을 만듦
-  - 768px 이하: 로고 · 지원하기 · ☰ → 전체 화면 메뉴 (처음 열 때 만듦)
+  - 768px 이하: 로고 · 문의하기 · ☰ → 전체 화면 메뉴 (처음 열 때 만듦)
   - 메인 인트로 중엔 숨었다가 버튼과 함께 위에서 내려옴 (gnb.css 의 .home[data-intro] .gnb)
 */
 
@@ -126,7 +126,6 @@ export function SiteHeader() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const { solid, hidden } = useScrollState()
-  const badge = recruitBadge()
   const isActive = (m: NavMenu) => m.paths.includes(pathname)
   const here = (href: string) => (pathname === href ? 'page' : undefined)
 
@@ -339,10 +338,6 @@ export function SiteHeader() {
 
           <div className="gnb-acts">
             <Link to="/contact" viewTransition className={`gnb-btn line${here('/contact') ? ' on' : ''}`} aria-current={here('/contact')}>문의하기</Link>
-            <Link to={APPLY_URL} viewTransition className="gnb-btn fill" aria-label={`지원하기 (${badge})`}>
-              지원하기
-              <span className="gnb-dday" aria-hidden="true">{badge}</span>
-            </Link>
             <button
               ref={burgerRef}
               type="button"

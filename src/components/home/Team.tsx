@@ -1,8 +1,7 @@
-import { Link } from 'react-router-dom'
 
 /**
  * 임원진 조직도 — 여기서 이름을 고치면 됩니다.
- * name 을 '' 로 두면 '공석' 으로 보이고, 누르면 지원 페이지(/link)로 갑니다.
+ * name 을 '' 로 두면 '공석' 으로 보여요.
  */
 /** 회장단 — 이력 출처: 선거 포스터 (docs/poster-A2.pdf). history: [연도, 내용]
  *  사진은 본인 요청으로 싣지 않아요 (2026-12-13) */
@@ -121,9 +120,7 @@ export function Team() {
                     {mb.name ? (
                       <b>{mb.name}</b>
                     ) : (
-                      <Link to="/link" aria-label={`${d.name} ${mb.role} 공석, 지원하기`}>
-                        공석<em>지원하기</em>
-                      </Link>
+                      <i>공석</i>
                     )}
                   </li>
                 ))}
