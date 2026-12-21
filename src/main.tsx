@@ -2,6 +2,7 @@ import { StrictMode, Suspense, lazy } from 'react'
 import type { ComponentType } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles/fonts.css'
+import './styles/base.css' // 다른 스타일보다 먼저
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import SubPage from './pages/SubPage'
